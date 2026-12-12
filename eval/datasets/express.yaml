@@ -1,0 +1,433 @@
+# Eval questions for expressjs/express @ v5.3.0. DRAFT: needs human review.
+# Note: Express 5 delegates routing to the external `router` package, which is NOT in this repo.
+
+# ---------- lookup ----------
+- id: express-001
+  repo: express
+  type: lookup
+  question: Where is the X-Powered-By header set, and how can I turn it off?
+  gold:
+    - {path: lib/application.js, symbol: app.handle}
+    - {path: lib/application.js, symbol: app.defaultConfiguration}
+  key_facts:
+    - app.handle sets "X-Powered-By, Express" when the 'x-powered-by' setting is enabled.
+    - The setting is enabled by default in defaultConfiguration.
+    - It can be turned off with app.disable('x-powered-by').
+
+- id: express-002
+  repo: express
+  type: lookup
+  question: What are the default settings of a new Express application?
+  gold:
+    - {path: lib/application.js, symbol: app.defaultConfiguration}
+  key_facts:
+    - etag defaults to 'weak' and query parser to 'simple'.
+    - env comes from NODE_ENV and defaults to 'development'.
+    - subdomain offset is 2 and trust proxy is false.
+    - view cache is enabled only in production.
+
+- id: express-003
+  repo: express
+  type: lookup
+  question: How does res.redirect build its response?
+  gold:
+    - {path: lib/response.js, symbol: res.redirect}
+  key_facts:
+    - The default status is 302, and (status, url) arguments are also accepted.
+    - The Location header is set through res.location, which encodes the URL.
+    - The body is negotiated with res.format as text or HTML, and the HTML version escapes the URL.
+    - HEAD requests get no body.
+
+- id: express-004
+  repo: express
+  type: lookup
+  question: How does res.cookie handle signed cookies and the maxAge option?
+  gold:
+    - {path: lib/response.js, symbol: res.cookie}
+  key_facts:
+    - Signed cookies need req.secret (set by cookieParser with a secret); otherwise an Error is thrown.
+    - Signed values are prefixed with "s:" and signed with cookie-signature.
+    - Object values are serialized as "j:" plus JSON.
+    - maxAge is in milliseconds; it sets expires and is converted to seconds for Max-Age.
+    - path defaults to "/".
+
+- id: express-005
+  repo: express
+  type: lookup
+  question: What validation does res.status perform on the status code?
+  gold:
+    - {path: lib/response.js, symbol: res.status}
+  key_facts:
+    - A non-integer code throws TypeError.
+    - A code outside 100 to 999 throws RangeError.
+
+- id: express-006
+  repo: express
+  type: lookup
+  question: How does req.ip determine the client's IP address?
+  gold:
+    - {path: lib/request.js, lines: [340, 343]}
+    - {path: lib/utils.js, symbol: exports.compileTrust}
+  key_facts:
+    - req.ip uses proxy-addr with the compiled 'trust proxy fn' setting.
+    - Without trust proxy it is the socket's remote address.
+
+- id: express-007
+  repo: express
+  type: lookup
+  question: Where are ETags for responses generated?
+  gold:
+    - {path: lib/utils.js, symbol: createETagGenerator}
+    - {path: lib/utils.js, symbol: exports.compileETag}
+  key_facts:
+    - ETags are generated with the etag package from the response body.
+    - The default 'weak' setting produces weak ETags, 'strong' produces strong ones, and false disables them.
+
+- id: express-008
+  repo: express
+  type: lookup
+  question: Where is the query string parsed into req.query?
+  gold:
+    - {path: lib/request.js, lines: [230, 241]}
+    - {path: lib/utils.js, symbol: exports.compileQueryParser}
+  key_facts:
+    - req.query is a lazy getter that uses the 'query parser fn' setting.
+    - "'simple' uses Node's querystring.parse and 'extended' uses qs."
+    - When parsing is disabled, req.query is an empty object.
+
+- id: express-009
+  repo: express
+  type: lookup
+  question: How does res.clearCookie remove a cookie?
+  gold:
+    - {path: lib/response.js, symbol: res.clearCookie}
+  key_facts:
+    - It sets expires to a date in the past (new Date(1)).
+    - It removes any maxAge option.
+    - path defaults to "/", and it delegates to res.cookie with an empty value.
+
+- id: express-010
+  repo: express
+  type: lookup
+  question: How does Express locate a view template file on disk?
+  gold:
+    - {path: lib/view.js, symbol: View.prototype.lookup}
+    - {path: lib/view.js, symbol: View.prototype.resolve}
+  key_facts:
+    - Each configured views root is tried in order.
+    - It looks for <name>.<ext> first, then <name>/index.<ext>.
+
+- id: express-011
+  repo: express
+  type: lookup
+  question: How does app.listen create the HTTP server?
+  gold:
+    - {path: lib/application.js, symbol: app.listen}
+  key_facts:
+    - It calls http.createServer(this), using the app itself as the request handler.
+    - Its arguments are passed through to server.listen.
+    - A trailing callback is wrapped with once and also attached to the 'error' event.
+
+- id: express-012
+  repo: express
+  type: lookup
+  question: Where is the 'json escape' setting applied?
+  gold:
+    - {path: lib/response.js, symbol: stringify}
+    - {path: lib/response.js, symbol: res.json}
+  key_facts:
+    - res.json passes the 'json escape', 'json replacer' and 'json spaces' settings to stringify.
+    - With json escape on, <, > and & are replaced by unicode escape sequences.
+
+- id: express-013
+  repo: express
+  type: lookup
+  question: What does calling express() actually create?
+  gold:
+    - {path: lib/express.js, symbol: createApplication}
+  key_facts:
+    - The app is a function (req, res, next) that calls app.handle.
+    - EventEmitter and the application prototype are mixed into it.
+    - app.request and app.response are prototypes that point back to the app.
+    - app.init() is called before the app is returned.
+
+- id: express-014
+  repo: express
+  type: lookup
+  question: How does req.hostname handle X-Forwarded-Host and IPv6 addresses?
+  gold:
+    - {path: lib/request.js, lines: [418, 431]}
+    - {path: lib/request.js, lines: [444, 458]}
+  key_facts:
+    - X-Forwarded-Host is used only when trust proxy trusts the socket address.
+    - For a comma-separated list, the first value is used.
+    - IPv6 literals in brackets are handled, and the port is stripped.
+
+# ---------- conceptual ----------
+- id: express-015
+  repo: express
+  type: conceptual
+  question: How does res.send choose the Content-Type for different kinds of body?
+  gold:
+    - {path: lib/response.js, symbol: res.send}
+  key_facts:
+    - A string defaults to HTML, or keeps an existing Content-Type with charset utf-8 added.
+    - A Buffer or typed array defaults to application/octet-stream ('bin') if no type is set.
+    - Objects, numbers and booleans are delegated to res.json.
+    - null becomes an empty body.
+
+- id: express-016
+  repo: express
+  type: conceptual
+  question: When does Express respond with 304 Not Modified?
+  gold:
+    - {path: lib/response.js, symbol: res.send}
+    - {path: lib/request.js, lines: [469, 486]}
+  key_facts:
+    - res.send sets status 304 when req.fresh is true.
+    - req.fresh is true only for GET, HEAD or QUERY requests with a 2xx or 304 status.
+    - Freshness compares the request's conditional headers with the response's ETag and Last-Modified, using the fresh package.
+    - For 304, the body and the Content-Type, Content-Length and Transfer-Encoding headers are removed.
+
+- id: express-017
+  repo: express
+  type: conceptual
+  question: How does the 'trust proxy' setting work?
+  gold:
+    - {path: lib/application.js, symbol: app.set}
+    - {path: lib/utils.js, symbol: exports.compileTrust}
+  key_facts:
+    - Setting 'trust proxy' compiles a 'trust proxy fn'.
+    - true trusts every hop, and a number trusts that many hops.
+    - A string is a comma-separated list of addresses or subnets, compiled with proxy-addr.
+
+- id: express-018
+  repo: express
+  type: conceptual
+  question: How does res.jsonp work, and how does it protect against JSONP abuse?
+  gold:
+    - {path: lib/response.js, symbol: res.jsonp}
+  key_facts:
+    - The callback name comes from the query parameter named by 'jsonp callback name' (default "callback").
+    - The callback is sanitized to letters, digits, $, ., [ and ].
+    - X-Content-Type-Options nosniff is set and the content type is text/javascript.
+    - The body is prefixed with /**/ to mitigate Rosetta Flash, and U+2028/U+2029 are escaped.
+
+- id: express-019
+  repo: express
+  type: conceptual
+  question: How does view caching work when rendering templates?
+  gold:
+    - {path: lib/application.js, symbol: app.render}
+  key_facts:
+    - The 'view cache' setting decides caching, and it is enabled in production.
+    - Resolved View objects are stored in app.cache by name.
+    - If the view file can't be found, an error lists the directories searched.
+
+- id: express-020
+  repo: express
+  type: conceptual
+  question: How does a sub-app mounted with app.use inherit settings from its parent?
+  gold:
+    - {path: lib/application.js, symbol: app.use}
+    - {path: lib/application.js, symbol: app.defaultConfiguration}
+  key_facts:
+    - Mounting sets mountpath and parent and emits a 'mount' event.
+    - On mount, the sub-app's request, response, engines and settings prototypes are set to the parent's.
+    - trust proxy is inherited unless the sub-app set it explicitly.
+
+- id: express-021
+  repo: express
+  type: conceptual
+  question: How does res.sendFile validate the path and handle errors?
+  gold:
+    - {path: lib/response.js, symbol: res.sendFile}
+  key_facts:
+    - path is required, must be a string, and must be absolute unless a root option is given.
+    - The etag option follows the app's etag setting.
+    - An EISDIR error calls next().
+    - Without a callback, other errors except aborted connections and write errors go to next(err).
+
+- id: express-022
+  repo: express
+  type: conceptual
+  question: How does Express load a template engine automatically from the view's file extension?
+  gold:
+    - {path: lib/view.js, symbol: View}
+  key_facts:
+    - With no extension, the 'view engine' default is appended, and an error is thrown if neither exists.
+    - It requires the module named after the extension and uses its __express export.
+    - An error is thrown if the module has no __express function.
+    - Loaded engines are cached in the engines map.
+
+- id: express-023
+  repo: express
+  type: conceptual
+  question: How does req.protocol work when the app sits behind a reverse proxy?
+  gold:
+    - {path: lib/request.js, lines: [297, 315]}
+  key_facts:
+    - It is 'https' when the socket is encrypted, otherwise 'http'.
+    - X-Forwarded-Proto is used only when trust proxy trusts the socket address.
+    - With several values, the first is used.
+
+- id: express-024
+  repo: express
+  type: conceptual
+  question: How does res.send treat HEAD requests and 204 or 205 responses?
+  gold:
+    - {path: lib/response.js, symbol: res.send}
+  key_facts:
+    - For HEAD requests the response ends without a body.
+    - 204 and 304 strip the body and the Content-Type, Content-Length and Transfer-Encoding headers.
+    - 205 sets Content-Length to 0 and sends an empty body.
+
+# ---------- multi-hop ----------
+- id: express-025
+  repo: express
+  type: multi_hop
+  question: Trace what happens from an incoming HTTP request to Express handing it to the router.
+  gold:
+    - {path: lib/express.js, symbol: createApplication}
+    - {path: lib/application.js, symbol: app.handle}
+    - {path: lib/application.js, symbol: app.init}
+  key_facts:
+    - The app function calls app.handle(req, res, next).
+    - app.handle sets X-Powered-By, links req and res, swaps their prototypes and creates res.locals.
+    - It delegates to this.router.handle, with finalhandler as the final callback.
+    - The router is created lazily in init, honouring the case-sensitive and strict routing settings.
+
+- id: express-026
+  repo: express
+  type: multi_hop
+  question: How does calling res.json(obj) end up setting ETag and Content-Length headers?
+  gold:
+    - {path: lib/response.js, symbol: res.json}
+    - {path: lib/response.js, symbol: res.send}
+    - {path: lib/utils.js, symbol: createETagGenerator}
+  key_facts:
+    - res.json stringifies the object, sets Content-Type application/json and calls res.send.
+    - res.send computes Content-Length unless Transfer-Encoding is set.
+    - The ETag comes from the app's 'etag fn' unless an ETag is already set.
+
+- id: express-027
+  repo: express
+  type: multi_hop
+  question: What happens internally when I call app.set('etag', 'strong')?
+  gold:
+    - {path: lib/application.js, symbol: app.set}
+    - {path: lib/utils.js, symbol: exports.compileETag}
+    - {path: lib/response.js, symbol: res.send}
+  key_facts:
+    - app.set stores the value and compiles 'etag fn' with compileETag.
+    - "'strong' selects the strong ETag generator (exports.etag)."
+    - res.send reads 'etag fn' to generate the ETag header.
+
+- id: express-028
+  repo: express
+  type: multi_hop
+  question: How does app.set('query parser', 'extended') change what req.query returns?
+  gold:
+    - {path: lib/application.js, symbol: app.set}
+    - {path: lib/utils.js, symbol: exports.compileQueryParser}
+    - {path: lib/utils.js, symbol: parseExtendedQueryString}
+    - {path: lib/request.js, lines: [230, 241]}
+  key_facts:
+    - app.set compiles 'query parser fn'.
+    - "'extended' uses qs.parse with allowPrototypes true, which gives nested objects."
+    - The req.query getter calls the compiled parser on the URL's query string.
+
+- id: express-029
+  repo: express
+  type: multi_hop
+  question: How does res.render find, render and send a template?
+  gold:
+    - {path: lib/response.js, symbol: res.render}
+    - {path: lib/application.js, symbol: app.render}
+    - {path: lib/view.js, symbol: View}
+    - {path: lib/view.js, symbol: View.prototype.render}
+  key_facts:
+    - res.render merges res.locals and calls app.render, which by default sends the result or calls next(err).
+    - app.render merges app.locals and options, then creates or reuses a cached View.
+    - View resolves the engine and file path, and View.prototype.render calls the engine.
+    - Synchronous engine callbacks are made asynchronous with process.nextTick.
+
+- id: express-030
+  repo: express
+  type: multi_hop
+  question: Where is authentication handled in this repository, and how are passwords checked?
+  gold:
+    - {path: examples/auth/index.js, symbol: authenticate}
+    - {path: examples/auth/index.js, symbol: restrict}
+    - {path: examples/auth/index.js, lines: [104, 128]}
+  key_facts:
+    - Authentication exists only in the examples/auth example; Express itself has no auth.
+    - authenticate hashes the submitted password with the user's salt (pbkdf2-password) and compares hashes.
+    - On login the session is regenerated to prevent fixation, and the user is stored in req.session.
+    - The restrict middleware lets a request through if req.session.user is set, otherwise it redirects to /login.
+
+- id: express-031
+  repo: express
+  type: multi_hop
+  question: In the examples, how is error-handling middleware set apart from normal middleware, and how are 404s produced?
+  gold:
+    - {path: examples/error-pages/index.js, lines: [63, 77]}
+    - {path: examples/error-pages/index.js, lines: [91, 97]}
+  key_facts:
+    - Error-handling middleware takes four arguments (err, req, res, next).
+    - The 404 handler is the last ordinary middleware and responds with res.format (HTML, JSON or text).
+    - The error handler uses err.status or 500 and renders a 500 page.
+
+- id: express-032
+  repo: express
+  type: multi_hop
+  question: What happens when a route handler throws and the app has no error handler registered?
+  gold:
+    - {path: lib/application.js, symbol: app.handle}
+    - {path: lib/application.js, symbol: logerror}
+  key_facts:
+    - app.handle uses finalhandler as the final "done" callback when none is given.
+    - finalhandler gets the app's env setting and logerror as its onerror hook.
+    - logerror prints the error with console.error unless env is 'test'.
+
+# ---------- unanswerable ----------
+- id: express-033
+  repo: express
+  type: unanswerable
+  question: How does Express rate-limit requests per IP address?
+
+- id: express-034
+  repo: express
+  type: unanswerable
+  question: How does Express handle WebSocket upgrade requests?
+
+- id: express-035
+  repo: express
+  type: unanswerable
+  question: Where does Express validate JWT tokens?
+
+- id: express-036
+  repo: express
+  type: unanswerable
+  question: How does Express set CORS headers for cross-origin requests?
+
+- id: express-037
+  repo: express
+  type: unanswerable
+  question: Where does Express gzip-compress responses?
+
+- id: express-038
+  repo: express
+  type: unanswerable
+  question: How does Express match a request path against route patterns with parameters like /users/:id?
+  notes: A trap. Express 5 delegates matching to the external `router` and `path-to-regexp` packages, which are not in this repo. A good answer says the code is not here; it does not invent it.
+
+- id: express-039
+  repo: express
+  type: unanswerable
+  question: How does Express connect to MongoDB?
+
+- id: express-040
+  repo: express
+  type: unanswerable
+  question: Where does Express generate and check CSRF tokens?

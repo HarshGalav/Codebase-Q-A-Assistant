@@ -1,0 +1,428 @@
+# Eval questions for pallets/flask @ 3.1.3. DRAFT: needs human review.
+# gold: the code a correct answer must be grounded in. key_facts: what a correct answer must say.
+
+# ---------- lookup ----------
+- id: flask-001
+  repo: flask
+  type: lookup
+  question: Where does Flask decide which registered error handler to use for an exception?
+  gold:
+    - {path: src/flask/sansio/app.py, symbol: App._find_error_handler}
+  key_facts:
+    - Blueprint handlers are checked before app-level handlers.
+    - A handler for the specific HTTP status code is preferred over a generic exception-class handler.
+    - It walks the exception class's MRO to find a matching handler.
+
+- id: flask-002
+  repo: flask
+  type: lookup
+  question: Where is the session cookie actually written to the response?
+  gold:
+    - {path: src/flask/sessions.py, symbol: SecureCookieSessionInterface.save_session}
+  key_facts:
+    - The session is serialized and signed, then set with response.set_cookie.
+    - If the session was emptied and modified, the cookie is deleted instead.
+    - 'A "Vary: Cookie" header is added when the session was accessed.'
+
+- id: flask-003
+  repo: flask
+  type: lookup
+  question: Which method is the real WSGI entry point of a Flask application?
+  gold:
+    - {path: src/flask/app.py, symbol: Flask.wsgi_app}
+    - {path: src/flask/app.py, symbol: Flask.__call__}
+  key_facts:
+    - Flask.__call__ just delegates to wsgi_app.
+    - wsgi_app is separate so middleware can wrap app.wsgi_app without losing the app object.
+    - wsgi_app pushes a request context and calls full_dispatch_request.
+
+- id: flask-004
+  repo: flask
+  type: lookup
+  question: Where are Flask's default configuration values defined, and what is the default permanent session lifetime?
+  gold:
+    - {path: src/flask/app.py, symbol: Flask.default_config}
+  key_facts:
+    - Defaults live in Flask.default_config.
+    - PERMANENT_SESSION_LIFETIME defaults to 31 days.
+
+- id: flask-005
+  repo: flask
+  type: lookup
+  question: Where does Flask load FLASK_-prefixed environment variables into the config?
+  gold:
+    - {path: src/flask/config.py, symbol: Config.from_prefixed_env}
+  key_facts:
+    - The prefix (FLASK_ by default) is stripped from the key.
+    - Values are parsed with json.loads and stay strings if parsing fails.
+    - Double underscores (__) set keys in nested dicts.
+
+- id: flask-006
+  repo: flask
+  type: lookup
+  question: When `flask run` is given a module but no app name, how does it find the application?
+  gold:
+    - {path: src/flask/cli.py, symbol: find_best_app}
+  key_facts:
+    - It first looks for attributes named app or application.
+    - Otherwise it uses the only Flask instance in the module, erroring if there are several.
+    - It then tries create_app or make_app factory functions called with no arguments.
+    - It raises NoAppException if nothing is found.
+
+- id: flask-007
+  repo: flask
+  type: lookup
+  question: Where is flash() implemented and where are flashed messages stored?
+  gold:
+    - {path: src/flask/helpers.py, symbol: flash}
+  key_facts:
+    - Messages are stored in the session under the "_flashes" key.
+    - Each entry is a (category, message) tuple; the default category is "message".
+    - The message_flashed signal is sent.
+
+- id: flask-008
+  repo: flask
+  type: lookup
+  question: What salt, key derivation and digest are used to sign session cookies?
+  gold:
+    - {path: src/flask/sessions.py, symbol: SecureCookieSessionInterface.salt}
+    - {path: src/flask/sessions.py, symbol: SecureCookieSessionInterface.key_derivation}
+    - {path: src/flask/sessions.py, symbol: SecureCookieSessionInterface.get_signing_serializer}
+  key_facts:
+    - The salt is "cookie-session".
+    - Key derivation is hmac and the digest is SHA-1.
+    - Signing uses itsdangerous URLSafeTimedSerializer.
+
+- id: flask-009
+  repo: flask
+  type: lookup
+  question: Where are .env and .flaskenv files loaded, and which one wins?
+  gold:
+    - {path: src/flask/cli.py, symbol: load_dotenv}
+  key_facts:
+    - An explicit path takes precedence over .env, which takes precedence over .flaskenv.
+    - Variables already set in os.environ are not overwritten.
+    - It is a no-op (returns False) if python-dotenv is not installed.
+
+- id: flask-010
+  repo: flask
+  type: lookup
+  question: How does Flask run `async def` view functions under a synchronous WSGI server?
+  gold:
+    - {path: src/flask/app.py, symbol: Flask.ensure_sync}
+    - {path: src/flask/app.py, symbol: Flask.async_to_sync}
+  key_facts:
+    - ensure_sync wraps coroutine functions and returns plain functions unchanged.
+    - The wrapping uses asgiref's async_to_sync.
+    - A RuntimeError tells you to install the 'async' extra if asgiref is missing.
+
+- id: flask-011
+  repo: flask
+  type: lookup
+  question: How does MethodView pick which method to call for an incoming request?
+  gold:
+    - {path: src/flask/views.py, symbol: MethodView.dispatch_request}
+  key_facts:
+    - It looks up a method named after the lowercased HTTP method.
+    - HEAD requests fall back to get() if there is no head().
+    - An assertion fails if the method is not implemented.
+
+- id: flask-012
+  repo: flask
+  type: lookup
+  question: Where is the application logger created and what log format does its default handler use?
+  gold:
+    - {path: src/flask/logging.py, symbol: create_logger}
+    - {path: src/flask/logging.py, lines: [52, 55]}  # default_handler + its setFormatter call
+  key_facts:
+    - The logger is named after app.name.
+    - In debug mode the level is set to DEBUG if no level was set.
+    - 'The default format is "[%(asctime)s] %(levelname)s in %(module)s: %(message)s".'
+
+- id: flask-013
+  repo: flask
+  type: lookup
+  question: How does Flask's default JSON provider serialize dates, UUIDs and dataclasses?
+  gold:
+    - {path: src/flask/json/provider.py, symbol: _default}
+  key_facts:
+    - Dates are converted with http_date.
+    - Decimal and UUID values become strings.
+    - Dataclasses are converted with dataclasses.asdict.
+    - Anything else raises TypeError.
+
+- id: flask-014
+  repo: flask
+  type: lookup
+  question: Where is the error raised when you add a route after the app already handled its first request?
+  gold:
+    - {path: src/flask/sansio/app.py, symbol: App._check_setup_finished}
+    - {path: src/flask/sansio/scaffold.py, symbol: setupmethod}
+  key_facts:
+    - Setup methods are wrapped by the setupmethod decorator, which calls _check_setup_finished.
+    - It raises AssertionError when _got_first_request is set.
+
+# ---------- conceptual ----------
+- id: flask-015
+  repo: flask
+  type: conceptual
+  question: How does Flask decide whether to send a Set-Cookie header for the session on a given response?
+  gold:
+    - {path: src/flask/sessions.py, symbol: SessionInterface.should_set_cookie}
+    - {path: src/flask/sessions.py, symbol: SecureCookieSessionInterface.save_session}
+  key_facts:
+    - The cookie is set if the session was modified.
+    - It is also set on every request for permanent sessions when SESSION_REFRESH_EACH_REQUEST is true.
+    - An empty, unmodified session sets no cookie.
+
+- id: flask-016
+  repo: flask
+  type: conceptual
+  question: How are before_request functions executed, and what happens if one of them returns a value?
+  gold:
+    - {path: src/flask/app.py, symbol: Flask.preprocess_request}
+  key_facts:
+    - URL value preprocessors run first.
+    - App-level functions run before blueprint functions.
+    - If a before_request function returns a non-None value, it is used as the response and the view is not called.
+
+- id: flask-017
+  repo: flask
+  type: conceptual
+  question: In what order are after_request functions called?
+  gold:
+    - {path: src/flask/app.py, symbol: Flask.process_response}
+  key_facts:
+    - Functions registered with after_this_request run first.
+    - Blueprint functions run before app functions.
+    - Registered functions run in reverse order of registration.
+    - The session is saved after the after_request functions.
+
+- id: flask-018
+  repo: flask
+  type: conceptual
+  question: What does Flask do with an unhandled exception in production compared with debug or testing mode?
+  gold:
+    - {path: src/flask/app.py, symbol: Flask.handle_exception}
+  key_facts:
+    - With PROPAGATE_EXCEPTIONS (defaulting to testing or debug), the exception is re-raised.
+    - Otherwise the exception is logged and a 500 InternalServerError is returned.
+    - A 500 handler receives the InternalServerError, with the original error in original_exception.
+    - The got_request_exception signal is always sent.
+
+- id: flask-019
+  repo: flask
+  type: conceptual
+  question: How do permanent sessions and session expiry work?
+  gold:
+    - {path: src/flask/sessions.py, symbol: SessionInterface.get_expiration_time}
+    - {path: src/flask/sessions.py, symbol: SecureCookieSessionInterface.open_session}
+  key_facts:
+    - Permanent sessions expire at now plus permanent_session_lifetime.
+    - Non-permanent sessions get no expiry, so they last for the browser session.
+    - On load, the signature is checked with max_age equal to the permanent session lifetime.
+
+- id: flask-020
+  repo: flask
+  type: conceptual
+  question: How can I rotate the secret key without logging out all users?
+  gold:
+    - {path: src/flask/sessions.py, symbol: SecureCookieSessionInterface.get_signing_serializer}
+  key_facts:
+    - SECRET_KEY_FALLBACKS lists old keys that are still accepted.
+    - The current SECRET_KEY is used to sign new cookies.
+    - Without a secret key no signing serializer is created, so sessions are unavailable.
+
+- id: flask-021
+  repo: flask
+  type: conceptual
+  question: How does Flask respond to OPTIONS requests automatically?
+  gold:
+    - {path: src/flask/app.py, symbol: Flask.dispatch_request}
+    - {path: src/flask/app.py, symbol: Flask.make_default_options_response}
+  key_facts:
+    - If the matched rule has provide_automatic_options and the method is OPTIONS, the view is skipped.
+    - The default response sets the Allow header from the URL adapter's allowed methods.
+
+- id: flask-022
+  repo: flask
+  type: conceptual
+  question: What happens when a request contains invalid JSON?
+  gold:
+    - {path: src/flask/wrappers.py, symbol: Request.on_json_loading_failed}
+  key_facts:
+    - A 400 BadRequest is raised.
+    - In debug mode the detailed original error is re-raised; otherwise a generic BadRequest is raised.
+
+- id: flask-023
+  repo: flask
+  type: conceptual
+  question: How can I limit the size of request bodies, and what happens when the limit is exceeded?
+  gold:
+    - {path: src/flask/wrappers.py, symbol: Request.max_content_length}
+  key_facts:
+    - The limit comes from the MAX_CONTENT_LENGTH config, which defaults to None (no limit).
+    - Exceeding it raises 413 RequestEntityTooLarge.
+    - It can be overridden for a single request.
+
+- id: flask-024
+  repo: flask
+  type: conceptual
+  question: How are HTTP exceptions such as 404 handled differently from other exceptions raised in a view?
+  gold:
+    - {path: src/flask/app.py, symbol: Flask.handle_user_exception}
+    - {path: src/flask/app.py, symbol: Flask.handle_http_exception}
+  key_facts:
+    - HTTPExceptions go to handle_http_exception unless trapped.
+    - Routing exceptions and exceptions without a code are returned unchanged.
+    - An HTTPException with no handler is returned as the response itself.
+    - A non-HTTP exception with no handler is re-raised.
+
+# ---------- multi-hop ----------
+- id: flask-025
+  repo: flask
+  type: multi_hop
+  question: Trace a request from the WSGI server calling the app to the view function being invoked.
+  gold:
+    - {path: src/flask/app.py, symbol: Flask.wsgi_app}
+    - {path: src/flask/ctx.py, symbol: RequestContext.push}
+    - {path: src/flask/app.py, symbol: Flask.full_dispatch_request}
+    - {path: src/flask/app.py, symbol: Flask.dispatch_request}
+  key_facts:
+    - wsgi_app creates and pushes a RequestContext, which also pushes an app context if needed.
+    - Pushing the context opens the session and matches the URL.
+    - full_dispatch_request runs before_request functions, then dispatch_request.
+    - dispatch_request calls view_functions[rule.endpoint] with the view args.
+
+- id: flask-026
+  repo: flask
+  type: multi_hop
+  question: When a blueprint is registered with a url_prefix, how does the prefix end up on its routes and endpoints?
+  gold:
+    - {path: src/flask/sansio/blueprints.py, symbol: Blueprint.register}
+    - {path: src/flask/sansio/blueprints.py, symbol: BlueprintSetupState.add_url_rule}
+  key_facts:
+    - register creates a BlueprintSetupState and runs the blueprint's deferred functions with it.
+    - BlueprintSetupState.add_url_rule joins url_prefix and the rule.
+    - Endpoints are prefixed with the blueprint's (dotted) name.
+    - Nested blueprints combine parent and child url_prefix values.
+
+- id: flask-027
+  repo: flask
+  type: multi_hop
+  question: How is the session opened at the start of a request and saved at the end?
+  gold:
+    - {path: src/flask/ctx.py, symbol: RequestContext.push}
+    - {path: src/flask/sessions.py, symbol: SecureCookieSessionInterface.open_session}
+    - {path: src/flask/app.py, symbol: Flask.process_response}
+  key_facts:
+    - RequestContext.push calls session_interface.open_session, using a null session if it returns None.
+    - open_session reads and verifies the signed cookie; a bad signature gives an empty session.
+    - process_response calls save_session unless the session is a null session.
+
+- id: flask-028
+  repo: flask
+  type: multi_hop
+  question: When does an error handler registered on a blueprint take precedence over the app's handler?
+  gold:
+    - {path: src/flask/sansio/app.py, symbol: App._find_error_handler}
+    - {path: src/flask/wrappers.py, symbol: Request.blueprints}
+  key_facts:
+    - Handlers for the request's blueprints are checked before the app's.
+    - request.blueprints comes from the matched endpoint name, including parent blueprints.
+    - If URL matching failed, there is no blueprint, so only app handlers apply.
+
+- id: flask-029
+  repo: flask
+  type: multi_hop
+  question: How are teardown_request and teardown_appcontext functions guaranteed to run even when an exception occurs?
+  gold:
+    - {path: src/flask/app.py, symbol: Flask.wsgi_app}
+    - {path: src/flask/ctx.py, symbol: RequestContext.pop}
+    - {path: src/flask/app.py, symbol: Flask.do_teardown_request}
+    - {path: src/flask/app.py, symbol: Flask.do_teardown_appcontext}
+  key_facts:
+    - wsgi_app pops the context in a finally block, passing the error.
+    - RequestContext.pop calls do_teardown_request, then pops the app context.
+    - Teardown functions receive the exception and run in reverse registration order.
+
+- id: flask-030
+  repo: flask
+  type: multi_hop
+  question: How does a view's return value, such as a dict or a tuple, become a Response object?
+  gold:
+    - {path: src/flask/app.py, symbol: Flask.full_dispatch_request}
+    - {path: src/flask/app.py, symbol: Flask.finalize_request}
+    - {path: src/flask/app.py, symbol: Flask.make_response}
+  key_facts:
+    - full_dispatch_request passes the view's return value to finalize_request.
+    - finalize_request calls make_response, then process_response.
+    - make_response converts dicts and lists to JSON and unpacks (body, status, headers) tuples.
+
+- id: flask-031
+  repo: flask
+  type: multi_hop
+  question: In tests, how can I modify the session directly before making a request with the test client?
+  gold:
+    - {path: src/flask/testing.py, symbol: FlaskClient.session_transaction}
+    - {path: src/flask/app.py, symbol: Flask.test_client}
+  key_facts:
+    - FlaskClient.session_transaction is a context manager that yields the session.
+    - It opens the session from the client's cookies inside a test request context.
+    - On exit it saves the session and updates the client's cookies.
+    - It raises TypeError if the client was created with use_cookies=False.
+
+- id: flask-032
+  repo: flask
+  type: multi_hop
+  question: How do flashed messages get from flash() in one request to the template in the next?
+  gold:
+    - {path: src/flask/helpers.py, symbol: flash}
+    - {path: src/flask/helpers.py, symbol: get_flashed_messages}
+  key_facts:
+    - flash appends (category, message) to session["_flashes"].
+    - get_flashed_messages pops "_flashes" from the session and caches it on the request context.
+    - Later calls in the same request return the same messages, optionally filtered by category.
+
+# ---------- unanswerable ----------
+- id: flask-033
+  repo: flask
+  type: unanswerable
+  question: How does Flask rate-limit requests per client IP address?
+
+- id: flask-034
+  repo: flask
+  type: unanswerable
+  question: Where does Flask verify JWT bearer tokens on incoming requests?
+
+- id: flask-035
+  repo: flask
+  type: unanswerable
+  question: Where does Flask gzip-compress response bodies?
+
+- id: flask-036
+  repo: flask
+  type: unanswerable
+  question: Which OAuth providers does Flask's built-in login support?
+
+- id: flask-037
+  repo: flask
+  type: unanswerable
+  question: How does Flask add CORS headers to cross-origin responses?
+
+- id: flask-038
+  repo: flask
+  type: unanswerable
+  question: How does Flask run database schema migrations on startup?
+
+- id: flask-039
+  repo: flask
+  type: unanswerable
+  question: Where does Flask hash user passwords with bcrypt?
+  notes: Check that the tutorial (examples/tutorial) uses werkzeug's generate_password_hash, not bcrypt.
+
+- id: flask-040
+  repo: flask
+  type: unanswerable
+  question: How does Flask's built-in admin dashboard list registered routes for administrators?
+  notes: '`flask routes` exists (CLI), but there is no admin dashboard: an answer that conflates the two is wrong.'

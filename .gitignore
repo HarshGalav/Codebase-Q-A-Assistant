@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 .venv/
 .env
+data/
+.coverage
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/

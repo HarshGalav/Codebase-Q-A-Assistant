@@ -1,0 +1,425 @@
+# Eval questions for encode/httpx @ 0.29.0. DRAFT: needs human review.
+
+# ---------- lookup ----------
+- id: httpx-001
+  repo: httpx
+  type: lookup
+  question: Where does httpx decide which HTTP method to use when following a redirect?
+  gold:
+    - {path: httpx/_client.py, symbol: BaseClient._redirect_method}
+  key_facts:
+    - A 303 response switches the method to GET, except for HEAD.
+    - A 302 response also switches to GET (browser behaviour), except for HEAD.
+    - A POST that gets a 301 is turned into a GET.
+
+- id: httpx-002
+  repo: httpx
+  type: lookup
+  question: Where is the Authorization header removed when a request is redirected?
+  gold:
+    - {path: httpx/_client.py, symbol: BaseClient._redirect_headers}
+    - {path: httpx/_client.py, symbol: _same_origin}
+    - {path: httpx/_client.py, symbol: _is_https_redirect}
+  key_facts:
+    - Authorization is stripped when the redirect leaves the original origin.
+    - An http to https upgrade on the same host with default ports keeps the header.
+    - The Host header is updated and the Cookie header is removed.
+
+- id: httpx-003
+  repo: httpx
+  type: lookup
+  question: What are httpx's default timeout, connection pool limits and maximum number of redirects?
+  gold:
+    - {path: httpx/_config.py, symbol: DEFAULT_TIMEOUT_CONFIG}
+    - {path: httpx/_config.py, symbol: DEFAULT_LIMITS}
+    - {path: httpx/_config.py, symbol: DEFAULT_MAX_REDIRECTS}
+  key_facts:
+    - The default timeout is 5 seconds.
+    - The defaults are 100 max connections and 20 keep-alive connections.
+    - The default maximum is 20 redirects.
+
+- id: httpx-004
+  repo: httpx
+  type: lookup
+  question: How are httpcore exceptions translated into httpx exceptions?
+  gold:
+    - {path: httpx/_transports/default.py, symbol: map_httpcore_exceptions}
+    - {path: httpx/_transports/default.py, symbol: _load_httpcore_exceptions}
+  key_facts:
+    - A dict maps each httpcore exception class to an httpx exception class.
+    - The most specific matching httpx exception is chosen.
+    - The new exception is raised "from" the original httpcore exception.
+
+- id: httpx-005
+  repo: httpx
+  type: lookup
+  question: Where is the HTTP Basic authentication header built?
+  gold:
+    - {path: httpx/_auth.py, symbol: BasicAuth._build_auth_header}
+  key_facts:
+    - Username and password are joined with a colon.
+    - The result is base64-encoded and prefixed with "Basic ".
+
+- id: httpx-006
+  repo: httpx
+  type: lookup
+  question: Which Content-Encoding values can httpx decode?
+  gold:
+    - {path: httpx/_decoders.py, symbol: SUPPORTED_DECODERS}
+  key_facts:
+    - identity, gzip and deflate are always supported.
+    - br (Brotli) is supported only when the brotli package is installed.
+    - zstd is supported only when the zstandard package is installed.
+
+- id: httpx-007
+  repo: httpx
+  type: lookup
+  question: Where does httpx raise an error for an unsuccessful response status?
+  gold:
+    - {path: httpx/_models.py, symbol: Response.raise_for_status}
+  key_facts:
+    - raise_for_status raises HTTPStatusError for any non-2xx status, including redirects.
+    - It returns the response itself on success.
+    - It raises RuntimeError if the response has no request attached.
+
+- id: httpx-008
+  repo: httpx
+  type: lookup
+  question: How does httpx hide sensitive header values like Authorization when headers are printed?
+  gold:
+    - {path: httpx/_models.py, symbol: _obfuscate_sensitive_headers}
+    - {path: httpx/_models.py, symbol: SENSITIVE_HEADERS}
+    - {path: httpx/_models.py, symbol: Headers.__repr__}
+  key_facts:
+    - authorization and proxy-authorization are treated as sensitive.
+    - Their values are replaced with "[secure]" in the Headers repr.
+
+- id: httpx-009
+  repo: httpx
+  type: lookup
+  question: What happens if I create a Client with http2=True but the h2 package isn't installed?
+  gold:
+    - {path: httpx/_client.py, symbol: Client.__init__}
+  key_facts:
+    - Client.__init__ tries to import h2.
+    - It raises ImportError, telling you to install httpx[http2].
+
+- id: httpx-010
+  repo: httpx
+  type: lookup
+  question: How is response.elapsed measured?
+  gold:
+    - {path: httpx/_client.py, symbol: BoundSyncStream}
+    - {path: httpx/_client.py, symbol: Client._send_single_request}
+  key_facts:
+    - A perf_counter start time is taken before the request is sent.
+    - elapsed is set when the response stream is closed, by BoundSyncStream.close.
+
+- id: httpx-011
+  repo: httpx
+  type: lookup
+  question: Where does httpx read proxy settings from environment variables?
+  gold:
+    - {path: httpx/_utils.py, symbol: get_environment_proxies}
+  key_facts:
+    - It uses urllib's getproxies for the http, https and all schemes.
+    - NO_PROXY hosts are mapped to None, meaning no proxy.
+    - NO_PROXY=* disables all proxies.
+
+- id: httpx-012
+  repo: httpx
+  type: lookup
+  question: What lifecycle states does a Client have, and what happens if you use a closed client?
+  gold:
+    - {path: httpx/_client.py, symbol: ClientState}
+    - {path: httpx/_client.py, symbol: Client.send}
+    - {path: httpx/_client.py, symbol: Client.__enter__}
+  key_facts:
+    - The states are UNOPENED, OPENED and CLOSED.
+    - Sending a request on a closed client raises RuntimeError.
+    - A client cannot be opened more than once or reopened after closing.
+
+- id: httpx-013
+  repo: httpx
+  type: lookup
+  question: How does httpx decide which text encoding to use for response.text?
+  gold:
+    - {path: httpx/_models.py, symbol: Response.encoding}
+  key_facts:
+    - An explicitly set encoding wins.
+    - Next comes the charset from the Content-Type header.
+    - Otherwise default_encoding is used, which can be a string or a callable for autodetection.
+    - The final fallback is utf-8.
+
+- id: httpx-014
+  repo: httpx
+  type: lookup
+  question: Where is TooManyRedirects raised?
+  gold:
+    - {path: httpx/_client.py, symbol: Client._send_handling_redirects}
+  key_facts:
+    - It is raised when the redirect history grows longer than max_redirects.
+
+# ---------- conceptual ----------
+- id: httpx-015
+  repo: httpx
+  type: conceptual
+  question: How does httpx.Timeout interpret the arguments passed to it?
+  gold:
+    - {path: httpx/_config.py, symbol: Timeout.__init__}
+  key_facts:
+    - There are four timeouts, connect, read, write and pool.
+    - A single value applies to all four, and keyword arguments override individual ones.
+    - A tuple is read as (connect, read, write, pool).
+    - ValueError is raised if there is no default and not all four are set.
+
+- id: httpx-016
+  repo: httpx
+  type: conceptual
+  question: How does httpx pick which transport or proxy to use for a particular URL?
+  gold:
+    - {path: httpx/_client.py, symbol: Client._transport_for_url}
+    - {path: httpx/_utils.py, symbol: URLPattern.matches}
+    - {path: httpx/_utils.py, symbol: URLPattern.priority}
+  key_facts:
+    - Mount patterns are checked from most to least specific.
+    - Patterns with a port, longer hosts and longer schemes take priority.
+    - A mount set to None, or no match, uses the default transport.
+
+- id: httpx-017
+  repo: httpx
+  type: conceptual
+  question: How does Digest authentication work in httpx?
+  gold:
+    - {path: httpx/_auth.py, symbol: DigestAuth.auth_flow}
+  key_facts:
+    - The request is sent first, with an Authorization header if a previous challenge is known.
+    - A 401 with a "WWW-Authenticate Digest" challenge is parsed.
+    - The request is retried with a computed Authorization header and the nonce count reset to 1.
+
+- id: httpx-018
+  repo: httpx
+  type: conceptual
+  question: With follow_redirects=False, how can I follow a redirect manually?
+  gold:
+    - {path: httpx/_client.py, symbol: Client._send_handling_redirects}
+    - {path: httpx/_client.py, symbol: BaseClient._build_redirect_request}
+  key_facts:
+    - The redirect response is returned instead of being followed.
+    - response.next_request holds the already-built redirect request, which you can send yourself.
+
+- id: httpx-019
+  repo: httpx
+  type: conceptual
+  question: How does httpx handle relative or malformed Location headers when redirecting?
+  gold:
+    - {path: httpx/_client.py, symbol: BaseClient._redirect_url}
+  key_facts:
+    - An invalid URL raises RemoteProtocolError.
+    - A URL with a scheme but no host gets the original request's host.
+    - Relative URLs are joined with the request URL.
+    - The original fragment is kept if the new URL has none.
+
+- id: httpx-020
+  repo: httpx
+  type: conceptual
+  question: What does the retries option on HTTPTransport do, and what is its default?
+  gold:
+    - {path: httpx/_transports/default.py, symbol: HTTPTransport.__init__}
+  key_facts:
+    - retries defaults to 0.
+    - It is passed through to httpcore's connection pool; httpx itself does not implement retry logic.
+
+- id: httpx-021
+  repo: httpx
+  type: conceptual
+  question: How are responses with several Content-Encoding values decoded?
+  gold:
+    - {path: httpx/_models.py, symbol: Response._get_content_decoder}
+    - {path: httpx/_decoders.py, symbol: MultiDecoder}
+  key_facts:
+    - The header is split on commas and unknown encodings are skipped.
+    - Several decoders are combined in a MultiDecoder, which decodes in reverse order of application.
+    - With no known encodings, IdentityDecoder is used.
+
+- id: httpx-022
+  repo: httpx
+  type: conceptual
+  question: How does WSGITransport call a WSGI application without a network?
+  gold:
+    - {path: httpx/_transports/wsgi.py, symbol: WSGITransport.handle_request}
+  key_facts:
+    - It builds a WSGI environ from the request, with headers becoming HTTP_ keys.
+    - It calls the app with a start_response that records the status and headers.
+    - App exceptions are re-raised if raise_app_exceptions is set.
+    - The result is wrapped in a Response with a WSGIByteStream.
+
+- id: httpx-023
+  repo: httpx
+  type: conceptual
+  question: How can I test code that uses httpx without making real network calls?
+  gold:
+    - {path: httpx/_transports/mock.py, symbol: MockTransport}
+  key_facts:
+    - MockTransport takes a handler function that receives the request and returns a Response.
+    - It works with both sync and async clients, and async handlers are awaited.
+
+- id: httpx-024
+  repo: httpx
+  type: conceptual
+  question: What is the exception hierarchy for timeouts in httpx?
+  gold:
+    - {path: httpx/_exceptions.py, symbol: TimeoutException}
+    - {path: httpx/_exceptions.py, symbol: ConnectTimeout}
+    - {path: httpx/_exceptions.py, symbol: PoolTimeout}
+  key_facts:
+    - TimeoutException subclasses TransportError, which subclasses RequestError and HTTPError.
+    - The concrete timeouts are ConnectTimeout, ReadTimeout, WriteTimeout and PoolTimeout.
+
+# ---------- multi-hop ----------
+- id: httpx-025
+  repo: httpx
+  type: multi_hop
+  question: Trace what happens when I call client.get(url), down to the point where bytes are read from the network.
+  gold:
+    - {path: httpx/_client.py, symbol: Client.request}
+    - {path: httpx/_client.py, symbol: Client.send}
+    - {path: httpx/_client.py, symbol: Client._send_single_request}
+    - {path: httpx/_transports/default.py, symbol: HTTPTransport.handle_request}
+  key_facts:
+    - request builds the request with build_request and calls send.
+    - send applies auth and redirect handling through _send_handling_auth and _send_handling_redirects.
+    - _send_single_request picks a transport and calls handle_request.
+    - HTTPTransport.handle_request converts to an httpcore.Request and calls the connection pool.
+
+- id: httpx-026
+  repo: httpx
+  type: multi_hop
+  question: How do authentication and redirects interact? Is the Authorization header sent to a different host after a redirect?
+  gold:
+    - {path: httpx/_client.py, symbol: Client._send_handling_auth}
+    - {path: httpx/_client.py, symbol: Client._send_handling_redirects}
+    - {path: httpx/_client.py, symbol: BaseClient._redirect_headers}
+  key_facts:
+    - The auth flow wraps redirect handling, and each auth step sends through _send_handling_redirects.
+    - Redirect requests are built from the previous request's headers.
+    - Authorization is removed when the redirect goes to a different origin, except for http to https upgrades.
+
+- id: httpx-027
+  repo: httpx
+  type: multi_hop
+  question: How are cookies from a response stored and then sent on later requests, including redirects?
+  gold:
+    - {path: httpx/_client.py, symbol: Client._send_single_request}
+    - {path: httpx/_client.py, symbol: BaseClient._build_redirect_request}
+    - {path: httpx/_client.py, symbol: BaseClient._redirect_headers}
+  key_facts:
+    - _send_single_request calls self.cookies.extract_cookies(response).
+    - Redirect requests use the client's cookie jar (Cookies(self.cookies)).
+    - The original Cookie header is dropped on redirect so the jar decides what to send.
+
+- id: httpx-028
+  repo: httpx
+  type: multi_hop
+  question: When are event hooks called, and do response hooks see intermediate redirect responses?
+  gold:
+    - {path: httpx/_client.py, lines: [261, 270]}  # event_hooks getter + setter
+    - {path: httpx/_client.py, symbol: Client._send_handling_redirects}
+  key_facts:
+    - Hooks are stored per event, "request" and "response".
+    - Request hooks run before each request is sent, including redirect requests.
+    - Response hooks run on every response, including intermediate redirect responses.
+
+- id: httpx-029
+  repo: httpx
+  type: multi_hop
+  question: When a read timeout happens inside httpcore, how does it reach my code?
+  gold:
+    - {path: httpx/_transports/default.py, symbol: HTTPTransport.handle_request}
+    - {path: httpx/_transports/default.py, symbol: map_httpcore_exceptions}
+    - {path: httpx/_exceptions.py, symbol: ReadTimeout}
+  key_facts:
+    - The pool call in handle_request runs inside map_httpcore_exceptions.
+    - httpcore.ReadTimeout is mapped to httpx.ReadTimeout, the most specific match.
+    - httpx.ReadTimeout is a TimeoutException, so catching TimeoutException also works.
+
+- id: httpx-030
+  repo: httpx
+  type: multi_hop
+  question: How does setting NO_PROXY=localhost cause requests to localhost to bypass the proxy?
+  gold:
+    - {path: httpx/_utils.py, symbol: get_environment_proxies}
+    - {path: httpx/_client.py, symbol: BaseClient._get_proxy_map}
+    - {path: httpx/_client.py, symbol: Client._transport_for_url}
+  key_facts:
+    - get_environment_proxies maps "all://localhost" to None.
+    - _get_proxy_map turns environment proxies into mounts when trust_env allows it.
+    - _transport_for_url uses the default, non-proxy transport for a mount whose value is None.
+
+- id: httpx-031
+  repo: httpx
+  type: multi_hop
+  question: When a POST is redirected with a 303, what happens to the request body and its headers?
+  gold:
+    - {path: httpx/_client.py, symbol: BaseClient._redirect_method}
+    - {path: httpx/_client.py, symbol: BaseClient._redirect_stream}
+    - {path: httpx/_client.py, symbol: BaseClient._redirect_headers}
+  key_facts:
+    - The method changes to GET.
+    - The body stream is dropped (None) because the method changed to GET.
+    - The Content-Length and Transfer-Encoding headers are removed.
+
+- id: httpx-032
+  repo: httpx
+  type: multi_hop
+  question: How is gzip-compressed response content decompressed when streaming with iter_bytes()?
+  gold:
+    - {path: httpx/_models.py, symbol: Response.iter_bytes}
+    - {path: httpx/_models.py, symbol: Response._get_content_decoder}
+    - {path: httpx/_decoders.py, symbol: GZipDecoder}
+  key_facts:
+    - iter_bytes reads raw chunks with iter_raw and passes them through the content decoder.
+    - The decoder is chosen from the Content-Encoding header.
+    - GZipDecoder uses zlib to decompress incrementally.
+
+# ---------- unanswerable ----------
+- id: httpx-033
+  repo: httpx
+  type: unanswerable
+  question: How does httpx's circuit breaker stop sending requests to a failing host?
+
+- id: httpx-034
+  repo: httpx
+  type: unanswerable
+  question: Where does httpx enforce a client-side rate limit on outgoing requests?
+
+- id: httpx-035
+  repo: httpx
+  type: unanswerable
+  question: How does httpx build and validate GraphQL queries?
+
+- id: httpx-036
+  repo: httpx
+  type: unanswerable
+  question: Where does httpx sign requests with a JWT?
+
+- id: httpx-037
+  repo: httpx
+  type: unanswerable
+  question: How does httpx persist the cookie jar to disk between program runs?
+
+- id: httpx-038
+  repo: httpx
+  type: unanswerable
+  question: Where does httpx export Prometheus metrics about request latency?
+
+- id: httpx-039
+  repo: httpx
+  type: unanswerable
+  question: How does httpx retry 5xx responses with exponential backoff?
+  notes: A trap. HTTPTransport has a `retries` option (connection retries delegated to httpcore), but there is no status-based retry or backoff in httpx.
+
+- id: httpx-040
+  repo: httpx
+  type: unanswerable
+  question: How does httpx parse HTML responses into a DOM tree?
