@@ -20,5 +20,12 @@ class Span:
     def overlaps(self, other: Span) -> bool:
         return self.path == other.path and self.start <= other.end and other.start <= self.end
 
+    @classmethod
+    def parse(cls, text: str) -> Span:
+        """Inverse of str(): ``path:start-end``."""
+        path, _, lines = text.rpartition(":")
+        start, _, end = lines.partition("-")
+        return cls(path, int(start), int(end or start))
+
     def __str__(self) -> str:
         return f"{self.path}:{self.start}-{self.end}"

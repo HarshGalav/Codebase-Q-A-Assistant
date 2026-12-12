@@ -1,0 +1,2105 @@
+{
+ "config": {
+  "name": "p1-baseline",
+  "description": "Naive baseline. 40-line windows (10-line overlap), dense retrieval only (nomic-embed-text via Ollama), top-5 chunks in a plain prompt, free-text answer, no verification.\n",
+  "chunker": {
+   "kind": "lines",
+   "size": 40,
+   "overlap": 10
+  },
+  "embedder": {
+   "provider": "ollama",
+   "model": "nomic-embed-text",
+   "document_prefix": "search_document: ",
+   "query_prefix": "search_query: ",
+   "max_chars": 3000,
+   "batch_size": 16
+  },
+  "retrieval": {
+   "top_k": 10
+  },
+  "generation": {
+   "model": "qwen2.5-coder:3b",
+   "context_k": 5,
+   "temperature": 0.0,
+   "num_ctx": 8192,
+   "max_tokens": 512
+  }
+ },
+ "split": "dev",
+ "dataset_hash": "2f738b529a98",
+ "git": "f57c784-dirty",
+ "created": "2026-12-12T10:48:43+00:00",
+ "metrics": {
+  "n": 48,
+  "n_answerable": 39,
+  "retrieval": {
+   "recall@5": 0.4167,
+   "recall@10": 0.515,
+   "file_recall@10": 0.6752,
+   "mrr": 0.2951,
+   "ndcg@10": 0.32,
+   "recall@10_by_type": {
+    "conceptual": 0.5,
+    "lookup": 0.5833,
+    "multi_hop": 0.3981
+   }
+  },
+  "generation": {
+   "n_citations": 6,
+   "citation_validity": 0.6667,
+   "citation_precision": 0.0,
+   "citation_recall": 0.0,
+   "cited_answer_rate": 0.1935,
+   "abstention": {
+    "precision": 0.4667,
+    "recall": 0.7778,
+    "f1": 0.5833,
+    "false_abstain_rate": 0.2051
+   },
+   "latency_p50_s": 18.51,
+   "latency_p95_s": 29.32
+  }
+ },
+ "records": [
+  {
+   "id": "express-007",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/utils.js:249-257",
+    "lib/utils.js:130-152"
+   ],
+   "retrieved": [
+    "History.md:2551-2590",
+    "test/res.send.js:421-460",
+    "lib/utils.js:241-271",
+    "test/res.send.js:451-490",
+    "History.md:1651-1690",
+    "test/res.send.js:181-220",
+    "test/res.send.js:481-520",
+    "test/res.sendFile.js:61-100",
+    "History.md:1621-1660",
+    "test/res.send.js:541-580"
+   ],
+   "scores": [
+    0.7476,
+    0.7446,
+    0.7396,
+    0.7211,
+    0.7016,
+    0.6969,
+    0.6919,
+    0.69,
+    0.6858,
+    0.6854
+   ],
+   "answer": "ETags for responses are generated in the `lib/utils.js` file at line 241.",
+   "citations": [
+    "lib/utils.js:241-241"
+   ],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.071,
+    "generate_s": 1.506,
+    "total_s": 1.576,
+    "prompt_tokens": 1678
+   }
+  },
+  {
+   "id": "express-009",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/response.js:715-722"
+   ],
+   "retrieved": [
+    "test/res.clearCookie.js:1-40",
+    "History.md:2821-2860",
+    "lib/response.js:691-730",
+    "History.md:3331-3370",
+    "History.md:2851-2890",
+    "test/res.clearCookie.js:31-62",
+    "test/acceptance/cookies.js:31-70",
+    "History.md:361-400",
+    "test/acceptance/auth.js:1-40",
+    "test/res.cookie.js:271-295"
+   ],
+   "scores": [
+    0.7359,
+    0.7267,
+    0.7191,
+    0.7024,
+    0.6939,
+    0.6912,
+    0.6882,
+    0.6765,
+    0.6739,
+    0.6719
+   ],
+   "answer": "res.clearCookie removes a cookie by setting its expiration date to the past. This causes the browser to delete the cookie.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.047,
+    "generate_s": 1.847,
+    "total_s": 1.893,
+    "prompt_tokens": 1637
+   }
+  },
+  {
+   "id": "express-010",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/view.js:104-123",
+    "lib/view.js:169-187"
+   ],
+   "retrieved": [
+    "History.md:3211-3250",
+    "Readme.md:121-160",
+    "test/app.render.js:121-160",
+    "lib/view.js:1-40",
+    "examples/view-constructor/index.js:31-48",
+    "lib/application.js:271-310",
+    "test/res.render.js:181-220",
+    "examples/view-constructor/index.js:1-40",
+    "test/app.render.js:271-310",
+    "test/res.render.js:121-160"
+   ],
+   "scores": [
+    0.6948,
+    0.6586,
+    0.6529,
+    0.6461,
+    0.6394,
+    0.639,
+    0.6368,
+    0.6364,
+    0.6341,
+    0.6329
+   ],
+   "answer": "Express locates a view template file on disk by using the `views` setting, which specifies the directory where the templates are stored. It then constructs the full path to the template file by joining the `views` directory with the template name and extension. This is done using the `path.join` function.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.049,
+    "generate_s": 5.149,
+    "total_s": 5.197,
+    "prompt_tokens": 1395
+   }
+  },
+  {
+   "id": "express-012",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/response.js:1026-1050",
+    "lib/response.js:236-250"
+   ],
+   "retrieved": [
+    "test/res.jsonp.js:271-310",
+    "test/res.jsonp.js:241-280",
+    "test/res.json.js:91-130",
+    "lib/response.js:1021-1050",
+    "test/res.json.js:121-160",
+    "History.md:571-610",
+    "test/res.jsonp.js:301-330",
+    "test/res.json.js:151-186",
+    "test/res.jsonp.js:61-100",
+    "History.md:2731-2770"
+   ],
+   "scores": [
+    0.7805,
+    0.7792,
+    0.7669,
+    0.753,
+    0.7468,
+    0.7222,
+    0.7141,
+    0.7065,
+    0.7034,
+    0.6975
+   ],
+   "answer": "The 'json escape' setting is applied in the following code:\n\n```javascript\napp.enable('json escape')\n```\n\nThis line is found in the `test/res.jsonp.js` file at line 271.",
+   "citations": [
+    "test/res.jsonp.js:271-271"
+   ],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.071,
+    "generate_s": 16.33,
+    "total_s": 16.401,
+    "prompt_tokens": 1502
+   }
+  },
+  {
+   "id": "express-013",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/express.js:36-56"
+   ],
+   "retrieved": [
+    "test/app.param.js:61-100",
+    "Readme.md:121-160",
+    "History.md:3241-3280",
+    "lib/express.js:1-40",
+    "test/express.json.js:721-755",
+    "test/app.router.js:931-970",
+    "test/res.status.js:121-160",
+    "test/req.query.js:91-106",
+    "examples/hello-world/index.js:1-15",
+    "History.md:3061-3100"
+   ],
+   "scores": [
+    0.7244,
+    0.717,
+    0.7103,
+    0.697,
+    0.6897,
+    0.6881,
+    0.6878,
+    0.6856,
+    0.6855,
+    0.6854
+   ],
+   "answer": "Calling `express()` creates an instance of an Express application. This instance is a function that can be used to handle HTTP requests and responses.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.095,
+    "generate_s": 13.404,
+    "total_s": 13.499,
+    "prompt_tokens": 1362
+   }
+  },
+  {
+   "id": "express-014",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/request.js:418-431",
+    "lib/request.js:444-458"
+   ],
+   "retrieved": [
+    "lib/request.js:421-460",
+    "test/req.hostname.js:121-160",
+    "test/req.hostname.js:61-100",
+    "test/req.hostname.js:151-188",
+    "lib/request.js:391-430",
+    "test/req.hostname.js:91-130",
+    "test/req.ip.js:61-100",
+    "test/req.host.js:61-100",
+    "test/req.subdomains.js:31-70",
+    "test/req.ips.js:1-40"
+   ],
+   "scores": [
+    0.7631,
+    0.7421,
+    0.726,
+    0.7209,
+    0.717,
+    0.7156,
+    0.7148,
+    0.714,
+    0.7083,
+    0.6942
+   ],
+   "answer": "req.hostname handles X-Forwarded-Host by checking if the \"trust proxy\" setting is enabled. If it is, it uses the \"X-Forwarded-Host\" header field if it exists and is trusted. If not, it falls back to the \"Host\" header field. For IPv6 addresses, it handles the square bracket notation by finding the first occurrence of ']' and using the substring before it as the hostname.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.082,
+    "generate_s": 17.552,
+    "total_s": 17.633,
+    "prompt_tokens": 1378
+   }
+  },
+  {
+   "id": "express-019",
+   "repo": "express",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "lib/application.js:522-575"
+   ],
+   "retrieved": [
+    "test/app.render.js:271-310",
+    "test/app.render.js:241-280",
+    "test/app.render.js:121-160",
+    "test/app.render.js:331-370",
+    "test/res.render.js:181-220",
+    "History.md:3751-3790",
+    "lib/application.js:541-580",
+    "test/app.render.js:211-250",
+    "test/app.render.js:361-392",
+    "test/res.render.js:121-160"
+   ],
+   "scores": [
+    0.7474,
+    0.7199,
+    0.7052,
+    0.7003,
+    0.6995,
+    0.6975,
+    0.6962,
+    0.6951,
+    0.6928,
+    0.6886
+   ],
+   "answer": "View caching works by storing the rendered output of a template in memory so that it can be reused when the same template is rendered with the same options. This can improve performance by reducing the number of times the template needs to be parsed and rendered.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.083,
+    "generate_s": 15.691,
+    "total_s": 15.774,
+    "prompt_tokens": 1430
+   }
+  },
+  {
+   "id": "express-020",
+   "repo": "express",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "lib/application.js:190-244",
+    "lib/application.js:90-141"
+   ],
+   "retrieved": [
+    "History.md:3481-3520",
+    "test/app.use.js:31-70",
+    "lib/application.js:391-430",
+    "lib/application.js:91-130",
+    "lib/application.js:361-400",
+    "lib/application.js:121-160",
+    "test/app.response.js:91-130",
+    "test/app.use.js:1-40",
+    "test/app.response.js:31-70",
+    "test/app.use.js:61-100"
+   ],
+   "scores": [
+    0.714,
+    0.6994,
+    0.6933,
+    0.693,
+    0.6927,
+    0.683,
+    0.6808,
+    0.6692,
+    0.6677,
+    0.6627
+   ],
+   "answer": "The sub-app mounted with `app.use` inherits settings from its parent by setting the `trustProxy` and `query parser` settings. This is done in the `app.use` method, where the parent's settings are copied to the sub-app.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.105,
+    "generate_s": 14.025,
+    "total_s": 14.131,
+    "prompt_tokens": 1241
+   }
+  },
+  {
+   "id": "express-023",
+   "repo": "express",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "lib/request.js:297-315"
+   ],
+   "retrieved": [
+    "test/req.ip.js:61-100",
+    "test/req.ips.js:31-70",
+    "test/req.ip.js:31-70",
+    "test/req.host.js:61-100",
+    "test/req.ip.js:91-113",
+    "test/req.hostname.js:61-100",
+    "test/req.hostname.js:91-130",
+    "test/req.host.js:91-130",
+    "test/req.secure.js:31-70",
+    "test/req.ips.js:61-71"
+   ],
+   "scores": [
+    0.7856,
+    0.7669,
+    0.7579,
+    0.7473,
+    0.7464,
+    0.7454,
+    0.7435,
+    0.7416,
+    0.7412,
+    0.7406
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.05,
+    "generate_s": 11.608,
+    "total_s": 11.657,
+    "prompt_tokens": 1343
+   }
+  },
+  {
+   "id": "express-024",
+   "repo": "express",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "lib/response.js:126-222"
+   ],
+   "retrieved": [
+    "test/res.status.js:31-70",
+    "test/express.urlencoded.js:811-828",
+    "History.md:1111-1150",
+    "History.md:391-430",
+    "History.md:1-40",
+    "test/res.sendFile.js:361-400",
+    "lib/response.js:331-370",
+    "History.md:361-400",
+    "History.md:1711-1750",
+    "test/res.status.js:61-100"
+   ],
+   "scores": [
+    0.6536,
+    0.6527,
+    0.6502,
+    0.6456,
+    0.6437,
+    0.6396,
+    0.6367,
+    0.6357,
+    0.6334,
+    0.6272
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.07,
+    "generate_s": 23.916,
+    "total_s": 23.986,
+    "prompt_tokens": 2627
+   }
+  },
+  {
+   "id": "express-027",
+   "repo": "express",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "lib/application.js:351-383",
+    "lib/utils.js:130-152",
+    "lib/response.js:126-222"
+   ],
+   "retrieved": [
+    "History.md:2551-2590",
+    "test/res.send.js:541-580",
+    "test/res.send.js:181-220",
+    "History.md:1651-1690",
+    "test/res.send.js:451-490",
+    "test/res.send.js:421-460",
+    "History.md:1741-1780",
+    "test/res.send.js:511-550",
+    "test/res.send.js:481-520",
+    "lib/application.js:361-400"
+   ],
+   "scores": [
+    0.7695,
+    0.7425,
+    0.7371,
+    0.7351,
+    0.728,
+    0.7203,
+    0.7194,
+    0.7153,
+    0.7087,
+    0.703
+   ],
+   "answer": "When you call `app.set('etag', 'strong')`, it sets the ETag generation strategy for the Express application to use a strong ETag. This means that the ETag will be a hash of the entire response body, which provides a more secure and reliable way to determine if the response has changed. This is particularly useful for caching and content negotiation in web applications.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.061,
+    "generate_s": 18.769,
+    "total_s": 18.83,
+    "prompt_tokens": 1819
+   }
+  },
+  {
+   "id": "express-028",
+   "repo": "express",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "lib/application.js:351-383",
+    "lib/utils.js:162-184",
+    "lib/utils.js:267-271",
+    "lib/request.js:230-241"
+   ],
+   "retrieved": [
+    "test/req.query.js:91-106",
+    "History.md:1771-1810",
+    "test/res.append.js:31-70",
+    "test/res.vary.js:61-90",
+    "test/req.fresh.js:91-108",
+    "test/req.fresh.js:31-70",
+    "History.md:3061-3100",
+    "test/res.set.js:91-124",
+    "test/req.range.js:91-104",
+    "test/res.send.js:301-340"
+   ],
+   "scores": [
+    0.7979,
+    0.7317,
+    0.7281,
+    0.7281,
+    0.7219,
+    0.7204,
+    0.7192,
+    0.7184,
+    0.7173,
+    0.716
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.164,
+    "generate_s": 11.942,
+    "total_s": 12.106,
+    "prompt_tokens": 1295
+   }
+  },
+  {
+   "id": "express-032",
+   "repo": "express",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "lib/application.js:152-178",
+    "lib/application.js:615-618"
+   ],
+   "retrieved": [
+    "test/app.route.js:181-197",
+    "test/app.route.js:121-160",
+    "test/app.router.js:931-970",
+    "test/app.router.js:901-940",
+    "examples/mvc/lib/boot.js:61-83",
+    "test/app.param.js:121-160",
+    "test/app.route.js:91-130",
+    "test/Route.js:241-274",
+    "test/app.router.js:1021-1060",
+    "test/app.route.js:151-190"
+   ],
+   "scores": [
+    0.7549,
+    0.7361,
+    0.7309,
+    0.7287,
+    0.7246,
+    0.7228,
+    0.7192,
+    0.7185,
+    0.7185,
+    0.7156
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.128,
+    "generate_s": 10.184,
+    "total_s": 10.311,
+    "prompt_tokens": 1180
+   }
+  },
+  {
+   "id": "express-036",
+   "repo": "express",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "History.md:3151-3190",
+    "test/res.sendFile.js:511-550",
+    "examples/hello-world/index.js:1-15",
+    "History.md:2881-2920",
+    "test/res.set.js:1-40",
+    "History.md:2851-2890",
+    "History.md:1741-1780",
+    "test/req.host.js:61-100",
+    "examples/multi-router/index.js:1-18",
+    "test/res.download.js:181-220"
+   ],
+   "scores": [
+    0.6909,
+    0.685,
+    0.6792,
+    0.6773,
+    0.6751,
+    0.674,
+    0.6716,
+    0.6689,
+    0.6687,
+    0.6685
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.077,
+    "generate_s": 11.79,
+    "total_s": 11.867,
+    "prompt_tokens": 1367
+   }
+  },
+  {
+   "id": "express-038",
+   "repo": "express",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "test/req.route.js:1-28",
+    "examples/multi-router/controllers/api_v2.js:1-15",
+    "test/app.router.js:211-250",
+    "examples/multi-router/controllers/api_v1.js:1-15",
+    "test/app.router.js:271-310",
+    "History.md:271-310",
+    "test/app.router.js:481-520",
+    "test/app.router.js:691-730",
+    "test/req.baseUrl.js:1-40",
+    "test/app.options.js:1-40"
+   ],
+   "scores": [
+    0.7357,
+    0.7304,
+    0.7271,
+    0.7246,
+    0.7211,
+    0.7044,
+    0.703,
+    0.7001,
+    0.6997,
+    0.6997
+   ],
+   "answer": "Express matches a request path against route patterns with parameters like `/users/:id` by using regular expressions. Specifically, it uses the `/:id` part of the route pattern to capture the value of the `id` parameter from the request path. This is done by the `express.Router` class, which automatically parses the route path and extracts any parameters using the colon notation.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.08,
+    "generate_s": 13.848,
+    "total_s": 13.928,
+    "prompt_tokens": 1011
+   }
+  },
+  {
+   "id": "express-040",
+   "repo": "express",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "History.md:3151-3190",
+    "History.md:3241-3280",
+    ".github/workflows/scorecard.yml:31-70",
+    "History.md:3121-3160",
+    "package.json:1-40",
+    "Readme.md:31-70",
+    "lib/express.js:1-40",
+    "Readme.md:151-190",
+    "Readme.md:1-40",
+    "History.md:3061-3100"
+   ],
+   "scores": [
+    0.7023,
+    0.685,
+    0.6732,
+    0.6704,
+    0.6698,
+    0.6604,
+    0.6594,
+    0.6588,
+    0.6583,
+    0.658
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.074,
+    "generate_s": 13.941,
+    "total_s": 14.014,
+    "prompt_tokens": 1898
+   }
+  },
+  {
+   "id": "flask-001",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/sansio/app.py:823-846"
+   ],
+   "retrieved": [
+    "docs/errorhandling.rst:151-190",
+    "docs/errorhandling.rst:241-280",
+    "docs/errorhandling.rst:121-160",
+    "docs/errorhandling.rst:61-100",
+    "CHANGES.rst:901-940",
+    "docs/errorhandling.rst:1-40",
+    "tests/test_basic.py:961-1000",
+    "CHANGES.rst:841-880",
+    "CHANGES.rst:931-970",
+    "docs/errorhandling.rst:91-130"
+   ],
+   "scores": [
+    0.8281,
+    0.8043,
+    0.7866,
+    0.7844,
+    0.7842,
+    0.7793,
+    0.7782,
+    0.7735,
+    0.7715,
+    0.7666
+   ],
+   "answer": "Flask decides which registered error handler to use for an exception by first looking up the exception by its code. If no handler is registered for the code, Flask looks up the error by its class hierarchy; the most specific handler is chosen. If no handler is registered, :class:`~werkzeug.exceptions.HTTPException` subclasses show a generic message about their code, while other exceptions are converted to a generic \"500 Internal Server Error\".",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.072,
+    "generate_s": 29.715,
+    "total_s": 29.787,
+    "prompt_tokens": 2278
+   }
+  },
+  {
+   "id": "flask-003",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/app.py:1479-1527",
+    "src/flask/app.py:1529-1536"
+   ],
+   "retrieved": [
+    "docs/lifecycle.rst:61-100",
+    "docs/lifecycle.rst:91-130",
+    "docs/quickstart.rst:871-905",
+    "docs/reqcontext.rst:91-130",
+    "docs/deploying/mod_wsgi.rst:31-70",
+    "docs/lifecycle.rst:31-70",
+    "docs/deploying/index.rst:1-40",
+    "src/flask/cli.py:31-70",
+    "docs/cli.rst:1-40",
+    "docs/deploying/index.rst:61-78"
+   ],
+   "scores": [
+    0.785,
+    0.7604,
+    0.7447,
+    0.7436,
+    0.7358,
+    0.7358,
+    0.7329,
+    0.729,
+    0.7217,
+    0.7187
+   ],
+   "answer": "The real WSGI entry point of a Flask application is the `wsgi_app` method of the `Flask` class. This method is called by the WSGI server to handle each request.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.178,
+    "generate_s": 26.318,
+    "total_s": 26.496,
+    "prompt_tokens": 2082
+   }
+  },
+  {
+   "id": "flask-005",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/config.py:126-185"
+   ],
+   "retrieved": [
+    "docs/config.rst:541-580",
+    "src/flask/config.py:121-160",
+    "docs/config.rst:511-550",
+    "docs/cli.rst:151-190",
+    "docs/config.rst:571-610",
+    "docs/cli.rst:121-160",
+    "docs/config.rst:601-640",
+    "docs/config.rst:481-520",
+    "src/flask/config.py:91-130",
+    "src/flask/cli.py:511-550"
+   ],
+   "scores": [
+    0.8304,
+    0.794,
+    0.7879,
+    0.777,
+    0.776,
+    0.7647,
+    0.7631,
+    0.7571,
+    0.7568,
+    0.7534
+   ],
+   "answer": "Flask loads FLASK_-prefixed environment variables into the config using the `from_prefixed_env` method. This method is defined in the `flask/config.py` file at line 121.",
+   "citations": [
+    "flask/config.py:121-121"
+   ],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.129,
+    "generate_s": 24.394,
+    "total_s": 24.524,
+    "prompt_tokens": 2007
+   }
+  },
+  {
+   "id": "flask-006",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/cli.py:41-91"
+   ],
+   "retrieved": [
+    "docs/patterns/packages.rst:61-100",
+    "docs/cli.rst:541-556",
+    "src/flask/cli.py:241-280",
+    "src/flask/cli.py:31-70",
+    "docs/cli.rst:61-100",
+    "src/flask/cli.py:61-100",
+    "src/flask/sansio/app.py:61-100",
+    "docs/cli.rst:1-40",
+    "docs/patterns/appfactories.rst:91-118",
+    "src/flask/app.py:91-130"
+   ],
+   "scores": [
+    0.7803,
+    0.7785,
+    0.7663,
+    0.7641,
+    0.7633,
+    0.7632,
+    0.7604,
+    0.7601,
+    0.7575,
+    0.7557
+   ],
+   "answer": "When `flask run` is given a module but no app name, it searches for the most common names first, such as \"app\" and \"application\". If it doesn't find an application with those names, it looks for the only object that is a Flask instance in the module. If there are multiple Flask instances, it raises an exception. If no Flask instance is found, it raises a `NoAppException`.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.116,
+    "generate_s": 24.054,
+    "total_s": 24.171,
+    "prompt_tokens": 1638
+   }
+  },
+  {
+   "id": "flask-007",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/helpers.py:318-349"
+   ],
+   "retrieved": [
+    "docs/patterns/flashing.rst:121-148",
+    "docs/patterns/flashing.rst:91-130",
+    "docs/patterns/flashing.rst:1-40",
+    "docs/tutorial/templates.rst:61-100",
+    "docs/quickstart.rst:841-880",
+    "src/flask/helpers.py:361-400",
+    "src/flask/helpers.py:331-370",
+    "docs/quickstart.rst:811-850",
+    "tests/test_signals.py:121-160",
+    "tests/test_signals.py:151-181"
+   ],
+   "scores": [
+    0.7461,
+    0.7445,
+    0.7391,
+    0.7354,
+    0.7228,
+    0.6795,
+    0.6778,
+    0.6673,
+    0.6648,
+    0.6515
+   ],
+   "answer": "flash() is implemented in flask/app.py:100-108. Flashed messages are stored in the session.",
+   "citations": [
+    "flask/app.py:100-108"
+   ],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.079,
+    "generate_s": 18.993,
+    "total_s": 19.072,
+    "prompt_tokens": 1678
+   }
+  },
+  {
+   "id": "flask-009",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/cli.py:706-771"
+   ],
+   "retrieved": [
+    "src/flask/cli.py:511-550",
+    "src/flask/cli.py:481-520",
+    "src/flask/cli.py:691-730",
+    "docs/cli.rst:151-190",
+    "docs/cli.rst:211-250",
+    "src/flask/config.py:121-160",
+    "src/flask/cli.py:721-760",
+    "src/flask/app.py:601-640",
+    "src/flask/cli.py:751-790",
+    "docs/cli.rst:241-280"
+   ],
+   "scores": [
+    0.8024,
+    0.7698,
+    0.7619,
+    0.7592,
+    0.7536,
+    0.7406,
+    0.7368,
+    0.7342,
+    0.7279,
+    0.7243
+   ],
+   "answer": "The .env and .flaskenv files are loaded by the Flask command when it is executed. The .env file takes precedence over the .flaskenv file, and both files take precedence over environment variables set on the command line.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.089,
+    "generate_s": 25.451,
+    "total_s": 25.541,
+    "prompt_tokens": 1930
+   }
+  },
+  {
+   "id": "flask-017",
+   "repo": "flask",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "src/flask/app.py:1298-1324"
+   ],
+   "retrieved": [
+    "src/flask/app.py:1291-1330",
+    "src/flask/ctx.py:121-160",
+    "src/flask/sansio/scaffold.py:451-490",
+    "src/flask/ctx.py:301-340",
+    "src/flask/sansio/scaffold.py:481-520",
+    "src/flask/ctx.py:331-370",
+    "src/flask/sansio/scaffold.py:151-190",
+    "tests/test_signals.py:61-100",
+    "tests/test_basic.py:841-880",
+    "docs/patterns/deferredcallbacks.rst:1-40"
+   ],
+   "scores": [
+    0.7312,
+    0.7271,
+    0.7259,
+    0.7257,
+    0.7247,
+    0.7202,
+    0.7192,
+    0.7082,
+    0.7061,
+    0.7054
+   ],
+   "answer": "The after_request functions are called in the following order:\n\n1. Functions registered with `@app.after_request` are called first.\n2. Functions registered with `@app.before_app_request` are called next.\n3. Functions registered with `@app.teardown_request` are called last.\n\nThis order is reversed for blueprints.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.151,
+    "generate_s": 22.706,
+    "total_s": 22.857,
+    "prompt_tokens": 1855
+   }
+  },
+  {
+   "id": "flask-018",
+   "repo": "flask",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "src/flask/app.py:811-862"
+   ],
+   "retrieved": [
+    "docs/config.rst:61-100",
+    "docs/reqcontext.rst:121-160",
+    "CHANGES.rst:1351-1390",
+    "docs/debugging.rst:31-70",
+    "docs/debugging.rst:61-99",
+    "docs/errorhandling.rst:151-190",
+    "docs/server.rst:91-115",
+    "docs/cli.rst:91-130",
+    "docs/errorhandling.rst:241-280",
+    "docs/quickstart.rst:91-130"
+   ],
+   "scores": [
+    0.777,
+    0.7718,
+    0.7668,
+    0.7631,
+    0.7613,
+    0.747,
+    0.7461,
+    0.7456,
+    0.7455,
+    0.7452
+   ],
+   "answer": "In production, Flask turns unhandled exceptions into generic 500 error pages.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.075,
+    "generate_s": 19.14,
+    "total_s": 19.215,
+    "prompt_tokens": 2006
+   }
+  },
+  {
+   "id": "flask-021",
+   "repo": "flask",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "src/flask/app.py:879-902",
+    "src/flask/app.py:953-964"
+   ],
+   "retrieved": [
+    "docs/api.rst:661-700",
+    "CHANGES.rst:841-880",
+    "docs/patterns/deferredcallbacks.rst:1-40",
+    "tests/test_basic.py:91-130",
+    "docs/api.rst:631-670",
+    "CHANGES.rst:1471-1510",
+    "docs/quickstart.rst:691-730",
+    "docs/reqcontext.rst:121-160",
+    "src/flask/sansio/app.py:631-670",
+    "CHANGES.rst:1411-1450"
+   ],
+   "scores": [
+    0.8011,
+    0.7711,
+    0.7558,
+    0.7516,
+    0.7399,
+    0.7389,
+    0.7382,
+    0.7335,
+    0.7334,
+    0.7322
+   ],
+   "answer": "Flask automatically responds to OPTIONS requests by default, but this behavior can be controlled using the `provide_automatic_options` attribute. If this attribute is set to `False`, Flask will not automatically handle OPTIONS requests.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.046,
+    "generate_s": 21.942,
+    "total_s": 21.988,
+    "prompt_tokens": 2127
+   }
+  },
+  {
+   "id": "flask-022",
+   "repo": "flask",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "src/flask/wrappers.py:212-219"
+   ],
+   "retrieved": [
+    "docs/patterns/javascript.rst:241-261",
+    "src/flask/wrappers.py:211-250",
+    "docs/errorhandling.rst:451-490",
+    "docs/errorhandling.rst:481-520",
+    "docs/blueprints.rst:301-315",
+    "src/flask/wrappers.py:31-70",
+    "docs/testing.rst:151-190",
+    "tests/test_basic.py:841-880",
+    "docs/patterns/javascript.rst:211-250",
+    "CHANGES.rst:301-340"
+   ],
+   "scores": [
+    0.7675,
+    0.7324,
+    0.7218,
+    0.718,
+    0.7115,
+    0.7077,
+    0.7038,
+    0.7023,
+    0.6998,
+    0.697
+   ],
+   "answer": "When a request contains invalid JSON, a 400 Bad Request error will be raised.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.053,
+    "generate_s": 12.075,
+    "total_s": 12.128,
+    "prompt_tokens": 1280
+   }
+  },
+  {
+   "id": "flask-025",
+   "repo": "flask",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "src/flask/app.py:1479-1527",
+    "src/flask/ctx.py:377-404",
+    "src/flask/app.py:904-920",
+    "src/flask/app.py:879-902"
+   ],
+   "retrieved": [
+    "docs/reqcontext.rst:91-130",
+    "docs/patterns/appdispatch.rst:121-160",
+    "src/flask/app.py:901-940",
+    "src/flask/helpers.py:121-160",
+    "docs/lifecycle.rst:91-130",
+    "src/flask/app.py:1231-1270",
+    "docs/reqcontext.rst:61-100",
+    "src/flask/app.py:1171-1210",
+    "src/flask/cli.py:961-1000",
+    "docs/lifecycle.rst:151-168"
+   ],
+   "scores": [
+    0.7479,
+    0.7325,
+    0.73,
+    0.7278,
+    0.7227,
+    0.7219,
+    0.7198,
+    0.7189,
+    0.7174,
+    0.7123
+   ],
+   "answer": "The request is handled by the following steps:\n\n1. The WSGI server calls the Flask object, which calls `Flask.wsgi_app`.\n2. A `RequestContext` object is created, which converts the WSGI `environ` dict into a `Request` object and creates an `AppContext` object.\n3. The `AppContext` is pushed, which makes `current_app` and `g` available.\n4. The `appcontext_pushed` signal is sent.\n5. The `RequestContext` is pushed, which makes `request` and `session` available.\n6. The session is opened, loading any existing session data using the app's `session_interface`.\n7. The URL is matched against the URL rules registered with the `route` decorator during application setup. If there is no match, the error - usually a 404 - is raised.\n8. If there is a match, the view function is called with the appropriate arguments.\n9. The view function returns a response, which is then processed by the WSGI server.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.055,
+    "generate_s": 33.969,
+    "total_s": 34.024,
+    "prompt_tokens": 2093
+   }
+  },
+  {
+   "id": "flask-026",
+   "repo": "flask",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "src/flask/sansio/blueprints.py:273-377",
+    "src/flask/sansio/blueprints.py:87-116"
+   ],
+   "retrieved": [
+    "src/flask/sansio/blueprints.py:61-100",
+    "src/flask/sansio/app.py:571-610",
+    "src/flask/sansio/blueprints.py:151-190",
+    "docs/patterns/urlprocessors.rst:91-126",
+    "src/flask/wrappers.py:151-190",
+    "src/flask/sansio/blueprints.py:181-220",
+    "src/flask/app.py:1021-1060",
+    "docs/blueprints.rst:121-160",
+    "src/flask/sansio/blueprints.py:91-130",
+    "src/flask/sansio/blueprints.py:331-370"
+   ],
+   "scores": [
+    0.8487,
+    0.8139,
+    0.8132,
+    0.7794,
+    0.7754,
+    0.7722,
+    0.7693,
+    0.7644,
+    0.7561,
+    0.7507
+   ],
+   "answer": "The url_prefix is prepended to all of the blueprint's URLs by default.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.088,
+    "generate_s": 16.143,
+    "total_s": 16.231,
+    "prompt_tokens": 1732
+   }
+  },
+  {
+   "id": "flask-028",
+   "repo": "flask",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "src/flask/sansio/app.py:823-846",
+    "src/flask/wrappers.py:180-195"
+   ],
+   "retrieved": [
+    "docs/blueprints.rst:301-315",
+    "docs/errorhandling.rst:391-430",
+    "src/flask/sansio/scaffold.py:571-610",
+    "src/flask/sansio/scaffold.py:601-640",
+    "CHANGES.rst:301-340",
+    "src/flask/sansio/blueprints.py:31-70",
+    "docs/errorhandling.rst:361-400",
+    "docs/blueprints.rst:271-310",
+    "docs/blueprints.rst:151-190",
+    "src/flask/sansio/blueprints.py:271-310"
+   ],
+   "scores": [
+    0.778,
+    0.7654,
+    0.7585,
+    0.7539,
+    0.7488,
+    0.7461,
+    0.7416,
+    0.7408,
+    0.7358,
+    0.7349
+   ],
+   "answer": "The error handler registered on a blueprint takes precedence over the app's handler when the error is raised or aborted within the blueprint's view functions. This is because the blueprint does not \"own\" a certain URL space, so the application instance has no way of knowing which blueprint error handler to run if given an invalid URL. If you would like to execute different handling strategies for these errors based on URL prefixes, they may be defined at the application level using the `request` proxy object.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.072,
+    "generate_s": 24.679,
+    "total_s": 24.751,
+    "prompt_tokens": 1996
+   }
+  },
+  {
+   "id": "flask-033",
+   "repo": "flask",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "docs/patterns/fileuploads.rst:121-160",
+    "tests/test_testing.py:61-100",
+    "docs/web-security.rst:1-40",
+    "src/flask/wrappers.py:121-160",
+    "tests/test_testing.py:31-70",
+    "tests/test_blueprints.py:751-790",
+    "tests/test_basic.py:1741-1780",
+    "CHANGES.rst:931-970",
+    "tests/test_testing.py:211-250",
+    "src/flask/wrappers.py:61-100"
+   ],
+   "scores": [
+    0.7434,
+    0.7345,
+    0.725,
+    0.7239,
+    0.7207,
+    0.7098,
+    0.7092,
+    0.7084,
+    0.7027,
+    0.7025
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.11,
+    "generate_s": 17.411,
+    "total_s": 17.521,
+    "prompt_tokens": 1908
+   }
+  },
+  {
+   "id": "flask-036",
+   "repo": "flask",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "CHANGES.rst:931-970",
+    "CHANGES.rst:31-70",
+    "docs/deploying/index.rst:61-78",
+    "CHANGES.rst:1051-1090",
+    "docs/logging.rst:151-183",
+    "docs/web-security.rst:1-40",
+    "examples/tutorial/flaskr/auth.py:1-40",
+    "CHANGES.rst:841-880",
+    "docs/patterns/index.rst:1-40",
+    "docs/quickstart.rst:301-340"
+   ],
+   "scores": [
+    0.6946,
+    0.6853,
+    0.683,
+    0.6778,
+    0.6712,
+    0.662,
+    0.6617,
+    0.6617,
+    0.66,
+    0.6597
+   ],
+   "answer": "Flask's built-in login supports OAuth 1.0a and OAuth 2.0.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.103,
+    "generate_s": 21.049,
+    "total_s": 21.153,
+    "prompt_tokens": 2196
+   }
+  },
+  {
+   "id": "flask-039",
+   "repo": "flask",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "docs/tutorial/views.rst:181-220",
+    "examples/tutorial/flaskr/auth.py:1-40",
+    "docs/tutorial/views.rst:31-70",
+    "docs/tutorial/views.rst:91-130",
+    "docs/config.rst:571-610",
+    "docs/tutorial/views.rst:61-100",
+    "docs/tutorial/views.rst:211-250",
+    "docs/tutorial/views.rst:1-40",
+    "CHANGES.rst:931-970",
+    "docs/tutorial/views.rst:151-190"
+   ],
+   "scores": [
+    0.7269,
+    0.7227,
+    0.7192,
+    0.6976,
+    0.6956,
+    0.6941,
+    0.685,
+    0.6826,
+    0.6825,
+    0.6758
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.079,
+    "generate_s": 16.072,
+    "total_s": 16.152,
+    "prompt_tokens": 1787
+   }
+  },
+  {
+   "id": "httpx-005",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_auth.py:139-142"
+   ],
+   "retrieved": [
+    "httpx/_client.py:271-310",
+    "tests/client/test_auth.py:1-40",
+    "tests/client/test_headers.py:181-220",
+    "httpx/_auth.py:1-40",
+    "httpx/_config.py:211-248",
+    "tests/client/test_event_hooks.py:211-228",
+    "httpx/_auth.py:211-250",
+    "httpx/_client.py:1321-1360",
+    "tests/models/whatwg.json:4201-4240",
+    "tests/models/test_headers.py:151-190"
+   ],
+   "scores": [
+    0.7219,
+    0.6976,
+    0.6945,
+    0.6941,
+    0.6933,
+    0.6932,
+    0.6901,
+    0.6875,
+    0.6846,
+    0.6834
+   ],
+   "answer": "The HTTP Basic authentication header is built in the `httpx/_client.py` file at line 271-310.",
+   "citations": [
+    "httpx/_client.py:271-310"
+   ],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.099,
+    "generate_s": 15.582,
+    "total_s": 15.681,
+    "prompt_tokens": 1544
+   }
+  },
+  {
+   "id": "httpx-008",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_models.py:130-136",
+    "httpx/_models.py:53-53",
+    "httpx/_models.py:366-379"
+   ],
+   "retrieved": [
+    "tests/models/test_headers.py:151-190",
+    "tests/models/test_headers.py:181-219",
+    "tests/test_auth.py:151-190",
+    "tests/test_auth.py:61-100",
+    "docs/advanced/ssl.md:1-40",
+    "tests/models/test_headers.py:121-160",
+    "docs/advanced/text-encodings.md:61-75",
+    "httpx/_main.py:31-70",
+    "tests/client/test_headers.py:181-220",
+    "tests/test_auth.py:91-130"
+   ],
+   "scores": [
+    0.7289,
+    0.7256,
+    0.6822,
+    0.6761,
+    0.6744,
+    0.6735,
+    0.6703,
+    0.6641,
+    0.6628,
+    0.6621
+   ],
+   "answer": "httpx hides sensitive header values like Authorization when headers are printed by replacing them with '[secure]'. This is done in the `__repr__` method of the `Headers` class in the `httpx` library.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.072,
+    "generate_s": 22.758,
+    "total_s": 22.831,
+    "prompt_tokens": 2121
+   }
+  },
+  {
+   "id": "httpx-009",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:639-716"
+   ],
+   "retrieved": [
+    "httpx/_client.py:1381-1420",
+    "httpx/_client.py:661-700",
+    "docs/contributing.md:31-70",
+    ".github/CONTRIBUTING.md:1-40",
+    "docs/http2.md:31-68",
+    "CHANGELOG.md:721-760",
+    "CHANGELOG.md:751-790",
+    "CHANGELOG.md:241-280",
+    "httpx/_main.py:421-460",
+    "CHANGELOG.md:931-970"
+   ],
+   "scores": [
+    0.7474,
+    0.7362,
+    0.6895,
+    0.6799,
+    0.6785,
+    0.6766,
+    0.6747,
+    0.6739,
+    0.6717,
+    0.6642
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.082,
+    "generate_s": 14.33,
+    "total_s": 14.412,
+    "prompt_tokens": 1632
+   }
+  },
+  {
+   "id": "httpx-012",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:125-136",
+    "httpx/_client.py:879-928",
+    "httpx/_client.py:1275-1291"
+   ],
+   "retrieved": [
+    "httpx/_client.py:1261-1300",
+    "httpx/_client.py:91-130",
+    "tests/client/test_client.py:301-340",
+    "httpx/_client.py:901-940",
+    "tests/client/test_client.py:271-310",
+    "tests/client/test_async_client.py:271-310",
+    "httpx/_client.py:121-160",
+    "httpx/_client.py:1981-2019",
+    "httpx/_models.py:751-790",
+    "httpx/_client.py:871-910"
+   ],
+   "scores": [
+    0.7231,
+    0.6878,
+    0.6838,
+    0.6812,
+    0.6733,
+    0.6691,
+    0.6632,
+    0.663,
+    0.661,
+    0.6588
+   ],
+   "answer": "The Client has three lifecycle states: UNOPENED, OPENED, and CLOSED. If you use a closed client, you will encounter a RuntimeError.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.066,
+    "generate_s": 14.721,
+    "total_s": 14.788,
+    "prompt_tokens": 1488
+   }
+  },
+  {
+   "id": "httpx-013",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_models.py:652-672"
+   ],
+   "retrieved": [
+    "docs/advanced/text-encodings.md:1-40",
+    "docs/compatibility.md:91-130",
+    "docs/quickstart.md:61-100",
+    "tests/models/test_responses.py:301-340",
+    "tests/models/test_responses.py:1021-1040",
+    "tests/models/test_responses.py:781-820",
+    "docs/quickstart.md:361-400",
+    "tests/models/test_responses.py:151-190",
+    "docs/compatibility.md:121-160",
+    "tests/models/test_responses.py:181-220"
+   ],
+   "scores": [
+    0.8451,
+    0.7973,
+    0.7936,
+    0.7836,
+    0.7661,
+    0.7624,
+    0.7564,
+    0.7554,
+    0.7545,
+    0.7511
+   ],
+   "answer": "httpx decides which text encoding to use for `response.text` by checking the `Content-Type` header of the response. If the `Content-Type` header includes a `charset` parameter, httpx uses that encoding to decode the response bytes into text. If no `charset` parameter is present, httpx assumes UTF-8 encoding.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.08,
+    "generate_s": 19.69,
+    "total_s": 19.77,
+    "prompt_tokens": 1707
+   }
+  },
+  {
+   "id": "httpx-014",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:964-999"
+   ],
+   "retrieved": [
+    "httpx/_client.py:1681-1720",
+    "httpx/_client.py:961-1000",
+    "httpx/__init__.py:91-106",
+    "httpx/_exceptions.py:241-280",
+    "tests/client/test_redirects.py:241-280",
+    "tests/client/test_redirects.py:211-250",
+    "httpx/_client.py:1651-1690",
+    "httpx/_exceptions.py:61-100",
+    "httpx/_exceptions.py:1-40",
+    "httpx/_models.py:781-820"
+   ],
+   "scores": [
+    0.5771,
+    0.5472,
+    0.544,
+    0.5432,
+    0.5332,
+    0.5061,
+    0.505,
+    0.4902,
+    0.4899,
+    0.4882
+   ],
+   "answer": "httpx/_client.py:1681-1720",
+   "citations": [
+    "httpx/_client.py:1681-1720"
+   ],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.07,
+    "generate_s": 15.132,
+    "total_s": 15.202,
+    "prompt_tokens": 1238
+   }
+  },
+  {
+   "id": "httpx-015",
+   "repo": "httpx",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "httpx/_config.py:86-130"
+   ],
+   "retrieved": [
+    "docs/quickstart.md:451-490",
+    "docs/advanced/extensions.md:121-160",
+    "docs/advanced/timeouts.md:1-40",
+    "docs/advanced/timeouts.md:31-70",
+    "CHANGELOG.md:541-580",
+    "docs/advanced/timeouts.md:61-71",
+    "CHANGELOG.md:961-1000",
+    "httpx/_config.py:121-160",
+    "docs/compatibility.md:151-190",
+    "tests/test_config.py:121-160"
+   ],
+   "scores": [
+    0.7968,
+    0.7888,
+    0.783,
+    0.7813,
+    0.7632,
+    0.7567,
+    0.7553,
+    0.749,
+    0.7459,
+    0.7448
+   ],
+   "answer": "httpx.Timeout interprets the arguments passed to it as a dictionary of timeout values for different types of network operations. The dictionary can include values for 'connect', 'read', 'write', or 'pool'. For example, `httpx.Timeout(10.0, connect=60.0)` sets a 10-second timeout for read and write operations and a 60-second timeout for connecting.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.133,
+    "generate_s": 33.948,
+    "total_s": 34.081,
+    "prompt_tokens": 2177
+   }
+  },
+  {
+   "id": "httpx-017",
+   "repo": "httpx",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "httpx/_auth.py:193-222"
+   ],
+   "retrieved": [
+    "docs/advanced/authentication.md:31-70",
+    "docs/quickstart.md:481-520",
+    "docs/advanced/authentication.md:1-40",
+    "tests/client/test_auth.py:541-580",
+    "docs/advanced/authentication.md:91-130",
+    "tests/test_auth.py:61-100",
+    "tests/client/test_auth.py:481-520",
+    "docs/quickstart.md:451-490",
+    "tests/test_auth.py:31-70",
+    "tests/test_auth.py:121-160"
+   ],
+   "scores": [
+    0.8471,
+    0.7877,
+    0.7793,
+    0.7592,
+    0.7512,
+    0.7495,
+    0.7461,
+    0.7443,
+    0.7403,
+    0.7323
+   ],
+   "answer": "Digest authentication is a challenge-response authentication scheme that provides encryption and can be used over unencrypted HTTP connections. It requires an additional round-trip in order to negotiate the authentication.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.119,
+    "generate_s": 24.274,
+    "total_s": 24.394,
+    "prompt_tokens": 1955
+   }
+  },
+  {
+   "id": "httpx-018",
+   "repo": "httpx",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:964-999",
+    "httpx/_client.py:475-492"
+   ],
+   "retrieved": [
+    "httpx/_client.py:1681-1720",
+    "httpx/_client.py:1621-1660",
+    "httpx/_client.py:931-970",
+    "httpx/_client.py:871-910",
+    "CHANGELOG.md:271-310",
+    "httpx/_client.py:961-1000",
+    "httpx/_client.py:841-880",
+    "httpx/_client.py:1831-1870",
+    "docs/quickstart.md:421-460",
+    "tests/client/test_redirects.py:211-250"
+   ],
+   "scores": [
+    0.784,
+    0.7709,
+    0.766,
+    0.7628,
+    0.7626,
+    0.7564,
+    0.7426,
+    0.7324,
+    0.7229,
+    0.7214
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.135,
+    "generate_s": 12.741,
+    "total_s": 12.876,
+    "prompt_tokens": 1391
+   }
+  },
+  {
+   "id": "httpx-019",
+   "repo": "httpx",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:517-544"
+   ],
+   "retrieved": [
+    "tests/client/test_redirects.py:31-70",
+    "httpx/_client.py:511-550",
+    "tests/client/test_redirects.py:181-220",
+    "tests/client/test_redirects.py:1-40",
+    "tests/client/test_redirects.py:61-100",
+    "CHANGELOG.md:571-610",
+    "docs/quickstart.md:421-460",
+    "CHANGELOG.md:601-640",
+    "httpx/_models.py:811-850",
+    "docs/compatibility.md:1-40"
+   ],
+   "scores": [
+    0.7793,
+    0.7709,
+    0.7632,
+    0.7601,
+    0.7258,
+    0.7254,
+    0.7115,
+    0.7102,
+    0.7094,
+    0.708
+   ],
+   "answer": "httpx handles relative or malformed Location headers by joining them with the original request's host if they are relative URLs. If the Location header is malformed, it attempts to parse it as an absolute URL and handles cases where the host is missing.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.078,
+    "generate_s": 24.449,
+    "total_s": 24.526,
+    "prompt_tokens": 1911
+   }
+  },
+  {
+   "id": "httpx-026",
+   "repo": "httpx",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:930-962",
+    "httpx/_client.py:964-999",
+    "httpx/_client.py:546-571"
+   ],
+   "retrieved": [
+    "tests/client/test_redirects.py:301-340",
+    "httpx/_client.py:961-1000",
+    "tests/client/test_redirects.py:271-310",
+    "httpx/_client.py:541-580",
+    "CHANGELOG.md:271-310",
+    "httpx/_client.py:1621-1660",
+    "tests/client/test_auth.py:571-610",
+    "tests/client/test_redirects.py:421-447",
+    "httpx/_client.py:571-610",
+    "httpx/_client.py:61-100"
+   ],
+   "scores": [
+    0.7397,
+    0.7388,
+    0.7387,
+    0.7365,
+    0.7281,
+    0.7246,
+    0.7234,
+    0.722,
+    0.719,
+    0.7155
+   ],
+   "answer": "The Authorization header is not sent to a different host after a redirect. The code snippet provided shows that the `Authorization` header is stripped from the redirect request if the response is redirected away from the origin. This is done to avoid sending sensitive information to a different host.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.08,
+    "generate_s": 22.861,
+    "total_s": 22.941,
+    "prompt_tokens": 1803
+   }
+  },
+  {
+   "id": "httpx-031",
+   "repo": "httpx",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:494-515",
+    "httpx/_client.py:573-582",
+    "httpx/_client.py:546-571"
+   ],
+   "retrieved": [
+    "httpx/_client.py:481-520",
+    "tests/client/test_redirects.py:91-130",
+    "httpx/_client.py:541-580",
+    "httpx/_client.py:511-550",
+    "tests/client/test_redirects.py:301-340",
+    "httpx/_client.py:571-610",
+    "CHANGELOG.md:271-310",
+    "httpx/_client.py:961-1000",
+    "tests/client/test_redirects.py:121-160",
+    "httpx/_client.py:1801-1840"
+   ],
+   "scores": [
+    0.7825,
+    0.7296,
+    0.7193,
+    0.7062,
+    0.7007,
+    0.6993,
+    0.6983,
+    0.698,
+    0.6949,
+    0.6935
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.077,
+    "generate_s": 20.813,
+    "total_s": 20.891,
+    "prompt_tokens": 1926
+   }
+  },
+  {
+   "id": "httpx-032",
+   "repo": "httpx",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "httpx/_models.py:884-905",
+    "httpx/_models.py:699-722",
+    "httpx/_decoders.py:85-105"
+   ],
+   "retrieved": [
+    "tests/test_decoders.py:151-190",
+    "tests/test_decoders.py:31-70",
+    "httpx/_models.py:871-910",
+    "httpx/_models.py:901-940",
+    "docs/advanced/clients.md:181-220",
+    "docs/quickstart.md:331-370",
+    "tests/test_decoders.py:181-220",
+    "httpx/_models.py:991-1030",
+    "docs/quickstart.md:361-400",
+    "tests/models/test_responses.py:721-760"
+   ],
+   "scores": [
+    0.7639,
+    0.7524,
+    0.7483,
+    0.742,
+    0.7314,
+    0.7152,
+    0.7061,
+    0.7006,
+    0.6946,
+    0.689
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.083,
+    "generate_s": 18.285,
+    "total_s": 18.369,
+    "prompt_tokens": 1775
+   }
+  },
+  {
+   "id": "httpx-033",
+   "repo": "httpx",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "CHANGELOG.md:571-610",
+    "docs/compatibility.md:121-160",
+    "docs/quickstart.md:451-490",
+    "CHANGELOG.md:541-580",
+    "docs/advanced/timeouts.md:1-40",
+    "docs/compatibility.md:151-190",
+    "docs/compatibility.md:181-220",
+    "docs/advanced/event-hooks.md:1-40",
+    "docs/compatibility.md:211-232",
+    "tests/test_api.py:61-100"
+   ],
+   "scores": [
+    0.7083,
+    0.7047,
+    0.695,
+    0.69,
+    0.6879,
+    0.6865,
+    0.6844,
+    0.6824,
+    0.6822,
+    0.6803
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.072,
+    "generate_s": 28.372,
+    "total_s": 28.445,
+    "prompt_tokens": 2568
+   }
+  },
+  {
+   "id": "httpx-038",
+   "repo": "httpx",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "README.md:61-100",
+    "CHANGELOG.md:961-1000",
+    "docs/index.md:61-100",
+    "docs/compatibility.md:211-232",
+    "docs/contributing.md:151-190",
+    "docs/compatibility.md:151-190",
+    "docs/compatibility.md:121-160",
+    "docs/compatibility.md:181-220",
+    "CHANGELOG.md:541-580",
+    "docs/advanced/clients.md:151-190"
+   ],
+   "scores": [
+    0.6863,
+    0.6861,
+    0.6858,
+    0.6811,
+    0.677,
+    0.6762,
+    0.6758,
+    0.6751,
+    0.6742,
+    0.6678
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.075,
+    "generate_s": 22.625,
+    "total_s": 22.7,
+    "prompt_tokens": 1992
+   }
+  },
+  {
+   "id": "httpx-039",
+   "repo": "httpx",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "tests/client/test_auth.py:31-70",
+    "docs/quickstart.md:271-310",
+    "docs/quickstart.md:451-490",
+    "docs/compatibility.md:121-160",
+    "httpx/_client.py:1561-1600",
+    "docs/compatibility.md:181-220",
+    "docs/quickstart.md:421-460",
+    "tests/client/test_auth.py:391-430",
+    "CHANGELOG.md:961-1000",
+    "CHANGELOG.md:541-580"
+   ],
+   "scores": [
+    0.6853,
+    0.6672,
+    0.6652,
+    0.6586,
+    0.6585,
+    0.6566,
+    0.6501,
+    0.6485,
+    0.6461,
+    0.6454
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.061,
+    "generate_s": 18.589,
+    "total_s": 18.649,
+    "prompt_tokens": 1758
+   }
+  }
+ ]
+}

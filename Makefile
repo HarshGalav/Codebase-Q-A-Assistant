@@ -1,4 +1,8 @@
-.PHONY: install test test-all lint typecheck check eval-fetch eval-validate eval-stats eval-review
+.PHONY: install test test-all lint typecheck check eval-fetch eval-validate eval-stats eval-review \
+        models eval eval-retrieval eval-report
+
+CONFIG ?= configs/phase1_baseline.yaml
+SPLIT ?= dev
 
 install:          ## install dependencies into .venv
 	uv sync
@@ -31,3 +35,15 @@ eval-review:      ## write Markdown review sheets to data/review/
 	uv run codeqa eval review flask
 	uv run codeqa eval review httpx
 	uv run codeqa eval review express
+
+models:           ## pull the local LLM used for generation
+	ollama pull qwen2.5-coder:3b
+
+eval-retrieval:   ## score retrieval only (no LLM): make eval-retrieval CONFIG=... SPLIT=dev
+	uv run codeqa eval run --config $(CONFIG) --split $(SPLIT) --retrieval-only
+
+eval:             ## full run with generation: make eval CONFIG=... SPLIT=dev
+	uv run codeqa eval run --config $(CONFIG) --split $(SPLIT)
+
+eval-report:      ## rebuild the ablation tables in eval/RESULTS.md
+	uv run codeqa eval report

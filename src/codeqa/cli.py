@@ -2,23 +2,86 @@
 
 from __future__ import annotations
 
+import json
+import logging
 from collections import Counter
+from functools import cache
 from pathlib import Path
+from typing import Literal
 
 import typer
 
 from codeqa.config import get_settings
+from codeqa.eval import report, runner
 from codeqa.eval.dataset import Dataset, PinnedRepo
 from codeqa.eval.dataset import load_dataset as _load_dataset
 from codeqa.eval.gold import GoldError, resolve_question
+from codeqa.index.embedder import Embedder, FastEmbedEmbedder, OllamaEmbedder
+from codeqa.index.repo_index import RepoIndex, load_or_build
 from codeqa.ingest.fetch import Checkout, RepoRef, fetch_repo
 from codeqa.ingest.files import scan_repo
+from codeqa.llm import OllamaLLM
+from codeqa.pipeline import Pipeline
+from codeqa.pipeline_config import EmbedderConfig, PipelineConfig
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 eval_app = typer.Typer(no_args_is_help=True, help="Evaluation dataset tools.")
 app.add_typer(eval_app, name="eval")
 
 EVAL_DIR = typer.Option(Path("eval"), help="Directory holding repos.yaml and datasets/.")
+CONFIG = typer.Option(
+    Path("configs/phase1_baseline.yaml"), "--config", "-c", help="Pipeline config YAML."
+)
+
+
+@app.callback()
+def _main(verbose: bool = typer.Option(False, "--verbose", "-v")) -> None:
+    logging.basicConfig(
+        level=logging.INFO if verbose else logging.WARNING,
+        format="%(levelname)s %(name)s: %(message)s",
+    )
+    logging.getLogger("httpx").setLevel(logging.WARNING)  # one line per request is noise
+
+
+@cache
+def _embedder(cfg: EmbedderConfig) -> Embedder:
+    settings = get_settings()
+    if cfg.provider == "ollama":
+        return OllamaEmbedder(
+            cfg.model,
+            base_url=settings.ollama_url,
+            batch_size=cfg.batch_size,
+            document_prefix=cfg.document_prefix,
+            query_prefix=cfg.query_prefix,
+        )
+    return FastEmbedEmbedder(cfg.model, cache_dir=settings.models_dir, batch_size=cfg.batch_size)
+
+
+def _index(checkout: Checkout, config: PipelineConfig) -> RepoIndex:
+    settings = get_settings()
+    cache_dir = settings.index_dir / checkout.repo.slug / checkout.sha
+    return load_or_build(
+        checkout.path,
+        cache_dir,
+        config,
+        lambda: _embedder(config.embedder),
+    )
+
+
+@app.command()
+def ask(repo: str, question: str, config_path: Path = CONFIG) -> None:
+    """Index REPO (cached) and answer QUESTION with citations."""
+    config = PipelineConfig.load(config_path)
+    checkout = fetch_repo(RepoRef.parse(repo), get_settings().repos_dir)
+    index = _index(checkout, config)
+    embedder = _embedder(config.embedder)
+    pipeline = Pipeline(config, index, embedder, OllamaLLM(get_settings().ollama_url))
+    answer = pipeline.answer(question)
+    typer.echo(answer.text)
+    typer.secho("\ncontext given to the model:", bold=True)
+    for h in answer.context:
+        typer.echo(f"  {h.score:.3f}  {h.chunk.span}")
+    typer.echo(f"\n{answer.timings['total_s']:.1f}s")
 
 
 @app.command()
@@ -107,6 +170,68 @@ def eval_review(
     path = out / f"{repo}.md"
     path.write_text("\n".join(parts), encoding="utf-8")
     typer.echo(f"wrote {path}")
+
+
+@eval_app.command("run")
+def eval_run(
+    config_path: Path = CONFIG,
+    split: str = typer.Option("dev", help="dev, test or all"),
+    retrieval_only: bool = typer.Option(False, help="Skip the LLM; score retrieval only."),
+    limit: int = typer.Option(0, help="Only the first N questions (smoke test)."),
+    eval_dir: Path = EVAL_DIR,
+    out_dir: Path = typer.Option(Path("eval/results"), help="Where run files are written."),
+) -> None:
+    """Run a pipeline config over the eval set and write a scored run file."""
+    if split not in ("dev", "test", "all"):
+        raise typer.BadParameter("split must be dev, test or all")
+    split_name: Literal["dev", "test", "all"] = split  # type: ignore[assignment]
+    config = PipelineConfig.load(config_path)
+    dataset = load_dataset(eval_dir)
+    questions = dataset.split(split_name)[: limit or None]
+    embedder = _embedder(config.embedder)
+    llm = None if retrieval_only else OllamaLLM(get_settings().ollama_url)
+
+    pipelines: dict[str, tuple[Pipeline, Path]] = {}
+    file_lengths: dict[str, dict[str, int]] = {}
+    for key in sorted({q.repo for q in questions}):
+        checkout = _checkout(dataset.repos[key])
+        typer.echo(f"index {key} ...", nl=False)
+        index = _index(checkout, config)
+        typer.echo(f" {len(index.chunks)} chunks")
+        pipelines[key] = (Pipeline(config, index, embedder, llm), checkout.path)
+        file_lengths[key] = index.file_lengths
+
+    def progress(i: int, n: int, rec: runner.Record) -> None:
+        extra = (
+            ""
+            if rec.answer is None
+            else f"  cites={len(rec.citations)}" + ("  ABSTAIN" if rec.abstained else "")
+        )
+        typer.echo(f"[{i:>3}/{n}] {rec.id}{extra}")
+
+    records = runner.run(questions, pipelines, generate=not retrieval_only, progress=progress)
+    metrics = runner.aggregate(records, file_lengths)
+    name = config.name + ("-retrieval" if retrieval_only else "")
+    doc = runner.result_document(
+        {**config.model_dump(), "name": name}, split, eval_dir, records, metrics
+    )
+    out_dir.mkdir(parents=True, exist_ok=True)
+    suffix = f"-limit{limit}" if limit else ""
+    path = out_dir / f"{name}__{split}{suffix}.json"
+    path.write_text(json.dumps(doc, indent=1), encoding="utf-8")
+    typer.echo(json.dumps(metrics, indent=2))
+    typer.echo(f"wrote {path}")
+
+
+@eval_app.command("report")
+def eval_report(
+    results_dir: Path = typer.Option(Path("eval/results")),
+    results_md: Path = typer.Option(Path("eval/RESULTS.md")),
+) -> None:
+    """Regenerate the ablation tables in RESULTS.md from saved runs (smoke runs excluded)."""
+    runs = report.load_runs(results_dir)
+    report.update_results_md(results_md, runs)
+    typer.echo(f"updated {results_md} from {len(runs)} runs")
 
 
 def _gold_errors(dataset: Dataset) -> list[str]:
