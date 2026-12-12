@@ -1,0 +1,6 @@
+name: p2c-hybrid
+description: p2b plus BM25 with a code-aware tokenizer, fused with dense results by RRF (k=60).
+chunker: {kind: ast, max_lines: 60, min_lines: 8, merge_max: 40, header: true}
+embedder: {provider: ollama, model: nomic-embed-text}
+retrieval: {mode: hybrid, top_k: 10, candidates: 50, rrf_k: 60}
+generation: {model: "qwen2.5-coder:3b", context_k: 5, temperature: 0.0, num_ctx: 8192}

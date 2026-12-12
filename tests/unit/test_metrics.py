@@ -9,6 +9,7 @@ from codeqa.eval.metrics import (
     citation_validity,
     cohen_kappa,
     ndcg_at_k,
+    paired_bootstrap,
     percentile,
     recall_at_k,
     reciprocal_rank,
@@ -110,3 +111,29 @@ def test_percentile() -> None:
     assert percentile([1, 2, 3, 4], 50) == 2.5
     assert percentile([5], 95) == 5
     assert percentile([1, 2, 3, 4, 5], 100) == 5
+
+
+class TestPairedBootstrap:
+    def test_clear_improvement_is_significant(self) -> None:
+        a = [0.0] * 40
+        b = [1.0] * 30 + [0.0] * 10
+        r = paired_bootstrap(a, b)
+        assert r.diff == pytest.approx(0.75)
+        assert 0 < r.ci_low < r.diff < r.ci_high <= 1
+        assert r.p_value < 0.001
+
+    def test_identical_runs_show_no_difference(self) -> None:
+        a = [0.0, 1.0, 0.5, 1.0] * 10
+        r = paired_bootstrap(a, list(a))
+        assert r.diff == 0 and r.ci_low == 0 and r.ci_high == 0 and r.p_value == 1.0
+
+    def test_noise_is_not_significant(self) -> None:
+        a = [1.0, 0.0] * 10
+        b = [0.0, 1.0] * 10  # same mean, different questions
+        assert paired_bootstrap(a, b).p_value > 0.5
+
+    def test_deterministic_and_validates(self) -> None:
+        a, b = [0.0, 1.0, 1.0], [1.0, 1.0, 0.0]
+        assert paired_bootstrap(a, b) == paired_bootstrap(a, b)
+        with pytest.raises(ValueError):
+            paired_bootstrap([1.0], [1.0, 2.0])

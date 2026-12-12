@@ -16,6 +16,7 @@ from codeqa.eval import report, runner
 from codeqa.eval.dataset import Dataset, PinnedRepo
 from codeqa.eval.dataset import load_dataset as _load_dataset
 from codeqa.eval.gold import GoldError, resolve_question
+from codeqa.eval.metrics import paired_bootstrap
 from codeqa.index.embedder import Embedder, FastEmbedEmbedder, OllamaEmbedder
 from codeqa.index.repo_index import RepoIndex, load_or_build
 from codeqa.ingest.fetch import Checkout, RepoRef, fetch_repo
@@ -193,6 +194,7 @@ def eval_run(
 
     pipelines: dict[str, tuple[Pipeline, Path]] = {}
     file_lengths: dict[str, dict[str, int]] = {}
+    index_stats: dict[str, dict[str, float]] = {}
     for key in sorted({q.repo for q in questions}):
         checkout = _checkout(dataset.repos[key])
         typer.echo(f"index {key} ...", nl=False)
@@ -200,6 +202,8 @@ def eval_run(
         typer.echo(f" {len(index.chunks)} chunks")
         pipelines[key] = (Pipeline(config, index, embedder, llm), checkout.path)
         file_lengths[key] = index.file_lengths
+        sizes = [c.span.end - c.span.start + 1 for c in index.chunks]
+        index_stats[key] = {"chunks": len(sizes), "mean_lines": round(sum(sizes) / len(sizes), 1)}
 
     def progress(i: int, n: int, rec: runner.Record) -> None:
         extra = (
@@ -211,6 +215,14 @@ def eval_run(
 
     records = runner.run(questions, pipelines, generate=not retrieval_only, progress=progress)
     metrics = runner.aggregate(records, file_lengths)
+    metrics["index"] = {
+        "per_repo": index_stats,
+        "mean_lines": round(
+            sum(v["mean_lines"] * v["chunks"] for v in index_stats.values())
+            / max(1, sum(v["chunks"] for v in index_stats.values())),
+            1,
+        ),
+    }
     name = config.name + ("-retrieval" if retrieval_only else "")
     doc = runner.result_document(
         {**config.model_dump(), "name": name}, split, eval_dir, records, metrics
@@ -221,6 +233,26 @@ def eval_run(
     path.write_text(json.dumps(doc, indent=1), encoding="utf-8")
     typer.echo(json.dumps(metrics, indent=2))
     typer.echo(f"wrote {path}")
+
+
+@eval_app.command("compare")
+def eval_compare(run_a: Path, run_b: Path) -> None:
+    """Paired bootstrap of retrieval metrics: is RUN_B really better than RUN_A?"""
+    a_doc, b_doc = (json.loads(p.read_text(encoding="utf-8")) for p in (run_a, run_b))
+    a_recs = {r["id"]: r for r in a_doc["records"] if r["answerable"]}
+    b_recs = {r["id"]: r for r in b_doc["records"] if r["answerable"]}
+    ids = sorted(a_recs.keys() & b_recs.keys())
+    if not ids:
+        raise typer.BadParameter("the two runs share no answerable questions")
+    typer.echo(f"{a_doc['config']['name']} -> {b_doc['config']['name']}  ({len(ids)} questions)")
+    for metric in runner.RETRIEVAL_METRICS:
+        a = [runner.per_question_retrieval(a_recs[i], metric) for i in ids]
+        b = [runner.per_question_retrieval(b_recs[i], metric) for i in ids]
+        r = paired_bootstrap(a, b)
+        typer.echo(
+            f"  {metric:<10} {r.mean_a:.3f} -> {r.mean_b:.3f}  diff {r.diff:+.3f}  "
+            f"95% CI [{r.ci_low:+.3f}, {r.ci_high:+.3f}]  p={r.p_value:.3f}"
+        )
 
 
 @eval_app.command("report")

@@ -20,7 +20,8 @@ from pathlib import Path
 
 import numpy as np
 
-from codeqa.chunking import Chunk
+from codeqa.chunking import Chunk, contextual_header
+from codeqa.chunking.ast_chunker import chunk_ast
 from codeqa.chunking.lines import chunk_lines
 from codeqa.index.embedder import Embedder, Vectors
 from codeqa.ingest.files import read_text, scan_repo
@@ -69,6 +70,8 @@ class RepoIndex:
                     "start": c.span.start,
                     "end": c.span.end,
                     "language": c.language,
+                    "symbol": c.symbol,
+                    "kind": c.kind,
                     "text": c.text,
                 }
                 f.write(json.dumps(row) + "\n")
@@ -80,7 +83,15 @@ class RepoIndex:
     def load(cls, directory: Path) -> RepoIndex:
         with (directory / "chunks.jsonl").open(encoding="utf-8") as f:
             chunks = [
-                Chunk.make(r["path"], r["start"], r["end"], r["text"], r["language"])
+                Chunk.make(
+                    r["path"],
+                    r["start"],
+                    r["end"],
+                    r["text"],
+                    r["language"],
+                    r.get("symbol"),
+                    r.get("kind", "lines"),
+                )
                 for r in map(json.loads, f)
             ]
         meta = json.loads((directory / "meta.json").read_text(encoding="utf-8"))
@@ -97,19 +108,35 @@ def chunk_repo(
 ) -> tuple[list[Chunk], dict[str, int]]:
     scan = scan_repo(root, max_file_bytes=max_file_bytes)
     chunks: list[Chunk] = []
+    c = config.chunker
     for f in scan.files:
         text = read_text(root, f.path)
-        chunks.extend(
-            chunk_lines(
-                f.path, text, f.language, size=config.chunker.size, overlap=config.chunker.overlap
+        if c.kind == "ast":
+            chunks.extend(
+                chunk_ast(
+                    f.path,
+                    text,
+                    f.language,
+                    max_lines=c.max_lines,
+                    min_lines=c.min_lines,
+                    merge_max=c.merge_max,
+                    fallback_size=c.size,
+                    fallback_overlap=c.overlap,
+                )
             )
-        )
+        else:
+            chunks.extend(chunk_lines(f.path, text, f.language, size=c.size, overlap=c.overlap))
     return chunks, {f.path: f.num_lines for f in scan.files}
 
 
+def document_text(chunk: Chunk, config: PipelineConfig) -> str:
+    """What gets indexed for a chunk (embedding and BM25): optional header + the code."""
+    header = contextual_header(chunk) if config.chunker.header else ""
+    return header + chunk.text
+
+
 def embedding_text(chunk: Chunk, config: PipelineConfig) -> str:
-    """What the embedder sees for a chunk. Phase 1: the raw code, truncated."""
-    return chunk.text[: config.embedder.max_chars]
+    return document_text(chunk, config)[: config.embedder.max_chars]
 
 
 def build_index(root: Path, config: PipelineConfig, embedder: Embedder) -> RepoIndex:

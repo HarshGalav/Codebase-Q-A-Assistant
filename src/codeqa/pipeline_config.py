@@ -16,9 +16,13 @@ class _Cfg(BaseModel):
 
 
 class ChunkerConfig(_Cfg):
-    kind: Literal["lines"] = "lines"
-    size: int = Field(40, ge=1)  # lines per chunk
+    kind: Literal["lines", "ast"] = "lines"
+    size: int = Field(40, ge=1)  # line windows: lines per chunk (also the AST fallback)
     overlap: int = Field(10, ge=0)
+    max_lines: int = Field(60, ge=10)  # AST: split definitions longer than this
+    min_lines: int = Field(8, ge=1)  # AST: merge neighbours smaller than this ...
+    merge_max: int = Field(40, ge=1)  # ... while the merged chunk stays within this
+    header: bool = False  # index "File: ... / method: X.y" along with the code
 
 
 class EmbedderConfig(_Cfg):
@@ -35,6 +39,9 @@ class EmbedderConfig(_Cfg):
 
 class RetrievalConfig(_Cfg):
     top_k: int = Field(10, ge=1)  # how many chunks retrieval returns (and is scored on)
+    mode: Literal["dense", "bm25", "hybrid"] = "dense"
+    candidates: int = Field(50, ge=1)  # hybrid: how many each retriever contributes to fusion
+    rrf_k: int = Field(60, ge=1)  # Reciprocal Rank Fusion constant
 
 
 class GenerationConfig(_Cfg):

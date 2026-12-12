@@ -10,6 +10,7 @@ from codeqa.index.embedder import Embedder
 from codeqa.index.repo_index import Hit, RepoIndex
 from codeqa.llm import LLM, GenerateOptions
 from codeqa.pipeline_config import PipelineConfig
+from codeqa.retrieval import Retriever
 from codeqa.spans import Span
 
 
@@ -32,9 +33,10 @@ class Pipeline:
         self.index = index
         self.embedder = embedder
         self.llm = llm
+        self.retriever = Retriever(config, index, embedder)
 
     def retrieve(self, question: str) -> list[Hit]:
-        return self.index.search(self.embedder.embed_query(question), self.config.retrieval.top_k)
+        return self.retriever.retrieve(question)
 
     def answer(self, question: str) -> Answer:
         if self.llm is None:

@@ -160,3 +160,44 @@ def percentile(values: Sequence[float], p: float) -> float:
     pos = (len(ordered) - 1) * p / 100
     lo, hi = math.floor(pos), math.ceil(pos)
     return ordered[lo] + (ordered[hi] - ordered[lo]) * (pos - lo)
+
+
+# --- Significance -----------------------------------------------------------------------------
+
+
+@dataclass(frozen=True, slots=True)
+class BootstrapResult:
+    mean_a: float
+    mean_b: float
+    diff: float  # mean_b - mean_a
+    ci_low: float  # 95% interval for diff
+    ci_high: float
+    p_value: float  # two-sided: how often a resampled diff falls on the other side of zero
+
+
+def paired_bootstrap(
+    a: Sequence[float], b: Sequence[float], *, n_resamples: int = 10_000, seed: int = 0
+) -> BootstrapResult:
+    """Is config B really better than A on the same questions?
+
+    Resamples questions with replacement and recomputes the mean per-question difference.
+    Paired, because both configs answered the same questions: that removes the
+    question-difficulty variance and makes small eval sets far more informative.
+    """
+    import numpy as np
+
+    if len(a) != len(b) or not a:
+        raise ValueError("need two equal-length, non-empty score lists")
+    diffs = np.asarray(b, dtype=float) - np.asarray(a, dtype=float)
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(diffs), size=(n_resamples, len(diffs)))
+    means = diffs[idx].mean(axis=1)
+    below, above = float((means <= 0).mean()), float((means >= 0).mean())
+    return BootstrapResult(
+        mean_a=float(np.mean(a)),
+        mean_b=float(np.mean(b)),
+        diff=float(diffs.mean()),
+        ci_low=float(np.percentile(means, 2.5)),
+        ci_high=float(np.percentile(means, 97.5)),
+        p_value=min(1.0, 2 * min(below, above)),
+    )

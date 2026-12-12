@@ -148,3 +148,25 @@ class TestReport:
         out = md.read_text()
         assert "old" not in out and "`p1`" in out
         assert out.startswith("# R\nintro\n") and out.endswith("footer\n")
+
+
+def test_compare_command(tmp_path: Path) -> None:
+    from typer.testing import CliRunner
+
+    from codeqa.cli import app
+
+    def doc(name: str, retrieved: list[str]) -> dict[str, object]:
+        base = {"answerable": True, "gold": ["a.py:10-20"], "retrieved": retrieved}
+        return {
+            "config": {"name": name},
+            "records": [{"id": f"q{i}", **base} for i in range(20)]
+            + [{"id": "u", "answerable": False, "gold": [], "retrieved": []}],
+        }
+
+    a, b = tmp_path / "a.json", tmp_path / "b.json"
+    a.write_text(json.dumps(doc("base", ["b.py:1-5"])))
+    b.write_text(json.dumps(doc("better", ["a.py:12-15"])))
+    result = CliRunner().invoke(app, ["eval", "compare", str(a), str(b)])
+    assert result.exit_code == 0, result.output
+    assert "base -> better  (20 questions)" in result.output
+    assert "recall@5   0.000 -> 1.000  diff +1.000" in result.output

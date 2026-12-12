@@ -131,6 +131,24 @@ def aggregate(records: Sequence[Record], file_lengths: dict[str, dict[str, int]]
     return out
 
 
+RETRIEVAL_METRICS = ("recall@5", "recall@10", "mrr", "ndcg@10")
+
+
+def per_question_retrieval(record: dict[str, Any], metric: str) -> float:
+    """One retrieval metric for one stored (answerable) record, for significance tests."""
+    ret = [Span.parse(x) for x in record["retrieved"]]
+    gold = [Span.parse(x) for x in record["gold"]]
+    if metric == "recall@5":
+        return recall_at_k(ret, gold, 5)
+    if metric == "recall@10":
+        return recall_at_k(ret, gold, 10)
+    if metric == "mrr":
+        return reciprocal_rank(ret, gold)
+    if metric == "ndcg@10":
+        return ndcg_at_k(ret, gold, 10)
+    raise ValueError(f"unknown metric {metric!r}")
+
+
 def dataset_hash(eval_dir: Path) -> str:
     h = hashlib.sha256((eval_dir / "repos.yaml").read_bytes())
     for f in sorted((eval_dir / "datasets").glob("*.yaml")):

@@ -9,6 +9,7 @@ from typing import Any
 START, END = "<!-- results:start -->", "<!-- results:end -->"
 
 COLUMNS: list[tuple[str, tuple[str, ...], str]] = [
+    ("lines/chunk", ("index", "mean_lines"), "raw"),
     ("R@5", ("retrieval", "recall@5"), "pct"),
     ("R@10", ("retrieval", "recall@10"), "pct"),
     ("file R@10", ("retrieval", "file_recall@10"), "pct"),

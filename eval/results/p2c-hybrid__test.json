@@ -1,0 +1,3147 @@
+{
+ "config": {
+  "name": "p2c-hybrid",
+  "description": "p2b plus BM25 with a code-aware tokenizer, fused with dense results by RRF (k=60).",
+  "chunker": {
+   "kind": "ast",
+   "size": 40,
+   "overlap": 10,
+   "max_lines": 60,
+   "min_lines": 8,
+   "merge_max": 40,
+   "header": true
+  },
+  "embedder": {
+   "provider": "ollama",
+   "model": "nomic-embed-text",
+   "document_prefix": "search_document: ",
+   "query_prefix": "search_query: ",
+   "max_chars": 3000,
+   "batch_size": 16
+  },
+  "retrieval": {
+   "top_k": 10,
+   "mode": "hybrid",
+   "candidates": 50,
+   "rrf_k": 60
+  },
+  "generation": {
+   "model": "qwen2.5-coder:3b",
+   "context_k": 5,
+   "temperature": 0.0,
+   "num_ctx": 8192,
+   "max_tokens": 512
+  }
+ },
+ "split": "test",
+ "dataset_hash": "2f738b529a98",
+ "git": "68dadb6-dirty",
+ "created": "2026-12-12T12:37:30+00:00",
+ "metrics": {
+  "n": 72,
+  "n_answerable": 57,
+  "retrieval": {
+   "recall@5": 0.576,
+   "recall@10": 0.6637,
+   "file_recall@10": 0.8392,
+   "mrr": 0.4632,
+   "ndcg@10": 0.4536,
+   "recall@10_by_type": {
+    "conceptual": 0.6944,
+    "lookup": 0.7639,
+    "multi_hop": 0.4667
+   }
+  },
+  "generation": {
+   "n_citations": 5,
+   "citation_validity": 1.0,
+   "citation_precision": 0.8,
+   "citation_recall": 0.0458,
+   "cited_answer_rate": 0.098,
+   "abstention": {
+    "precision": 0.6842,
+    "recall": 0.8667,
+    "f1": 0.7647,
+    "false_abstain_rate": 0.1053
+   },
+   "latency_p50_s": 10.65,
+   "latency_p95_s": 21.2
+  },
+  "index": {
+   "per_repo": {
+    "express": {
+     "chunks": 877,
+     "mean_lines": 34.8
+    },
+    "flask": {
+     "chunks": 1330,
+     "mean_lines": 28.5
+    },
+    "httpx": {
+     "chunks": 1294,
+     "mean_lines": 28.8
+    }
+   },
+   "mean_lines": 30.2
+  }
+ },
+ "records": [
+  {
+   "id": "express-001",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/application.js:152-178",
+    "lib/application.js:90-141"
+   ],
+   "retrieved": [
+    "History.md:2911-2950",
+    "History.md:2821-2860",
+    "History.md:2881-2920",
+    "History.md:1621-1660",
+    "History.md:2581-2620",
+    "lib/request.js:407-416",
+    "test/support/utils.js:63-85",
+    "lib/request.js:433-442",
+    "History.md:181-220",
+    "lib/response.js:649-700"
+   ],
+   "scores": [
+    0.0301,
+    0.0291,
+    0.028,
+    0.0278,
+    0.0265,
+    0.0253,
+    0.0249,
+    0.0249,
+    0.0236,
+    0.0214
+   ],
+   "answer": "The X-Powered-By header is set in the `app.disable('x-powered-by')` line in the `History.md` file at line 2911. To turn it off, you can use the `app.disable('x-powered-by')` method.",
+   "citations": [
+    "History.md:2911-2911"
+   ],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.133,
+    "generate_s": 13.522,
+    "total_s": 13.655,
+    "prompt_tokens": 2063
+   }
+  },
+  {
+   "id": "express-002",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/application.js:90-141"
+   ],
+   "retrieved": [
+    "lib/application.js:90-141",
+    "History.md:3061-3100",
+    "History.md:3091-3130",
+    "lib/application.js:1-57",
+    "History.md:3211-3250",
+    "lib/application.js:336-349",
+    "History.md:121-160",
+    "lib/express.js:1-34",
+    "History.md:3541-3580",
+    "lib/application.js:260-292"
+   ],
+   "scores": [
+    0.0299,
+    0.0291,
+    0.029,
+    0.029,
+    0.0265,
+    0.025,
+    0.0227,
+    0.0224,
+    0.0217,
+    0.0197
+   ],
+   "answer": "The default settings of a new Express application include:\n\n- `x-powered-by` enabled\n- `etag` set to 'weak'\n- `env` set to the value of `process.env.NODE_ENV` or 'development'\n- `query parser` set to 'simple'\n- `subdomain offset` set to 2\n- `trust proxy` set to false\n\nAdditionally, the application sets up a `locals` object and initializes the `mountpath` to '/'.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.046,
+    "generate_s": 14.436,
+    "total_s": 14.482,
+    "prompt_tokens": 1903
+   }
+  },
+  {
+   "id": "express-003",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/response.js:815-867"
+   ],
+   "retrieved": [
+    "lib/response.js:801-813",
+    "test/res.redirect.js:7-66",
+    "lib/response.js:815-867",
+    "History.md:2401-2440",
+    "History.md:2911-2950",
+    "History.md:2941-2980",
+    "History.md:3091-3130",
+    "History.md:1111-1150",
+    "test/res.redirect.js:157-214",
+    "History.md:2881-2920"
+   ],
+   "scores": [
+    0.0328,
+    0.0323,
+    0.0306,
+    0.0301,
+    0.0292,
+    0.0286,
+    0.0286,
+    0.026,
+    0.0259,
+    0.0249
+   ],
+   "answer": "res.redirect builds its response by setting the location header, determining the content type based on the request method, and then sending the response with the appropriate status code and body.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.047,
+    "generate_s": 10.588,
+    "total_s": 10.635,
+    "prompt_tokens": 1713
+   }
+  },
+  {
+   "id": "express-004",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/response.js:748-781"
+   ],
+   "retrieved": [
+    "lib/response.js:724-746",
+    "lib/response.js:748-781",
+    "lib/response.js:715-722",
+    "test/res.cookie.js:157-216",
+    "test/res.cookie.js:107-166",
+    "test/res.cookie.js:57-116",
+    "test/res.cookie.js:257-295",
+    "test/res.clearCookie.js:6-62",
+    "test/res.cookie.js:207-266",
+    "test/req.signedCookies.js:1-36"
+   ],
+   "scores": [
+    0.0325,
+    0.0325,
+    0.0308,
+    0.0308,
+    0.0304,
+    0.029,
+    0.028,
+    0.0276,
+    0.0276,
+    0.0271
+   ],
+   "answer": "res.cookie handles signed cookies and the maxAge option by checking if the `signed` option is true and if a secret is provided. If both conditions are met, it signs the cookie value using the `sign` function from the `cookie-signature` package. The `maxAge` option is then converted to an expiration date by adding the `maxAge` value to the current time. If `maxAge` is not provided, it defaults to 0. The `maxAge` is also converted to seconds by dividing by 1000.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.047,
+    "generate_s": 11.677,
+    "total_s": 11.724,
+    "prompt_tokens": 1376
+   }
+  },
+  {
+   "id": "express-005",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/response.js:65-77"
+   ],
+   "retrieved": [
+    "lib/response.js:65-77",
+    "test/res.status.js:105-164",
+    "test/res.status.js:155-205",
+    "test/res.status.js:5-64",
+    "lib/response.js:325-332",
+    "test/res.status.js:55-114",
+    "lib/response.js:310-323",
+    "test/res.sendStatus.js:6-44",
+    "lib/request.js:469-486",
+    "History.md:91-130"
+   ],
+   "scores": [
+    0.0325,
+    0.032,
+    0.0315,
+    0.0306,
+    0.0305,
+    0.0299,
+    0.0296,
+    0.0292,
+    0.0289,
+    0.0274
+   ],
+   "answer": "res.status performs the following validation on the status code:\n\n1. Checks if the status code is an integer using `Number.isInteger(code)`.\n2. Checks if the status code is within the valid range of 100 to 999 using `if (code < 100 || code > 999)`.\n3. Throws a `TypeError` if the status code is not an integer.\n4. Throws a `RangeError` if the status code is outside the valid range of 100 to 999.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.043,
+    "generate_s": 11.583,
+    "total_s": 11.626,
+    "prompt_tokens": 1353
+   }
+  },
+  {
+   "id": "express-006",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/request.js:340-343",
+    "lib/utils.js:194-214"
+   ],
+   "retrieved": [
+    "test/req.ip.js:105-113",
+    "lib/request.js:330-343",
+    "test/req.ip.js:56-103",
+    "test/req.ip.js:6-65",
+    "lib/request.js:357-366",
+    "test/req.ips.js:6-65",
+    "lib/request.js:418-431",
+    "History.md:1291-1330",
+    "test/req.ip.js:1-4",
+    "lib/request.js:345-355"
+   ],
+   "scores": [
+    0.0325,
+    0.0323,
+    0.032,
+    0.0308,
+    0.0288,
+    0.0286,
+    0.027,
+    0.0264,
+    0.0257,
+    0.0249
+   ],
+   "answer": "req.ip determines the client's IP address by checking the \"X-Forwarded-For\" header. If the \"trust proxy\" setting is enabled, it uses the \"trust proxy fn\" to determine the client's IP address based on the \"X-Forwarded-For\" header and the server's address. If the \"trust proxy\" setting is disabled, it returns the remote address from the socket.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.04,
+    "generate_s": 9.034,
+    "total_s": 9.074,
+    "prompt_tokens": 1122
+   }
+  },
+  {
+   "id": "express-008",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/request.js:230-241",
+    "lib/utils.js:162-184"
+   ],
+   "retrieved": [
+    "lib/request.js:220-228",
+    "test/req.path.js:1-20",
+    "lib/request.js:230-241",
+    "test/req.query.js:57-92",
+    "test/req.query.js:94-106",
+    "test/req.query.js:7-66",
+    "History.md:1471-1510",
+    "History.md:3151-3190",
+    "test/req.fresh.js:57-108",
+    "test/req.query.js:1-5"
+   ],
+   "scores": [
+    0.0328,
+    0.0306,
+    0.0302,
+    0.0288,
+    0.0286,
+    0.0282,
+    0.0276,
+    0.0271,
+    0.0261,
+    0.0251
+   ],
+   "answer": "The query string is parsed into `req.query` in the `lib/request.js` file at line 230-241.",
+   "citations": [
+    "lib/request.js:230-241"
+   ],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.043,
+    "generate_s": 4.196,
+    "total_s": 4.24,
+    "prompt_tokens": 686
+   }
+  },
+  {
+   "id": "express-011",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/application.js:598-606"
+   ],
+   "retrieved": [
+    "lib/application.js:577-596",
+    "lib/application.js:598-631",
+    "test/app.listen.js:6-55",
+    "examples/vhost/index.js:42-53",
+    "examples/search/index.js:52-83",
+    "test/app.listen.js:1-4",
+    "examples/session/index.js:1-20",
+    "examples/content-negotiation/index.js:40-46",
+    "Readme.md:91-130",
+    "lib/response.js:620-633"
+   ],
+   "scores": [
+    0.0328,
+    0.032,
+    0.032,
+    0.0282,
+    0.0269,
+    0.026,
+    0.0255,
+    0.0245,
+    0.0234,
+    0.0215
+   ],
+   "answer": "app.listen creates the HTTP server by calling `http.createServer(this)` within the `app.listen` function.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.06,
+    "generate_s": 6.467,
+    "total_s": 6.526,
+    "prompt_tokens": 1198
+   }
+  },
+  {
+   "id": "express-015",
+   "repo": "express",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "lib/response.js:126-222"
+   ],
+   "retrieved": [
+    "lib/response.js:126-185",
+    "test/res.send.js:12-71",
+    "test/res.send.js:212-271",
+    "test/res.send.js:112-171",
+    "lib/response.js:236-250",
+    "lib/response.js:516-572",
+    "test/res.send.js:62-121",
+    "test/res.send.js:262-321",
+    "test/res.send.js:162-221",
+    "History.md:31-70"
+   ],
+   "scores": [
+    0.0296,
+    0.0284,
+    0.0284,
+    0.0279,
+    0.0278,
+    0.0269,
+    0.0269,
+    0.0269,
+    0.0267,
+    0.0253
+   ],
+   "answer": "res.send chooses the Content-Type based on the type of the body passed to it. Here's a breakdown of how it handles different types:\n\n1. **String**: \n   - If the body is a string, it defaults to 'html' if no Content-Type is set.\n   - If a Content-Type is set, it sets the charset to 'utf-8' and updates the Content-Type header accordingly.\n   - If no Content-Type is set and the string is small, it calculates the length using Buffer.byteLength.\n   - If the string is large, it converts it to a Buffer and sets the charset to 'utf-8'.\n\n2. **Boolean, Number, Object**:\n   - If the body is null, it sets the body to an empty string.\n   - If the body is an ArrayBuffer, it sets the Content-Type to 'bin' if no Content-Type is set.\n   - If the body is an object, it converts it to a JSON string and sets the Content-Type to 'application/json; charset=utf-8'.\n\n3. **Buffer**:\n   - If the body is a Buffer, it sets the Content-Type to 'octet-stream'.\n\n4. **Other types**:\n   - If the body is of any other type, it converts it to a JSON string and sets the Content-Type to 'application/json; charset=utf-8'.\n\nThis logic ensures that the correct Content-Type is set based on the type of the body, which is crucial for proper HTTP response handling.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.045,
+    "generate_s": 21.802,
+    "total_s": 21.846,
+    "prompt_tokens": 1796
+   }
+  },
+  {
+   "id": "express-016",
+   "repo": "express",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "lib/response.js:126-222",
+    "lib/request.js:469-486"
+   ],
+   "retrieved": [
+    "lib/response.js:516-572",
+    "test/res.send.js:312-371",
+    "lib/request.js:460-467",
+    "test/req.fresh.js:57-108",
+    "test/req.stale.js:6-50",
+    "History.md:3691-3730",
+    "History.md:1591-1630",
+    "test/res.format.js:232-248",
+    "History.md:3151-3190",
+    "test/res.sendFile.js:615-674"
+   ],
+   "scores": [
+    0.0264,
+    0.0253,
+    0.025,
+    0.0245,
+    0.0242,
+    0.0229,
+    0.0211,
+    0.0202,
+    0.0164,
+    0.0164
+   ],
+   "answer": "Express responds with 304 Not Modified when the resource is fresh, which means the Last-Modified or ETag headers still match the client's request. This is typically checked using the `req.fresh` method.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.059,
+    "generate_s": 9.618,
+    "total_s": 9.676,
+    "prompt_tokens": 1598
+   }
+  },
+  {
+   "id": "express-017",
+   "repo": "express",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "lib/application.js:351-383",
+    "lib/utils.js:194-214"
+   ],
+   "retrieved": [
+    "lib/request.js:407-416",
+    "lib/request.js:283-295",
+    "lib/request.js:433-442",
+    "lib/application.js:351-383",
+    "History.md:1681-1720",
+    "test/req.secure.js:56-101",
+    "lib/request.js:345-355",
+    "test/config.js:56-115",
+    "History.md:1651-1690",
+    "test/req.ip.js:6-65"
+   ],
+   "scores": [
+    0.031,
+    0.0308,
+    0.0305,
+    0.0301,
+    0.0296,
+    0.0291,
+    0.0289,
+    0.0284,
+    0.0284,
+    0.0277
+   ],
+   "answer": "The 'trust proxy' setting in the code works by allowing the server to trust the IP address of the client through a reverse proxy. This is done by setting the 'trust proxy' setting to a value that specifies which IP addresses or ranges of IP addresses should be trusted. The server will then use the 'X-Forwarded-For' header field to determine the client's IP address. If the 'trust proxy' setting is set to true, the server will trust all IP addresses. If the 'trust proxy' setting is set to false, the server will not trust any IP addresses.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.051,
+    "generate_s": 9.544,
+    "total_s": 9.595,
+    "prompt_tokens": 1032
+   }
+  },
+  {
+   "id": "express-018",
+   "repo": "express",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "lib/response.js:264-308"
+   ],
+   "retrieved": [
+    "test/res.jsonp.js:8-67",
+    "test/res.jsonp.js:58-117",
+    "lib/response.js:264-308",
+    "History.md:1501-1540",
+    "test/res.jsonp.js:208-267",
+    "test/res.jsonp.js:308-330",
+    "History.md:2581-2620",
+    "test/res.jsonp.js:258-317",
+    "test/res.jsonp.js:108-167",
+    "test/res.jsonp.js:158-217"
+   ],
+   "scores": [
+    0.0305,
+    0.0296,
+    0.029,
+    0.0286,
+    0.0282,
+    0.0279,
+    0.0277,
+    0.0275,
+    0.0274,
+    0.0272
+   ],
+   "answer": "res.jsonp works by checking if a callback parameter is present in the query string. If it is, it sets the response content type to 'text/javascript' and invokes the callback with the JSON response. If no callback is present, it sets the response content type to 'application/json'. Additionally, res.jsonp includes a security header to prevent \"Rosetta Flash JSONP abuse\" by escaping certain characters in the JSON response.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.043,
+    "generate_s": 15.166,
+    "total_s": 15.209,
+    "prompt_tokens": 2334
+   }
+  },
+  {
+   "id": "express-021",
+   "repo": "express",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "lib/response.js:375-417"
+   ],
+   "retrieved": [
+    "lib/response.js:375-417",
+    "test/res.sendFile.js:315-374",
+    "test/res.sendFile.js:115-174",
+    "test/res.sendFile.js:15-74",
+    "test/res.sendFile.js:65-124",
+    "test/res.sendFile.js:265-324",
+    "test/res.sendFile.js:815-874",
+    "test/res.sendFile.js:365-424",
+    "test/res.sendFile.js:865-903",
+    "test/res.sendFile.js:215-274"
+   ],
+   "scores": [
+    0.0328,
+    0.032,
+    0.0311,
+    0.031,
+    0.0292,
+    0.0288,
+    0.0287,
+    0.0287,
+    0.0284,
+    0.0284
+   ],
+   "answer": "res.sendFile validates the path by checking if it is a string and if it is absolute. If the path is not a string or not absolute, it throws a TypeError. If the path is a string but does not exist, it throws a TypeError. If the path is a string and exists but is a directory, it throws a TypeError. If the path is a string and exists but is not a file, it throws a TypeError. If the path is a string and exists and is a file, it sends the file.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.063,
+    "generate_s": 14.576,
+    "total_s": 14.64,
+    "prompt_tokens": 2090
+   }
+  },
+  {
+   "id": "express-022",
+   "repo": "express",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "lib/view.js:52-95"
+   ],
+   "retrieved": [
+    "lib/view.js:1-50",
+    "lib/application.js:260-292",
+    "examples/mvc/index.js:1-20",
+    "lib/view.js:52-95",
+    "examples/view-constructor/index.js:13-48",
+    "examples/ejs/index.js:1-43",
+    "test/app.render.js:108-167",
+    "test/app.engine.js:16-75",
+    "History.md:3211-3250",
+    "Readme.md:121-160"
+   ],
+   "scores": [
+    0.032,
+    0.032,
+    0.0318,
+    0.0313,
+    0.0301,
+    0.0297,
+    0.0292,
+    0.0292,
+    0.0287,
+    0.0282
+   ],
+   "answer": "Express loads a template engine automatically from the view's file extension by checking if the engine is already registered in the `engines` object. If not, it requires the engine module based on the file extension and assigns it to the `engines` object. This allows Express to render views with the specified file extensions without needing to explicitly register them.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.048,
+    "generate_s": 8.248,
+    "total_s": 8.297,
+    "prompt_tokens": 1350
+   }
+  },
+  {
+   "id": "express-025",
+   "repo": "express",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "lib/express.js:36-56",
+    "lib/application.js:152-178",
+    "lib/application.js:59-83"
+   ],
+   "retrieved": [
+    "Readme.md:121-160",
+    "test/app.router.js:1111-1170",
+    "examples/README.md:1-29",
+    "test/app.options.js:56-97",
+    "test/app.router.js:1061-1120",
+    "test/Router.js:359-418",
+    "test/app.router.js:1161-1208",
+    "test/app.router.js:11-70",
+    "test/req.protocol.js:56-113",
+    "test/app.router.js:261-320"
+   ],
+   "scores": [
+    0.0292,
+    0.029,
+    0.0287,
+    0.0279,
+    0.0247,
+    0.0246,
+    0.0237,
+    0.0226,
+    0.022,
+    0.0214
+   ],
+   "answer": "To trace what happens from an incoming HTTP request to Express handing it to the router, we need to follow the flow of execution through the codebase. Here's a step-by-step breakdown:\n\n1. **HTTP Request**: The client sends an HTTP request to the server.\n\n2. **Server Configuration**: The server is configured to listen for incoming requests on a specific port and address. This is typically done in the `app.listen()` method in the `app.js` file.\n\n3. **Request Handling**: When a request is received, it is passed to the Express application. This is done by the `app.use()` method, which adds middleware to the application.\n\n4. **Middleware Execution**: The middleware is executed in the order it is added to the application. Each middleware function has the opportunity to modify the request or response, or to pass control to the next middleware function.\n\n5. **Router Matching**: Once all middleware functions have been executed, the request is passed to the router. The router is responsible for matching the incoming request to a specific route handler.\n\n6. **Route Handler Execution**: The route handler is executed, which is the function that handles the request and sends a response back to the client.\n\n7. **Response Sending**: The response is sent back to the client using the `res.send()` method.\n\nHere is a simplified code snippet that illustrates this process:\n\n```javascript\n// app.js\nconst express = require('express');\nconst app = express();\n\n// Middleware\napp.use((req, res, next) => {\n  console.log('Middleware 1');\n  next();\n});\n\napp.use((req, res, next) => {\n  console.log('Middleware 2');\n  next();\n});\n\n// Route\napp.get('/', (req, res) => {\n  console.log('Route handler');\n  res.send('Hello, World!');\n});\n\n// Start server\napp.listen(3000, () => {\n  console.log('Server is running on port 3000');\n});\n```\n\nWhen a request is made to `http://localhost:3000`, the following sequence of events occurs:\n\n1. **Middleware 1** is executed.\n2. **Middleware 2** is executed.\n3. The route handler is executed, which sends a response back to the client.\n\nThis is a basic example, but it illustrates the flow of execution from an incoming HTTP request to Express handing it to the router.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.042,
+    "generate_s": 30.259,
+    "total_s": 30.301,
+    "prompt_tokens": 1849
+   }
+  },
+  {
+   "id": "express-026",
+   "repo": "express",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "lib/response.js:236-250",
+    "lib/response.js:126-222",
+    "lib/utils.js:249-257"
+   ],
+   "retrieved": [
+    "lib/response.js:176-222",
+    "test/res.send.js:612-635",
+    "test/res.send.js:562-621",
+    "History.md:2551-2590",
+    "lib/response.js:236-250",
+    "History.md:1321-1360",
+    "lib/response.js:126-185",
+    "History.md:1-40",
+    "test/res.send.js:212-271",
+    "History.md:2581-2620"
+   ],
+   "scores": [
+    0.032,
+    0.0318,
+    0.0305,
+    0.0294,
+    0.0283,
+    0.028,
+    0.0275,
+    0.0274,
+    0.0263,
+    0.0262
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.059,
+    "generate_s": 7.298,
+    "total_s": 7.358,
+    "prompt_tokens": 1479
+   }
+  },
+  {
+   "id": "express-029",
+   "repo": "express",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "lib/response.js:897-921",
+    "lib/application.js:522-575",
+    "lib/view.js:52-95",
+    "lib/view.js:133-159"
+   ],
+   "retrieved": [
+    "test/res.render.js:108-167",
+    "test/res.render.js:158-217",
+    "History.md:3571-3610",
+    "lib/response.js:897-921",
+    "test/res.render.js:308-359",
+    "test/res.render.js:258-317",
+    "test/res.render.js:58-117",
+    "test/res.render.js:208-267",
+    "test/res.render.js:8-67",
+    "lib/application.js:505-520"
+   ],
+   "scores": [
+    0.032,
+    0.0311,
+    0.0294,
+    0.0289,
+    0.0285,
+    0.0273,
+    0.0264,
+    0.0259,
+    0.0252,
+    0.025
+   ],
+   "answer": "res.render finds, renders, and sends a template by using the `app.render` method, which is defined in the `lib/response.js` file. This method takes the view name, options, and a callback function as arguments. It first merges the `res.locals` with the options, then calls the `app.render` method of the app object, passing the view name and options. The `app.render` method is responsible for rendering the template and sending the resulting string to the client.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.059,
+    "generate_s": 13.22,
+    "total_s": 13.279,
+    "prompt_tokens": 1878
+   }
+  },
+  {
+   "id": "express-030",
+   "repo": "express",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "examples/auth/index.js:60-73",
+    "examples/auth/index.js:75-82",
+    "examples/auth/index.js:104-128"
+   ],
+   "retrieved": [
+    "examples/auth/views/login.ejs:1-21",
+    "examples/auth/index.js:104-134",
+    "test/acceptance/auth.js:8-67",
+    "examples/auth/index.js:41-58",
+    "examples/auth/index.js:60-73",
+    ".github/workflows/scorecard.yml:31-70",
+    "test/acceptance/auth.js:58-117",
+    ".github/workflows/scorecard.yml:1-40",
+    ".github/workflows/codeql.yml:31-70",
+    ".github/workflows/codeql.yml:1-40"
+   ],
+   "scores": [
+    0.0325,
+    0.032,
+    0.0311,
+    0.0308,
+    0.0306,
+    0.0304,
+    0.0303,
+    0.0286,
+    0.026,
+    0.0259
+   ],
+   "answer": "Authentication is handled in the `examples/auth/index.js` file, specifically in the `authenticate` function. Passwords are checked by hashing the provided password using the same salt that was used to hash the stored password. If the hashed password matches the stored hash, the user is authenticated.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.039,
+    "generate_s": 8.635,
+    "total_s": 8.674,
+    "prompt_tokens": 1293
+   }
+  },
+  {
+   "id": "express-031",
+   "repo": "express",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "examples/error-pages/index.js:63-77",
+    "examples/error-pages/index.js:91-97"
+   ],
+   "retrieved": [
+    "examples/error-pages/index.js:53-61",
+    "examples/error-pages/index.js:79-103",
+    "examples/web-service/index.js:93-117",
+    "examples/error/index.js:1-18",
+    "examples/error/index.js:20-32",
+    "examples/error-pages/index.js:1-39",
+    "History.md:391-430",
+    "History.md:2941-2980",
+    "examples/route-middleware/index.js:36-48",
+    "History.md:361-400"
+   ],
+   "scores": [
+    0.0323,
+    0.032,
+    0.0318,
+    0.0313,
+    0.0297,
+    0.0289,
+    0.0284,
+    0.0273,
+    0.0272,
+    0.0265
+   ],
+   "answer": "In the examples, error-handling middleware is set apart from normal middleware by having an arity of 4 instead of the typical 3. This is indicated by the function signature `(err, req, res, next)`. Error-handling middleware is used to handle errors that occur during the request-response cycle, while normal middleware is used to process requests and responses.\n\n404s are produced in the examples by using a custom middleware function that checks if the requested resource is not found. If the resource is not found, the middleware sets the response status to 404 and sends a JSON response with an error message.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.045,
+    "generate_s": 9.422,
+    "total_s": 9.468,
+    "prompt_tokens": 914
+   }
+  },
+  {
+   "id": "express-033",
+   "repo": "express",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "test/req.ip.js:56-103",
+    "test/req.ip.js:1-4",
+    "lib/request.js:1-37",
+    "test/req.ip.js:6-65",
+    "test/req.ip.js:105-113",
+    "test/express.urlencoded.js:360-419",
+    "test/express.urlencoded.js:260-319",
+    "History.md:1291-1330",
+    "lib/request.js:330-343",
+    "lib/request.js:357-366"
+   ],
+   "scores": [
+    0.0325,
+    0.0303,
+    0.0301,
+    0.0288,
+    0.0284,
+    0.028,
+    0.0265,
+    0.0262,
+    0.0257,
+    0.0256
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.046,
+    "generate_s": 5.777,
+    "total_s": 5.823,
+    "prompt_tokens": 1177
+   }
+  },
+  {
+   "id": "express-034",
+   "repo": "express",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "examples/README.md:1-29",
+    "package.json:1-40",
+    "test/acceptance/web-service.js:55-105",
+    "History.md:961-1000",
+    "History.md:3211-3250",
+    "Readme.md:121-160",
+    "test/acceptance/web-service.js:2-3",
+    "test/req.protocol.js:6-65",
+    "History.md:3121-3160",
+    "lib/request.js:297-315"
+   ],
+   "scores": [
+    0.0286,
+    0.0282,
+    0.0239,
+    0.021,
+    0.0197,
+    0.0164,
+    0.0164,
+    0.0161,
+    0.0159,
+    0.0159
+   ],
+   "answer": "Express handles WebSocket upgrade requests by default. When a client initiates a WebSocket connection, Express will automatically upgrade the connection to a WebSocket protocol if the client supports it. This is handled by the `onUpgrade` function in the `http` module, which is part of Node.js's built-in HTTP server.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.044,
+    "generate_s": 13.646,
+    "total_s": 13.69,
+    "prompt_tokens": 2193
+   }
+  },
+  {
+   "id": "express-035",
+   "repo": "express",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "History.md:3241-3280",
+    "examples/hello-world/index.js:1-15",
+    "Readme.md:121-160",
+    "test/res.format.js:1-8",
+    "index.js:1-11",
+    "Readme.md:1-40",
+    "examples/web-service/index.js:21-28",
+    "History.md:601-640",
+    "Readme.md:151-190",
+    ".github/workflows/scorecard.yml:31-70"
+   ],
+   "scores": [
+    0.0268,
+    0.0246,
+    0.0244,
+    0.0215,
+    0.0194,
+    0.0164,
+    0.0164,
+    0.0161,
+    0.0161,
+    0.0159
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.062,
+    "generate_s": 4.128,
+    "total_s": 4.19,
+    "prompt_tokens": 909
+   }
+  },
+  {
+   "id": "express-037",
+   "repo": "express",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "test/express.json.js:710-720",
+    "test/req.acceptsEncodings.js:1-39",
+    "test/express.text.js:509-547",
+    "test/express.json.js:660-719",
+    "test/express.raw.js:110-169",
+    "test/express.raw.js:460-490",
+    "test/express.text.js:159-218",
+    "test/express.json.js:160-219",
+    "test/express.json.js:560-619",
+    "test/express.urlencoded.js:660-719"
+   ],
+   "scores": [
+    0.032,
+    0.0318,
+    0.0306,
+    0.0305,
+    0.0303,
+    0.0286,
+    0.0274,
+    0.0264,
+    0.0258,
+    0.0244
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.047,
+    "generate_s": 14.683,
+    "total_s": 14.73,
+    "prompt_tokens": 2849
+   }
+  },
+  {
+   "id": "express-039",
+   "repo": "express",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "History.md:2701-2740",
+    "History.md:3151-3190",
+    "History.md:3031-3070",
+    "History.md:2431-2470",
+    "History.md:2761-2800",
+    "History.md:1981-2020",
+    "History.md:2911-2950",
+    "examples/web-service/index.js:1-19",
+    "History.md:3241-3280",
+    "examples/search/index.js:29-50"
+   ],
+   "scores": [
+    0.028,
+    0.0257,
+    0.0252,
+    0.0223,
+    0.0216,
+    0.0212,
+    0.0199,
+    0.0187,
+    0.0164,
+    0.0164
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.063,
+    "generate_s": 10.385,
+    "total_s": 10.448,
+    "prompt_tokens": 1684
+   }
+  },
+  {
+   "id": "flask-002",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/sessions.py:337-385"
+   ],
+   "retrieved": [
+    "src/flask/sessions.py:233-247",
+    "src/flask/sessions.py:57-80",
+    "src/flask/sessions.py:337-385",
+    "docs/config.rst:211-250",
+    "docs/quickstart.rst:601-640",
+    "src/flask/sessions.py:175-213",
+    "docs/config.rst:151-190",
+    "src/flask/testing.py:135-183",
+    "docs/web-security.rst:211-250",
+    "tests/test_basic.py:312-352"
+   ],
+   "scores": [
+    0.0318,
+    0.0315,
+    0.0315,
+    0.0304,
+    0.0296,
+    0.0291,
+    0.0288,
+    0.0286,
+    0.0284,
+    0.028
+   ],
+   "answer": "src/flask/sessions.py:337-385",
+   "citations": [
+    "src/flask/sessions.py:337-385"
+   ],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.289,
+    "generate_s": 9.559,
+    "total_s": 9.848,
+    "prompt_tokens": 1554
+   }
+  },
+  {
+   "id": "flask-004",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/app.py:178-210"
+   ],
+   "retrieved": [
+    "docs/api.rst:91-130",
+    "src/flask/sansio/app.py:216-275",
+    "src/flask/sessions.py:215-231",
+    "docs/api.rst:121-160",
+    "tests/test_config.py:198-214",
+    "docs/config.rst:211-250",
+    "docs/web-security.rst:241-280",
+    "src/flask/app.py:178-224",
+    "tests/test_basic.py:423-452",
+    "src/flask/sessions.py:24-54"
+   ],
+   "scores": [
+    0.0325,
+    0.0317,
+    0.0315,
+    0.0308,
+    0.0306,
+    0.0303,
+    0.0293,
+    0.0291,
+    0.0288,
+    0.0288
+   ],
+   "answer": "The default configuration values for Flask are defined in the `flask/config.py` file. The default permanent session lifetime is 31 days.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.042,
+    "generate_s": 10.346,
+    "total_s": 10.388,
+    "prompt_tokens": 1525
+   }
+  },
+  {
+   "id": "flask-008",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/sessions.py:291-291",
+    "src/flask/sessions.py:296-296",
+    "src/flask/sessions.py:303-321"
+   ],
+   "retrieved": [
+    "src/flask/sessions.py:284-301",
+    "src/flask/sessions.py:303-321",
+    "docs/config.rst:121-160",
+    "docs/quickstart.rst:751-790",
+    "docs/web-security.rst:241-280",
+    "src/flask/sessions.py:337-385",
+    "src/flask/sessions.py:57-80",
+    "src/flask/sessions.py:83-97",
+    "src/flask/sessions.py:233-247",
+    "docs/web-security.rst:211-250"
+   ],
+   "scores": [
+    0.0325,
+    0.032,
+    0.0313,
+    0.0313,
+    0.0301,
+    0.0277,
+    0.0272,
+    0.0269,
+    0.0264,
+    0.0263
+   ],
+   "answer": "The salt used to sign session cookies is \"cookie-session\". The key derivation used is \"hmac\". The digest method used is sha1.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.042,
+    "generate_s": 10.449,
+    "total_s": 10.491,
+    "prompt_tokens": 1550
+   }
+  },
+  {
+   "id": "flask-010",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/app.py:966-978",
+    "src/flask/app.py:980-1001"
+   ],
+   "retrieved": [
+    "src/flask/app.py:966-978",
+    "docs/async-await.rst:1-40",
+    "docs/async-await.rst:31-70",
+    "docs/async-await.rst:61-100",
+    "docs/design.rst:181-220",
+    "docs/async-await.rst:91-119",
+    "docs/lifecycle.rst:31-70",
+    "src/flask/app.py:980-1001",
+    "docs/lifecycle.rst:61-100",
+    "docs/deploying/asgi.rst:1-27"
+   ],
+   "scores": [
+    0.0328,
+    0.032,
+    0.032,
+    0.0308,
+    0.0306,
+    0.0284,
+    0.028,
+    0.0279,
+    0.0278,
+    0.0265
+   ],
+   "answer": "Flask runs `async def` view functions under a synchronous WSGI server by executing the coroutine on a separate thread instead of using an event loop on the main thread as an async-first (ASGI) framework would. This is necessary for Flask to remain backwards compatible with extensions and code built before `async` was introduced into Python.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.064,
+    "generate_s": 13.983,
+    "total_s": 14.046,
+    "prompt_tokens": 1787
+   }
+  },
+  {
+   "id": "flask-011",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/views.py:182-191"
+   ],
+   "retrieved": [
+    "docs/views.rst:211-250",
+    "src/flask/views.py:138-191",
+    "tests/test_views.py:226-242",
+    "docs/views.rst:241-280",
+    "tests/test_async.py:30-37",
+    "tests/test_helpers.py:143-169",
+    "tests/test_views.py:28-38",
+    "tests/test_views.py:141-152",
+    "tests/test_async.py:1-27",
+    "tests/test_views.py:62-77"
+   ],
+   "scores": [
+    0.0325,
+    0.0325,
+    0.031,
+    0.0304,
+    0.0295,
+    0.0289,
+    0.0288,
+    0.028,
+    0.028,
+    0.0277
+   ],
+   "answer": "MethodView picks which method to call for an incoming request by checking the request method (e.g., GET, POST) and looking for a corresponding method in the class. If the method is not found, it retries with the GET method if the request method is HEAD. This allows for easy implementation of REST APIs by defining methods for each HTTP method.",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.048,
+    "generate_s": 10.899,
+    "total_s": 10.946,
+    "prompt_tokens": 1255
+   }
+  },
+  {
+   "id": "flask-012",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/logging.py:58-79",
+    "src/flask/logging.py:52-55"
+   ],
+   "retrieved": [
+    "docs/logging.rst:31-70",
+    "docs/logging.rst:121-160",
+    "src/flask/logging.py:58-79",
+    "src/flask/sansio/app.py:442-467",
+    "docs/logging.rst:151-183",
+    "docs/logging.rst:61-100",
+    "docs/logging.rst:1-40",
+    "src/flask/app.py:864-877",
+    "src/flask/logging.py:31-55",
+    "docs/logging.rst:91-130"
+   ],
+   "scores": [
+    0.0323,
+    0.0315,
+    0.0313,
+    0.0311,
+    0.0308,
+    0.0306,
+    0.0301,
+    0.0292,
+    0.0288,
+    0.028
+   ],
+   "answer": "The application logger is created in the `create_logger` function located at [src/flask/logging.py:58-79]. The default handler for this logger uses a basic format specified in the `format` method of the `RequestFormatter` class, which includes the timestamp, remote address, URL, log level, module name, and message.",
+   "citations": [
+    "src/flask/logging.py:58-79"
+   ],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.048,
+    "generate_s": 11.736,
+    "total_s": 11.784,
+    "prompt_tokens": 1368
+   }
+  },
+  {
+   "id": "flask-013",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/json/provider.py:108-121"
+   ],
+   "retrieved": [
+    "src/flask/json/provider.py:108-121",
+    "src/flask/json/provider.py:125-164",
+    "src/flask/json/provider.py:1-16",
+    "tests/test_json.py:1-11",
+    "src/flask/json/tag.py:1-57",
+    "src/flask/json/provider.py:166-187",
+    "src/flask/sansio/app.py:216-275",
+    "src/flask/json/__init__.py:13-44",
+    "src/flask/json/provider.py:19-47",
+    "src/flask/json/provider.py:189-215"
+   ],
+   "scores": [
+    0.0328,
+    0.0323,
+    0.0315,
+    0.0315,
+    0.0301,
+    0.0299,
+    0.0283,
+    0.0282,
+    0.028,
+    0.0279
+   ],
+   "answer": "Flask's default JSON provider serializes dates using the `http_date` function from the `werkzeug.http` module, UUIDs as strings, and dataclasses using the `dataclasses.asdict` function.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.061,
+    "generate_s": 9.482,
+    "total_s": 9.544,
+    "prompt_tokens": 1201
+   }
+  },
+  {
+   "id": "flask-014",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/sansio/app.py:413-423",
+    "src/flask/sansio/scaffold.py:42-49"
+   ],
+   "retrieved": [
+    "src/flask/sansio/app.py:413-423",
+    "tests/test_basic.py:1699-1711",
+    "docs/lifecycle.rst:31-70",
+    "CHANGES.rst:1321-1360",
+    "src/flask/sansio/scaffold.py:367-426",
+    "docs/lifecycle.rst:121-160",
+    "CHANGES.rst:301-340",
+    "tests/test_basic.py:1099-1125",
+    "docs/reqcontext.rst:91-130",
+    "CHANGES.rst:601-640"
+   ],
+   "scores": [
+    0.0315,
+    0.0315,
+    0.0296,
+    0.0277,
+    0.0274,
+    0.0271,
+    0.0263,
+    0.0263,
+    0.0251,
+    0.0244
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.075,
+    "generate_s": 10.234,
+    "total_s": 10.309,
+    "prompt_tokens": 1659
+   }
+  },
+  {
+   "id": "flask-015",
+   "repo": "flask",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "src/flask/sessions.py:233-247",
+    "src/flask/sessions.py:337-385"
+   ],
+   "retrieved": [
+    "docs/web-security.rst:211-250",
+    "docs/config.rst:211-250",
+    "src/flask/sessions.py:233-247",
+    "tests/test_basic.py:541-599",
+    "src/flask/sessions.py:337-385",
+    "src/flask/sessions.py:175-213",
+    "src/flask/sessions.py:57-80",
+    "src/flask/app.py:178-224",
+    "tests/test_basic.py:500-538",
+    "docs/quickstart.rst:601-640"
+   ],
+   "scores": [
+    0.0318,
+    0.0311,
+    0.0311,
+    0.0311,
+    0.0308,
+    0.0305,
+    0.0293,
+    0.0282,
+    0.0277,
+    0.0274
+   ],
+   "answer": "Flask decides whether to send a Set-Cookie header for the session on a given response by checking the `should_set_cookie` method in the `SessionInterface` class. This method is called by the `save_session` method in the `Session` class. The `should_set_cookie` method returns `True` if the session has been modified or if the session is permanent and the `SESSION_REFRESH_EACH_REQUEST` config is true. If the session is not modified and not permanent, or if the session is permanent but `SESSION_REFRESH_EACH_REQUEST` is false, the `should_set_cookie` method returns `False`.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.04,
+    "generate_s": 17.159,
+    "total_s": 17.199,
+    "prompt_tokens": 1771
+   }
+  },
+  {
+   "id": "flask-016",
+   "repo": "flask",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "src/flask/app.py:1271-1296"
+   ],
+   "retrieved": [
+    "src/flask/sansio/scaffold.py:459-484",
+    "src/flask/app.py:1271-1296",
+    "src/flask/sansio/scaffold.py:558-581",
+    "docs/patterns/deferredcallbacks.rst:1-40",
+    "tests/test_basic.py:734-758",
+    "src/flask/sansio/blueprints.py:553-561",
+    "tests/test_basic.py:958-969",
+    "docs/testing.rst:301-319",
+    "tests/test_basic.py:709-731",
+    "tests/test_basic.py:850-885"
+   ],
+   "scores": [
+    0.032,
+    0.0313,
+    0.0303,
+    0.0302,
+    0.0291,
+    0.0289,
+    0.0286,
+    0.0277,
+    0.0272,
+    0.0271
+   ],
+   "answer": "The `before_request` functions are executed in the following order:\n\n1. The `before_request_funcs` dictionary is checked for the current blueprint and app.\n2. The `url_value_preprocessors` dictionary is checked for the current blueprint and app.\n3. Each function in the `before_request_funcs` dictionary is called in the order they were registered.\n4. If any function returns a non-`None` value, the value is handled as if it was the return value from the view, and further request handling is stopped.\n\nIf one of the `before_request` functions returns a value, the rest of the `before_request_funcs` are not executed, and the returned value is used as the response.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.054,
+    "generate_s": 15.805,
+    "total_s": 15.859,
+    "prompt_tokens": 1391
+   }
+  },
+  {
+   "id": "flask-019",
+   "repo": "flask",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "src/flask/sessions.py:223-231",
+    "src/flask/sessions.py:323-335"
+   ],
+   "retrieved": [
+    "docs/api.rst:91-130",
+    "tests/test_basic.py:423-452",
+    "docs/api.rst:61-100",
+    "src/flask/sessions.py:215-231",
+    "src/flask/sessions.py:24-54",
+    "docs/web-security.rst:241-280",
+    "docs/config.rst:211-250",
+    "docs/api.rst:121-160",
+    "src/flask/sessions.py:233-247",
+    "tests/test_basic.py:500-538"
+   ],
+   "scores": [
+    0.0318,
+    0.0318,
+    0.0313,
+    0.031,
+    0.0308,
+    0.0303,
+    0.0296,
+    0.0291,
+    0.0286,
+    0.0279
+   ],
+   "answer": "Permanent sessions are sessions that live for a specified duration, defined by the `permanent_session_lifetime` attribute of the Flask application. By default, this is set to 31 days. If a session is marked as permanent, it will not be deleted when the user closes the browser. Instead, it will expire after the specified duration. This is useful for applications where users need to maintain their session state for a longer period.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.061,
+    "generate_s": 12.946,
+    "total_s": 13.007,
+    "prompt_tokens": 1398
+   }
+  },
+  {
+   "id": "flask-020",
+   "repo": "flask",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "src/flask/sessions.py:303-321"
+   ],
+   "retrieved": [
+    "docs/quickstart.rst:811-850",
+    "tests/test_basic.py:395-420",
+    "docs/quickstart.rst:751-790",
+    "docs/config.rst:121-160",
+    "docs/quickstart.rst:781-820",
+    "src/flask/sessions.py:303-321",
+    "docs/patterns/viewdecorators.rst:31-70",
+    "docs/tutorial/tests.rst:331-370",
+    "CHANGES.rst:1-40",
+    "src/flask/sessions.py:83-97"
+   ],
+   "scores": [
+    0.032,
+    0.0318,
+    0.0318,
+    0.0315,
+    0.0301,
+    0.0281,
+    0.0273,
+    0.026,
+    0.026,
+    0.0255
+   ],
+   "answer": "To rotate the secret key without logging out all users, you can use the `SECRET_KEY_FALLBACKS` configuration option. This allows you to store multiple secret keys and specify which one to use for signing sessions. When you rotate the secret key, you can add the new key to the `SECRET_KEY_FALLBACKS` list and remove the old key. This way, the new key will be used for signing new sessions, while the old key will still be used for signing existing sessions until they expire.\n\nHere's an example of how to use `SECRET_KEY_FALLBACKS`:\n\n```python\n# Set the secret key and fallbacks\napp.secret_key = b'_5#y2L\"F4Q8z\\n\\xec]/'\napp.config['SECRET_KEY_FALLBACKS'] = ['new_secret_key']\n\n# Rotate the secret key\napp.secret_key = b'new_secret_key'\n```\n\nIn this example, the new secret key is added to the `SECRET_KEY_FALLBACKS` list, and the old secret key is removed. This allows the new key to be used for signing new sessions, while the old key will still be used for signing existing sessions until they expire.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.049,
+    "generate_s": 25.23,
+    "total_s": 25.28,
+    "prompt_tokens": 1890
+   }
+  },
+  {
+   "id": "flask-023",
+   "repo": "flask",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "src/flask/wrappers.py:59-86"
+   ],
+   "retrieved": [
+    "src/flask/wrappers.py:92-117",
+    "docs/config.rst:331-370",
+    "src/flask/wrappers.py:119-144",
+    "tests/test_request.py:25-54",
+    "src/flask/wrappers.py:59-90",
+    "docs/config.rst:301-340",
+    "docs/patterns/fileuploads.rst:121-160",
+    "docs/web-security.rst:1-40",
+    "docs/config.rst:361-400",
+    "tests/test_basic.py:1922-1949"
+   ],
+   "scores": [
+    0.0325,
+    0.0315,
+    0.0315,
+    0.0312,
+    0.031,
+    0.0304,
+    0.0303,
+    0.0294,
+    0.0288,
+    0.028
+   ],
+   "answer": "To limit the size of request bodies in a Flask application, you can set the `MAX_CONTENT_LENGTH` configuration variable. This variable specifies the maximum number of bytes that will be read during a request. If the limit is exceeded, a 413 `RequestEntityTooLarge` error is raised. If `MAX_CONTENT_LENGTH` is set to `None`, no limit is enforced at the Flask application level, but if it is `None` and the request has no `Content-Length` header and the WSGI server does not indicate that it terminates the stream, no data is read to avoid an infinite stream.\n\nYou can set `MAX_CONTENT_LENGTH` in your Flask application configuration, either globally or on a per-request basis. This allows you to control the maximum size of request bodies based on your application's needs.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.082,
+    "generate_s": 19.334,
+    "total_s": 19.416,
+    "prompt_tokens": 1689
+   }
+  },
+  {
+   "id": "flask-024",
+   "repo": "flask",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "src/flask/app.py:779-809",
+    "src/flask/app.py:744-777"
+   ],
+   "retrieved": [
+    "docs/errorhandling.rst:151-190",
+    "src/flask/app.py:779-809",
+    "src/flask/app.py:744-777",
+    "src/flask/sansio/app.py:848-881",
+    "docs/lifecycle.rst:151-168",
+    "docs/errorhandling.rst:121-160",
+    "docs/errorhandling.rst:181-220",
+    "docs/config.rst:91-130",
+    "docs/views.rst:91-130",
+    "src/flask/app.py:811-862"
+   ],
+   "scores": [
+    0.0313,
+    0.0303,
+    0.0299,
+    0.0299,
+    0.0297,
+    0.0279,
+    0.0271,
+    0.0267,
+    0.025,
+    0.0248
+   ],
+   "answer": "HTTP exceptions are handled differently from other exceptions raised in a view by being treated as responses with their corresponding status code.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.056,
+    "generate_s": 11.901,
+    "total_s": 11.957,
+    "prompt_tokens": 1705
+   }
+  },
+  {
+   "id": "flask-027",
+   "repo": "flask",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "src/flask/ctx.py:377-404",
+    "src/flask/sessions.py:323-335",
+    "src/flask/app.py:1298-1324"
+   ],
+   "retrieved": [
+    "src/flask/sessions.py:263-270",
+    "src/flask/ctx.py:367-375",
+    "src/flask/sessions.py:101-148",
+    "docs/testing.rst:211-250",
+    "tests/test_session_interface.py:1-28",
+    "src/flask/sessions.py:249-261",
+    "docs/testing.rst:181-220",
+    "src/flask/sessions.py:323-335",
+    "src/flask/ctx.py:377-404",
+    "docs/patterns/deferredcallbacks.rst:1-40"
+   ],
+   "scores": [
+    0.0313,
+    0.031,
+    0.0305,
+    0.0289,
+    0.0272,
+    0.0268,
+    0.0265,
+    0.0258,
+    0.0251,
+    0.025
+   ],
+   "answer": "The session is opened at the start of a request by calling `request_ctx.match_request()` and saved at the end by calling `self.save_session(app, session, response)`.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.061,
+    "generate_s": 9.63,
+    "total_s": 9.69,
+    "prompt_tokens": 1266
+   }
+  },
+  {
+   "id": "flask-029",
+   "repo": "flask",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "src/flask/app.py:1479-1527",
+    "src/flask/ctx.py:406-441",
+    "src/flask/app.py:1326-1358",
+    "src/flask/app.py:1360-1384"
+   ],
+   "retrieved": [
+    "src/flask/sansio/app.py:778-810",
+    "docs/reqcontext.rst:181-220",
+    "src/flask/sansio/scaffold.py:507-539",
+    "src/flask/app.py:1360-1384",
+    "docs/reqcontext.rst:151-190",
+    "docs/lifecycle.rst:151-168",
+    "docs/reqcontext.rst:121-160",
+    "tests/test_reqctx.py:47-60",
+    "docs/api.rst:451-490",
+    "tests/test_reqctx.py:30-44"
+   ],
+   "scores": [
+    0.0323,
+    0.0305,
+    0.0296,
+    0.0296,
+    0.0295,
+    0.0289,
+    0.0276,
+    0.0274,
+    0.0273,
+    0.0273
+   ],
+   "answer": "The teardown_request and teardown_appcontext functions are guaranteed to run even when an exception occurs because they are called by the contexts when they are popped, regardless of whether there is an unhandled exception during dispatch. This means that the functions are called even if there is an unhandled exception during dispatch, and for manually pushed contexts.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.062,
+    "generate_s": 12.841,
+    "total_s": 12.903,
+    "prompt_tokens": 1547
+   }
+  },
+  {
+   "id": "flask-030",
+   "repo": "flask",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "src/flask/app.py:904-920",
+    "src/flask/app.py:922-951",
+    "src/flask/app.py:1129-1269"
+   ],
+   "retrieved": [
+    "docs/quickstart.rst:691-730",
+    "src/flask/app.py:1179-1238",
+    "src/flask/app.py:1129-1188",
+    "src/flask/helpers.py:146-192",
+    "src/flask/app.py:1229-1269",
+    "src/flask/app.py:879-902",
+    "docs/quickstart.rst:661-700",
+    "src/flask/views.py:78-83",
+    "src/flask/ctx.py:117-152",
+    "src/flask/wrappers.py:222-257"
+   ],
+   "scores": [
+    0.0325,
+    0.0315,
+    0.0315,
+    0.0315,
+    0.0282,
+    0.0272,
+    0.0268,
+    0.0259,
+    0.0243,
+    0.0235
+   ],
+   "answer": "A view's return value, such as a dict or a tuple, becomes a Response object through the `make_response` function in Flask. This function converts the return value from a view function into a response object. If the return value is a dict or a list, it is converted to a JSON response. If the return value is a tuple, it can provide extra information in the form of a 3-tuple, 2-tuple, or 1-tuple. The `make_response` function handles these cases and returns a Response object.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.053,
+    "generate_s": 20.62,
+    "total_s": 20.673,
+    "prompt_tokens": 2316
+   }
+  },
+  {
+   "id": "flask-031",
+   "repo": "flask",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "src/flask/testing.py:135-183",
+    "src/flask/app.py:669-725"
+   ],
+   "retrieved": [
+    "docs/testing.rst:211-250",
+    "tests/test_basic.py:455-466",
+    "src/flask/testing.py:135-183",
+    "docs/testing.rst:181-220",
+    "CHANGES.rst:1351-1390",
+    "docs/testing.rst:271-310",
+    "tests/test_basic.py:236-275",
+    "tests/test_testing.py:175-198",
+    "tests/test_basic.py:734-758",
+    "tests/test_basic.py:709-731"
+   ],
+   "scores": [
+    0.0318,
+    0.0318,
+    0.0317,
+    0.0299,
+    0.0296,
+    0.0288,
+    0.0278,
+    0.0274,
+    0.0269,
+    0.0267
+   ],
+   "answer": "To modify the session directly before making a request with the test client, you can use the `session_transaction` method. This method returns a session object that you can modify, and it will save the session once the block ends. Here's an example:\n\n```python\nfrom flask import session\n\ndef test_modify_session(client):\n    with client.session_transaction() as session:\n        # set a user id without going through the login route\n        session[\"user_id\"] = 1\n\n    # session is saved now\n\n    response = client.get(\"/users/me\")\n    assert response.json[\"username\"] == \"flask\"\n```\n\nIn this example, the `session_transaction` method is used to modify the session before making a request to the `/users/me` endpoint. The session is saved automatically when the block ends.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.052,
+    "generate_s": 18.868,
+    "total_s": 18.919,
+    "prompt_tokens": 1638
+   }
+  },
+  {
+   "id": "flask-032",
+   "repo": "flask",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "src/flask/helpers.py:318-349",
+    "src/flask/helpers.py:352-391"
+   ],
+   "retrieved": [
+    "src/flask/helpers.py:318-349",
+    "docs/patterns/flashing.rst:91-130",
+    "docs/patterns/flashing.rst:1-40",
+    "docs/patterns/flashing.rst:121-148",
+    "docs/tutorial/templates.rst:61-100",
+    "tests/test_signals.py:139-160",
+    "docs/patterns/flashing.rst:31-70",
+    "src/flask/helpers.py:352-391",
+    "docs/quickstart.rst:811-850",
+    "docs/quickstart.rst:841-880"
+   ],
+   "scores": [
+    0.0325,
+    0.0318,
+    0.0311,
+    0.0308,
+    0.0306,
+    0.0301,
+    0.0299,
+    0.0292,
+    0.0284,
+    0.0282
+   ],
+   "answer": "Flashed messages are stored in the session and retrieved by the `get_flashed_messages()` function in the next request.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.044,
+    "generate_s": 10.02,
+    "total_s": 10.064,
+    "prompt_tokens": 1641
+   }
+  },
+  {
+   "id": "flask-034",
+   "repo": "flask",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "docs/testing.rst:301-319",
+    "docs/api.rst:1-40",
+    "docs/web-security.rst:121-160",
+    "docs/tutorial/views.rst:1-40",
+    "docs/patterns/fileuploads.rst:151-182",
+    "docs/reqcontext.rst:1-40",
+    "docs/quickstart.rst:511-550",
+    "src/flask/ctx.py:377-404",
+    "src/flask/ctx.py:287-307",
+    "src/flask/wrappers.py:18-57"
+   ],
+   "scores": [
+    0.0323,
+    0.0302,
+    0.029,
+    0.0272,
+    0.0262,
+    0.0252,
+    0.0252,
+    0.0246,
+    0.0233,
+    0.0227
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.045,
+    "generate_s": 9.14,
+    "total_s": 9.185,
+    "prompt_tokens": 1463
+   }
+  },
+  {
+   "id": "flask-035",
+   "repo": "flask",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "src/flask/app.py:1298-1324",
+    "src/flask/wrappers.py:222-257",
+    "src/flask/app.py:953-964",
+    "docs/quickstart.rst:691-730",
+    "src/flask/json/provider.py:89-105",
+    "tests/test_basic.py:1286-1305",
+    "src/flask/app.py:1129-1188",
+    "tests/type_check/typing_app_decorators.py:1-32",
+    "src/flask/json/provider.py:189-215",
+    "src/flask/helpers.py:146-192"
+   ],
+   "scores": [
+    0.0323,
+    0.0311,
+    0.0284,
+    0.0284,
+    0.028,
+    0.0279,
+    0.0278,
+    0.0273,
+    0.0273,
+    0.0271
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.04,
+    "generate_s": 8.52,
+    "total_s": 8.56,
+    "prompt_tokens": 1393
+   }
+  },
+  {
+   "id": "flask-037",
+   "repo": "flask",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "src/flask/helpers.py:146-192",
+    "src/flask/app.py:1179-1238",
+    "docs/quickstart.rst:691-730",
+    "src/flask/app.py:1229-1269",
+    "src/flask/app.py:1129-1188",
+    "src/flask/wrappers.py:222-257",
+    "tests/test_basic.py:761-773",
+    "CHANGES.rst:571-610",
+    "CHANGES.rst:421-460",
+    "docs/web-security.rst:181-220"
+   ],
+   "scores": [
+    0.0323,
+    0.0289,
+    0.0276,
+    0.0272,
+    0.0263,
+    0.025,
+    0.0237,
+    0.0229,
+    0.0202,
+    0.0164
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.04,
+    "generate_s": 15.041,
+    "total_s": 15.081,
+    "prompt_tokens": 2306
+   }
+  },
+  {
+   "id": "flask-038",
+   "repo": "flask",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "examples/tutorial/flaskr/schema.sql:1-20",
+    "docs/tutorial/database.rst:121-160",
+    "examples/tutorial/flaskr/db.py:23-56",
+    "docs/tutorial/factory.rst:91-130",
+    "src/flask/cli.py:774-785",
+    "docs/tutorial/database.rst:181-219",
+    "docs/tutorial/database.rst:91-130",
+    "docs/tutorial/factory.rst:121-159",
+    "docs/shell.rst:61-100",
+    "docs/extensiondev.rst:151-190"
+   ],
+   "scores": [
+    0.0313,
+    0.0308,
+    0.0303,
+    0.03,
+    0.0294,
+    0.0284,
+    0.0274,
+    0.0272,
+    0.0267,
+    0.0255
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.088,
+    "generate_s": 8.22,
+    "total_s": 8.308,
+    "prompt_tokens": 1298
+   }
+  },
+  {
+   "id": "flask-040",
+   "repo": "flask",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "tests/test_apps/blueprintapp/apps/admin/__init__.py:1-20",
+    "src/flask/cli.py:1056-1115",
+    "tests/test_apps/blueprintapp/__init__.py:1-9",
+    "docs/api.rst:601-640",
+    "docs/patterns/appfactories.rst:31-70",
+    "examples/tutorial/flaskr/auth.py:84-116",
+    "src/flask/sansio/app.py:569-602",
+    "CHANGES.rst:841-880",
+    "docs/patterns/flashing.rst:1-40",
+    "docs/api.rst:511-550"
+   ],
+   "scores": [
+    0.0299,
+    0.0278,
+    0.0272,
+    0.026,
+    0.0259,
+    0.0243,
+    0.0229,
+    0.0219,
+    0.0217,
+    0.0164
+   ],
+   "answer": "Flask's built-in admin dashboard lists registered routes for administrators by using the `routes_command` function from the `flask.cli` module. This function retrieves all registered routes from the application's URL map and sorts them based on the specified sort order. It then prints the routes in a table format, including the endpoint, methods, host (if applicable), and rule. The function handles sorting by default, but can be customized to sort by different criteria.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.074,
+    "generate_s": 13.008,
+    "total_s": 13.082,
+    "prompt_tokens": 1488
+   }
+  },
+  {
+   "id": "httpx-001",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:494-515"
+   ],
+   "retrieved": [
+    "docs/compatibility.md:1-40",
+    "httpx/_client.py:546-571",
+    "httpx/_client.py:475-492",
+    "httpx/_client.py:494-515",
+    "httpx/_models.py:771-792",
+    "httpx/_client.py:573-582",
+    "tests/client/test_redirects.py:169-179",
+    "httpx/_client.py:964-999",
+    "CHANGELOG.md:841-880",
+    "httpx/_main.py:463-506"
+   ],
+   "scores": [
+    0.0325,
+    0.0312,
+    0.0308,
+    0.0304,
+    0.0301,
+    0.0299,
+    0.0292,
+    0.0273,
+    0.027,
+    0.0264
+   ],
+   "answer": "httpx decides which HTTP method to use when following a redirect by implementing the `_redirect_method` function in `_client.py`. This function checks the status code of the response and the original request method to determine the appropriate method for the redirect. The function handles various redirect status codes and modifies the method accordingly, such as changing a POST request to a GET when a 301 or 302 status code is received.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.199,
+    "generate_s": 9.466,
+    "total_s": 9.665,
+    "prompt_tokens": 1160
+   }
+  },
+  {
+   "id": "httpx-002",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:546-571",
+    "httpx/_client.py:83-91",
+    "httpx/_client.py:62-74"
+   ],
+   "retrieved": [
+    "httpx/_client.py:546-571",
+    "tests/client/test_headers.py:260-269",
+    "tests/client/test_headers.py:272-281",
+    "tests/client/test_headers.py:284-293",
+    "tests/client/test_redirects.py:301-320",
+    "CHANGELOG.md:241-280",
+    "httpx/_auth.py:193-222",
+    "tests/test_auth.py:146-188",
+    "tests/client/test_redirects.py:266-298",
+    "CHANGELOG.md:271-310"
+   ],
+   "scores": [
+    0.0328,
+    0.0313,
+    0.0308,
+    0.0301,
+    0.0274,
+    0.0267,
+    0.0265,
+    0.0263,
+    0.026,
+    0.0252
+   ],
+   "answer": "httpx/_client.py:550-551",
+   "citations": [
+    "httpx/_client.py:550-551"
+   ],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.04,
+    "generate_s": 3.372,
+    "total_s": 3.412,
+    "prompt_tokens": 864
+   }
+  },
+  {
+   "id": "httpx-003",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_config.py:246-246",
+    "httpx/_config.py:247-247",
+    "httpx/_config.py:248-248"
+   ],
+   "retrieved": [
+    "docs/advanced/resource-limits.md:1-13",
+    "httpx/_config.py:246-248",
+    "docs/advanced/timeouts.md:31-70",
+    "httpx/_config.py:159-198",
+    "docs/advanced/timeouts.md:61-71",
+    "httpx/_client.py:595-637",
+    "tests/test_timeouts.py:36-44",
+    "CHANGELOG.md:571-610",
+    "httpx/_client.py:1308-1351",
+    "docs/quickstart.md:421-460"
+   ],
+   "scores": [
+    0.0323,
+    0.0323,
+    0.0313,
+    0.0305,
+    0.0294,
+    0.0291,
+    0.0288,
+    0.0273,
+    0.0271,
+    0.0266
+   ],
+   "answer": "httpx's default timeout is 5 seconds, the default connection pool limits are 100 connections and 20 keep-alive connections, and the maximum number of redirects is 20.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.04,
+    "generate_s": 8.738,
+    "total_s": 8.777,
+    "prompt_tokens": 1241
+   }
+  },
+  {
+   "id": "httpx-004",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_transports/default.py:95-118",
+    "httpx/_transports/default.py:74-92"
+   ],
+   "retrieved": [
+    "httpx/_transports/default.py:95-118",
+    "tests/test_exceptions.py:14-36",
+    "httpx/_transports/default.py:74-92",
+    "tests/test_exceptions.py:39-51",
+    "docs/compatibility.md:211-232",
+    "httpx/_transports/default.py:1-60",
+    "CHANGELOG.md:571-610",
+    "docs/exceptions.md:1-40",
+    "httpx/_transports/default.py:121-132",
+    "httpx/_transports/default.py:265-276"
+   ],
+   "scores": [
+    0.0323,
+    0.0323,
+    0.0323,
+    0.0303,
+    0.0288,
+    0.0285,
+    0.028,
+    0.027,
+    0.0269,
+    0.0261
+   ],
+   "answer": "The code snippet provided in `httpx/_transports/default.py` defines a context manager `map_httpcore_exceptions` that maps HTTPCore exceptions to corresponding HTTPX exceptions. This is done by iterating over a dictionary `HTTPCORE_EXC_MAP` that maps HTTPCore exception classes to HTTPX exception classes. If an exception is caught, it is checked against the `HTTPCORE_EXC_MAP` to find the most specific HTTPX exception class that matches the caught exception. If no match is found, a generic `Exception` is raised.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.04,
+    "generate_s": 12.121,
+    "total_s": 12.162,
+    "prompt_tokens": 1259
+   }
+  },
+  {
+   "id": "httpx-006",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_decoders.py:381-387"
+   ],
+   "retrieved": [
+    "httpx/_models.py:166-203",
+    "httpx/_models.py:699-736",
+    "httpx/_models.py:674-686",
+    "docs/quickstart.md:61-100",
+    "docs/advanced/text-encodings.md:1-40",
+    "httpx/_utils.py:79-92",
+    "httpx/_models.py:907-924",
+    "httpx/_decoders.py:203-225",
+    "httpx/_models.py:74-90",
+    "httpx/_models.py:1007-1026"
+   ],
+   "scores": [
+    0.0309,
+    0.0306,
+    0.028,
+    0.0269,
+    0.0268,
+    0.0263,
+    0.0261,
+    0.0258,
+    0.0258,
+    0.025
+   ],
+   "answer": "httpx can decode the following Content-Encoding values: gzip, deflate, br, and identity.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.064,
+    "generate_s": 9.453,
+    "total_s": 9.516,
+    "prompt_tokens": 1509
+   }
+  },
+  {
+   "id": "httpx-007",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_models.py:794-829"
+   ],
+   "retrieved": [
+    "docs/quickstart.md:271-310",
+    "httpx/_models.py:794-832",
+    "httpx/_exceptions.py:258-277",
+    "docs/quickstart.md:511-547",
+    "httpx/_exceptions.py:74-104",
+    "tests/client/test_event_hooks.py:51-63",
+    "docs/quickstart.md:481-520",
+    "tests/models/test_responses.py:91-146",
+    "httpx/_models.py:738-769",
+    "CHANGELOG.md:91-130"
+   ],
+   "scores": [
+    0.0318,
+    0.0318,
+    0.0313,
+    0.0308,
+    0.0303,
+    0.0288,
+    0.028,
+    0.0267,
+    0.0266,
+    0.0259
+   ],
+   "answer": "httpx raises an error for an unsuccessful response status in the `raise_for_status` method of the `Response` class. This method is called on a response instance and raises an `HTTPStatusError` if the response status code is not a 2xx success code. The error includes both the request and response objects, allowing for detailed error handling.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.043,
+    "generate_s": 11.12,
+    "total_s": 11.163,
+    "prompt_tokens": 1456
+   }
+  },
+  {
+   "id": "httpx-010",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:139-159",
+    "httpx/_client.py:1001-1034"
+   ],
+   "retrieved": [
+    "httpx/_models.py:571-593",
+    "tests/models/test_responses.py:769-786",
+    "docs/api.md:61-100",
+    "httpx/_client.py:139-159",
+    "httpx/_client.py:162-185",
+    "tests/models/test_responses.py:301-315",
+    "tests/models/test_responses.py:79-88",
+    "tests/models/test_responses.py:684-697",
+    "tests/models/test_responses.py:55-64",
+    "tests/models/test_responses.py:336-348"
+   ],
+   "scores": [
+    0.0328,
+    0.0318,
+    0.0313,
+    0.0311,
+    0.0272,
+    0.0269,
+    0.0266,
+    0.0264,
+    0.0258,
+    0.0255
+   ],
+   "answer": "response.elapsed is measured by calculating the time elapsed between the start of the request and the time the response is closed. This is done by using the `time.perf_counter()` function to record the start time and then subtracting it from the current time when the response is closed. The elapsed time is then set on the `response.elapsed` attribute using `datetime.timedelta`.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.051,
+    "generate_s": 10.43,
+    "total_s": 10.481,
+    "prompt_tokens": 1256
+   }
+  },
+  {
+   "id": "httpx-011",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_utils.py:30-76"
+   ],
+   "retrieved": [
+    "docs/environment_variables.md:1-40",
+    "docs/environment_variables.md:31-70",
+    "docs/advanced/transports.md:421-454",
+    "httpx/_utils.py:30-76",
+    "CHANGELOG.md:781-820",
+    "docs/environment_variables.md:61-79",
+    "CHANGELOG.md:961-1000",
+    "tests/conftest.py:1-31",
+    "docs/advanced/proxies.md:1-40",
+    "httpx/_client.py:239-270"
+   ],
+   "scores": [
+    0.0328,
+    0.0317,
+    0.0302,
+    0.0293,
+    0.0292,
+    0.0284,
+    0.0278,
+    0.0277,
+    0.0271,
+    0.0269
+   ],
+   "answer": "httpx reads proxy settings from environment variables by using the `getproxies()` function from the `urllib.request` module. This function retrieves proxy information from the environment variables `HTTP_PROXY`, `HTTPS_PROXY`, and `ALL_PROXY`.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.039,
+    "generate_s": 14.14,
+    "total_s": 14.179,
+    "prompt_tokens": 2087
+   }
+  },
+  {
+   "id": "httpx-016",
+   "repo": "httpx",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:760-769",
+    "httpx/_utils.py:192-203",
+    "httpx/_utils.py:205-217"
+   ],
+   "retrieved": [
+    "docs/advanced/transports.md:331-370",
+    "tests/client/test_proxies.py:84-99",
+    "httpx/_client.py:760-769",
+    "httpx/_client.py:1474-1483",
+    "docs/advanced/proxies.md:1-40",
+    "tests/client/test_proxies.py:34-93",
+    "docs/compatibility.md:151-190",
+    "tests/client/test_proxies.py:16-31",
+    "docs/advanced/transports.md:211-250",
+    "docs/advanced/transports.md:391-430"
+   ],
+   "scores": [
+    0.0315,
+    0.0308,
+    0.0294,
+    0.029,
+    0.0289,
+    0.0273,
+    0.0265,
+    0.0258,
+    0.0258,
+    0.0258
+   ],
+   "answer": "httpx picks which transport or proxy to use for a particular URL by matching the URL against a set of routing patterns defined in the `mounts` dictionary. The `mounts` dictionary maps URL patterns to HTTP transports. HTTPX matches requested URLs against URL patterns to decide which transport should be used, if any. Matching is done from most specific URL patterns (e.g. `https://<domain>:<port>`) to least specific ones (e.g. `https://`).",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.035,
+    "generate_s": 11.734,
+    "total_s": 11.769,
+    "prompt_tokens": 1264
+   }
+  },
+  {
+   "id": "httpx-020",
+   "repo": "httpx",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "httpx/_transports/default.py:136-215"
+   ],
+   "retrieved": [
+    "httpx/_transports/default.py:1-60",
+    "httpx/_transports/default.py:135-135",
+    "docs/advanced/transports.md:181-220",
+    "docs/advanced/transports.md:1-40",
+    "httpx/_transports/default.py:136-195",
+    "httpx/_main.py:363-422",
+    "httpx/_main.py:413-472",
+    "httpx/_transports/default.py:221-228",
+    "docs/advanced/transports.md:271-310",
+    "httpx/_transports/default.py:230-262"
+   ],
+   "scores": [
+    0.0328,
+    0.0308,
+    0.03,
+    0.03,
+    0.0291,
+    0.0272,
+    0.0271,
+    0.0266,
+    0.0263,
+    0.0258
+   ],
+   "answer": "The retries option on HTTPTransport allows you to specify the number of times a request should be retried in case of a `ConnectError` or `ConnectTimeout` occurs. The default value for retries is 0.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.052,
+    "generate_s": 11.484,
+    "total_s": 11.536,
+    "prompt_tokens": 1711
+   }
+  },
+  {
+   "id": "httpx-021",
+   "repo": "httpx",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "httpx/_models.py:699-722",
+    "httpx/_decoders.py:203-225"
+   ],
+   "retrieved": [
+    "docs/quickstart.md:331-370",
+    "httpx/_models.py:699-736",
+    "docs/advanced/text-encodings.md:1-40",
+    "httpx/_models.py:1007-1026",
+    "tests/models/test_responses.py:301-315",
+    "tests/models/test_responses.py:149-169",
+    "httpx/_models.py:674-686",
+    "tests/models/test_responses.py:233-244",
+    "tests/models/test_responses.py:888-922",
+    "tests/test_decoders.py:204-219"
+   ],
+   "scores": [
+    0.0313,
+    0.0296,
+    0.0279,
+    0.0273,
+    0.0269,
+    0.0265,
+    0.0263,
+    0.0262,
+    0.026,
+    0.0258
+   ],
+   "answer": "According to the code context, when a response has multiple Content-Encoding values, HTTPX combines them into a single comma-separated value and uses the first decoder it encounters in the list. If no decoder is found for a specific encoding, it falls back to the default decoder, which is UTF-8.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.041,
+    "generate_s": 11.022,
+    "total_s": 11.063,
+    "prompt_tokens": 1522
+   }
+  },
+  {
+   "id": "httpx-022",
+   "repo": "httpx",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "httpx/_transports/wsgi.py:91-149"
+   ],
+   "retrieved": [
+    "httpx/_transports/wsgi.py:44-75",
+    "docs/advanced/transports.md:61-100",
+    "httpx/_transports/wsgi.py:77-89",
+    "docs/advanced/transports.md:31-70",
+    "tests/test_wsgi.py:141-157",
+    "tests/test_wsgi.py:188-203",
+    "tests/test_wsgi.py:102-138",
+    "tests/test_wsgi.py:160-185",
+    "tests/test_wsgi.py:67-99",
+    "httpx/_transports/__init__.py:1-15"
+   ],
+   "scores": [
+    0.0325,
+    0.032,
+    0.0313,
+    0.0306,
+    0.0303,
+    0.0298,
+    0.0293,
+    0.0292,
+    0.0292,
+    0.0284
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.037,
+    "generate_s": 7.489,
+    "total_s": 7.526,
+    "prompt_tokens": 1298
+   }
+  },
+  {
+   "id": "httpx-023",
+   "repo": "httpx",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "httpx/_transports/mock.py:15-43"
+   ],
+   "retrieved": [
+    "docs/compatibility.md:121-160",
+    "tests/client/test_auth.py:23-35",
+    "docs/quickstart.md:271-310",
+    "docs/quickstart.md:421-460",
+    "httpx/_status_codes.py:147-157",
+    "httpx/_auth.py:22-36",
+    "tests/test_status_codes.py:1-27",
+    "httpx/_transports/base.py:14-62",
+    "tests/client/test_headers.py:250-257",
+    "docs/async.md:1-40"
+   ],
+   "scores": [
+    0.0323,
+    0.0274,
+    0.0244,
+    0.0236,
+    0.0235,
+    0.0164,
+    0.0164,
+    0.0159,
+    0.0159,
+    0.0156
+   ],
+   "answer": "To test code that uses `httpx` without making real network calls, you can use the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client` class with the `httpx.Client`",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.093,
+    "generate_s": 36.608,
+    "total_s": 36.701,
+    "prompt_tokens": 1371
+   }
+  },
+  {
+   "id": "httpx-024",
+   "repo": "httpx",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "httpx/_exceptions.py:132-137",
+    "httpx/_exceptions.py:140-143",
+    "httpx/_exceptions.py:158-161"
+   ],
+   "retrieved": [
+    "docs/exceptions.md:1-40",
+    "httpx/_exceptions.py:107-143",
+    "httpx/_exceptions.py:1-40",
+    "httpx/_exceptions.py:146-184",
+    "docs/advanced/timeouts.md:1-40",
+    "docs/advanced/timeouts.md:31-70",
+    "CHANGELOG.md:571-610",
+    "CHANGELOG.md:541-580",
+    "httpx/_exceptions.py:42-71",
+    "httpx/_transports/default.py:74-92"
+   ],
+   "scores": [
+    0.032,
+    0.0318,
+    0.0308,
+    0.0305,
+    0.0297,
+    0.0294,
+    0.028,
+    0.0277,
+    0.0268,
+    0.0263
+   ],
+   "answer": "The exception hierarchy for timeouts in httpx is as follows:\n\n1. `TimeoutException`\n   - `ConnectTimeout`\n   - `ReadTimeout`\n   - `WriteTimeout`\n   - `PoolTimeout`\n\n2. `NetworkError`\n   - `ReadError`\n   - `WriteError`\n\n3. `TransportError`\n   - `TimeoutException`\n   - `NetworkError`\n\n4. `RequestError`\n   - `TransportError`\n\n5. `HTTPError`\n\n6. `InvalidURL`\n\n7. `CookieConflict`\n\n8. `StreamError`\n   - `StreamConsumed`\n   - `ResponseNotRead`\n   - `RequestNotRead`\n   - `StreamClosed`",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.105,
+    "generate_s": 13.684,
+    "total_s": 13.789,
+    "prompt_tokens": 1209
+   }
+  },
+  {
+   "id": "httpx-025",
+   "repo": "httpx",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:771-825",
+    "httpx/_client.py:879-928",
+    "httpx/_client.py:1001-1034",
+    "httpx/_transports/default.py:230-259"
+   ],
+   "retrieved": [
+    "httpx/_main.py:463-506",
+    "docs/advanced/extensions.md:211-242",
+    "docs/advanced/extensions.md:91-130",
+    "tests/client/test_auth.py:726-739",
+    "httpx/_main.py:212-248",
+    "httpx/_transports/base.py:14-62",
+    "docs/advanced/event-hooks.md:1-40",
+    "tests/test_main.py:24-36",
+    "docs/advanced/extensions.md:1-40",
+    "docs/advanced/extensions.md:181-220"
+   ],
+   "scores": [
+    0.031,
+    0.023,
+    0.0228,
+    0.0205,
+    0.0164,
+    0.0164,
+    0.0161,
+    0.0161,
+    0.0159,
+    0.0156
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.081,
+    "generate_s": 8.504,
+    "total_s": 8.585,
+    "prompt_tokens": 1637
+   }
+  },
+  {
+   "id": "httpx-027",
+   "repo": "httpx",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:1001-1034",
+    "httpx/_client.py:475-492",
+    "httpx/_client.py:546-571"
+   ],
+   "retrieved": [
+    "httpx/_client.py:475-492",
+    "docs/api.md:61-100",
+    "tests/client/test_cookies.py:34-46",
+    "tests/client/test_cookies.py:18-31",
+    "tests/client/test_cookies.py:123-137",
+    "httpx/_client.py:546-571",
+    "tests/client/test_redirects.py:370-400",
+    "docs/quickstart.md:421-460",
+    "tests/client/test_redirects.py:403-438",
+    "tests/client/test_cookies.py:49-83"
+   ],
+   "scores": [
+    0.0318,
+    0.0299,
+    0.0293,
+    0.0282,
+    0.0278,
+    0.0274,
+    0.026,
+    0.0255,
+    0.0246,
+    0.0238
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.063,
+    "generate_s": 5.33,
+    "total_s": 5.393,
+    "prompt_tokens": 1130
+   }
+  },
+  {
+   "id": "httpx-028",
+   "repo": "httpx",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:261-270",
+    "httpx/_client.py:964-999"
+   ],
+   "retrieved": [
+    "docs/advanced/event-hooks.md:1-40",
+    "tests/client/test_event_hooks.py:118-171",
+    "docs/advanced/event-hooks.md:31-65",
+    "tests/client/test_event_hooks.py:174-228",
+    "httpx/_client.py:1679-1715",
+    "httpx/_client.py:964-999",
+    "tests/client/test_event_hooks.py:51-63",
+    "tests/client/test_event_hooks.py:102-115",
+    "tests/client/test_event_hooks.py:16-48",
+    "tests/client/test_redirects.py:58-113"
+   ],
+   "scores": [
+    0.0325,
+    0.0323,
+    0.032,
+    0.0312,
+    0.0303,
+    0.0303,
+    0.029,
+    0.028,
+    0.0259,
+    0.0258
+   ],
+   "answer": "Event hooks are called at specific points in the HTTP request/response lifecycle. For the `request` hook, it is called after the request is fully prepared but before it is sent to the network. For the `response` hook, it is called after the response has been fetched from the network but before it is returned to the caller.\n\nRegarding response hooks and intermediate redirect responses, the documentation states:\n\n\"!!! note\n    Response event hooks are called before determining if the response body\n    should be read or not.\n\n    If you need access to the response body inside an event hook, you'll\n    need to call `response.read()`, or for AsyncClients, `response.aread()`.\"\n\nThis means that response hooks are called before the response body is read, so they do not have access to intermediate redirect responses. If you need to access the response body of intermediate redirect responses, you would need to call `response.read()` or `response.aread()` after the response is received.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.049,
+    "generate_s": 19.208,
+    "total_s": 19.258,
+    "prompt_tokens": 1920
+   }
+  },
+  {
+   "id": "httpx-029",
+   "repo": "httpx",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "httpx/_transports/default.py:230-259",
+    "httpx/_transports/default.py:95-118",
+    "httpx/_exceptions.py:146-149"
+   ],
+   "retrieved": [
+    "tests/test_timeouts.py:1-12",
+    "tests/test_exceptions.py:39-51",
+    "httpx/_config.py:86-130",
+    "httpx/_exceptions.py:146-184",
+    "httpx/_transports/default.py:95-118",
+    "docs/advanced/timeouts.md:31-70",
+    "httpx/_transports/default.py:74-92",
+    "CHANGELOG.md:541-580",
+    "httpx/_config.py:149-156",
+    "docs/advanced/extensions.md:121-160"
+   ],
+   "scores": [
+    0.0311,
+    0.0308,
+    0.0308,
+    0.0303,
+    0.0287,
+    0.0282,
+    0.0279,
+    0.0272,
+    0.0263,
+    0.0257
+   ],
+   "answer": "When a read timeout happens inside httpcore, it reaches your code through the `map_httpcore_exceptions` context manager in the `httpx/_transports/default.py` file. This context manager maps httpcore exceptions to httpx exceptions, allowing you to handle read timeouts as `httpx.ReadTimeout` in your code.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.051,
+    "generate_s": 8.652,
+    "total_s": 8.703,
+    "prompt_tokens": 1121
+   }
+  },
+  {
+   "id": "httpx-030",
+   "repo": "httpx",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "httpx/_utils.py:30-76",
+    "httpx/_client.py:239-251",
+    "httpx/_client.py:760-769"
+   ],
+   "retrieved": [
+    "httpx/_utils.py:30-76",
+    "tests/client/test_proxies.py:178-236",
+    "docs/advanced/transports.md:391-430",
+    "docs/advanced/transports.md:421-454",
+    "tests/client/test_proxies.py:128-187",
+    "docs/advanced/proxies.md:31-70",
+    "docs/advanced/proxies.md:61-83",
+    "docs/advanced/proxies.md:1-40",
+    "docs/advanced/transports.md:361-400",
+    "docs/environment_variables.md:31-70"
+   ],
+   "scores": [
+    0.0328,
+    0.032,
+    0.0311,
+    0.0305,
+    0.0289,
+    0.0286,
+    0.0284,
+    0.0284,
+    0.0284,
+    0.0283
+   ],
+   "answer": "Setting `NO_PROXY=localhost` causes requests to localhost to bypass the proxy by explicitly excluding localhost from being proxied. This is done by adding an entry to the `mounts` dictionary with the key `\"all://localhost\"` and the value `None`. This tells the client to not use a proxy for requests to localhost, regardless of the other proxy settings.",
+   "citations": [],
+   "abstained": false,
+   "timings": {
+    "retrieve_s": 0.056,
+    "generate_s": 15.999,
+    "total_s": 16.055,
+    "prompt_tokens": 2366
+   }
+  },
+  {
+   "id": "httpx-034",
+   "repo": "httpx",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "docs/advanced/resource-limits.md:1-13",
+    "httpx/_client.py:595-637",
+    "CHANGELOG.md:571-610",
+    "httpx/_client.py:223-237",
+    "docs/advanced/timeouts.md:1-40",
+    "httpx/_client.py:1308-1351",
+    "docs/compatibility.md:91-130",
+    "CHANGELOG.md:361-400",
+    "CHANGELOG.md:781-820",
+    "CHANGELOG.md:241-280"
+   ],
+   "scores": [
+    0.0308,
+    0.027,
+    0.0269,
+    0.0263,
+    0.0256,
+    0.0256,
+    0.0254,
+    0.0252,
+    0.0249,
+    0.0247
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.043,
+    "generate_s": 10.63,
+    "total_s": 10.673,
+    "prompt_tokens": 2022
+   }
+  },
+  {
+   "id": "httpx-035",
+   "repo": "httpx",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "httpx/_main.py:287-298",
+    "tests/client/test_client.py:47-59",
+    "httpx/_main.py:363-422",
+    "httpx/_client.py:340-389",
+    "tests/client/test_client.py:170-207",
+    "docs/index.md:31-70",
+    "tests/client/test_queryparams.py:1-11",
+    "httpx/_main.py:273-284",
+    "httpx/_urls.py:474-484",
+    "httpx/_urls.py:486-496"
+   ],
+   "scores": [
+    0.0259,
+    0.0249,
+    0.0226,
+    0.0208,
+    0.0201,
+    0.0196,
+    0.0164,
+    0.0161,
+    0.0161,
+    0.0159
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.048,
+    "generate_s": 6.721,
+    "total_s": 6.769,
+    "prompt_tokens": 1351
+   }
+  },
+  {
+   "id": "httpx-036",
+   "repo": "httpx",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "tests/client/test_event_hooks.py:1-13",
+    "docs/compatibility.md:181-220",
+    "docs/compatibility.md:211-232",
+    "docs/compatibility.md:151-190",
+    "httpx/_models.py:595-608",
+    "httpx/_models.py:1243-1259",
+    "docs/advanced/authentication.md:121-160",
+    "docs/index.md:61-100",
+    "docs/compatibility.md:1-40",
+    "tests/models/test_requests.py:231-241"
+   ],
+   "scores": [
+    0.0285,
+    0.0274,
+    0.0263,
+    0.0237,
+    0.0223,
+    0.0196,
+    0.0164,
+    0.0164,
+    0.0161,
+    0.0161
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.045,
+    "generate_s": 9.432,
+    "total_s": 9.478,
+    "prompt_tokens": 1855
+   }
+  },
+  {
+   "id": "httpx-037",
+   "repo": "httpx",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "tests/client/test_cookies.py:151-168",
+    "httpx/_models.py:1192-1231",
+    "httpx/_models.py:1233-1241",
+    "httpx/_models.py:1168-1190",
+    "httpx/_models.py:1117-1141",
+    "httpx/_models.py:1101-1115",
+    "tests/models/test_cookies.py:55-77",
+    "httpx/_models.py:1079-1099",
+    "httpx/_models.py:1143-1166",
+    "httpx/_models.py:1243-1259"
+   ],
+   "scores": [
+    0.0328,
+    0.0313,
+    0.0303,
+    0.0301,
+    0.0296,
+    0.0294,
+    0.0289,
+    0.0286,
+    0.0284,
+    0.0276
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.051,
+    "generate_s": 5.079,
+    "total_s": 5.131,
+    "prompt_tokens": 1073
+   }
+  },
+  {
+   "id": "httpx-040",
+   "repo": "httpx",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "tests/models/test_responses.py:67-76",
+    "httpx/_content.py:221-240",
+    "docs/quickstart.md:61-100",
+    "httpx/_models.py:516-569",
+    "httpx/_models.py:834-867",
+    "docs/api.md:31-70",
+    "httpx/_client.py:494-515",
+    "README.md:31-70",
+    "tests/client/test_redirects.py:58-113",
+    "tests/models/whatwg.json:8191-8230"
+   ],
+   "scores": [
+    0.0323,
+    0.0304,
+    0.0269,
+    0.0259,
+    0.0257,
+    0.0225,
+    0.0213,
+    0.0213,
+    0.0209,
+    0.0164
+   ],
+   "answer": "NOT_FOUND",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "retrieve_s": 0.048,
+    "generate_s": 6.725,
+    "total_s": 6.772,
+    "prompt_tokens": 1341
+   }
+  }
+ ]
+}

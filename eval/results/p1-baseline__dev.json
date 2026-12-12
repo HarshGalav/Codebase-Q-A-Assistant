@@ -59,6 +59,24 @@
    },
    "latency_p50_s": 18.51,
    "latency_p95_s": 29.32
+  },
+  "index": {
+   "per_repo": {
+    "flask": {
+     "chunks": 1206,
+     "mean_lines": 36.6
+    },
+    "httpx": {
+     "chunks": 1142,
+     "mean_lines": 38.2
+    },
+    "express": {
+     "chunks": 966,
+     "mean_lines": 35.6
+    }
+   },
+   "mean_lines": 36.9,
+   "backfilled": true
   }
  },
  "records": [
