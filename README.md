@@ -4,7 +4,7 @@ Ask plain-English questions about any public GitHub repository and get answers t
 exact files and line ranges they rely on. When the answer isn't in the code, it says so.
 It runs fully locally with free, open-source models.
 
-> **Status: Phase 2 (code-aware retrieval).** tree-sitter chunks with file/symbol headers, hybrid BM25 + dense retrieval fused with RRF, plain prompt.
+> **Status: Phase 3 (precision).** tree-sitter chunks with file/symbol headers, hybrid BM25 + dense retrieval fused with RRF, and a source-file prior; reranking, context expansion and query expansion were measured and are available as options.
 > See [eval/RESULTS.md](eval/RESULTS.md) for the dataset, the ablation table and findings.
 
 ## Quickstart (development)

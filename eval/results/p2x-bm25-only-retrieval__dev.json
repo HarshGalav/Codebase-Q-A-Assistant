@@ -68,6 +68,17 @@
     }
    },
    "mean_lines": 30.2
+  },
+  "context": {
+   "recall": 0.4038,
+   "recall_by_type": {
+    "conceptual": 0.4167,
+    "lookup": 0.5,
+    "multi_hop": 0.1944
+   },
+   "mean_chunks": 5.0,
+   "mean_lines": 175.4872,
+   "backfilled": true
   }
  },
  "records": [
@@ -107,7 +118,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "lib/response.js:126-185",
+    "test/res.send.js:412-471",
+    "History.md:1831-1870",
+    "lib/response.js:176-222",
+    "History.md:721-760"
+   ]
   },
   {
    "id": "express-009",
@@ -144,7 +162,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "lib/response.js:715-722",
+    "test/res.clearCookie.js:6-62",
+    "History.md:301-340",
+    "test/res.clearCookie.js:1-4",
+    "examples/cookies/index.js:24-37"
+   ]
   },
   {
    "id": "express-010",
@@ -182,7 +207,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "examples/downloads/index.js:1-13",
+    "examples/view-constructor/github-view.js:1-21",
+    "lib/view.js:1-50",
+    "examples/mvc/index.js:1-20",
+    "History.md:3361-3400"
+   ]
   },
   {
    "id": "express-012",
@@ -220,7 +252,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "lib/response.js:236-250",
+    "test/res.json.js:107-166",
+    "test/res.jsonp.js:258-317",
+    "test/res.json.js:57-116",
+    "lib/response.js:264-308"
+   ]
   },
   {
    "id": "express-013",
@@ -257,7 +296,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "History.md:1171-1210",
+    "lib/response.js:334-373",
+    "History.md:1111-1150",
+    "History.md:1081-1120",
+    "lib/application.js:577-596"
+   ]
   },
   {
    "id": "express-014",
@@ -295,7 +341,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "test/req.hostname.js:56-115",
+    "lib/request.js:444-458",
+    "test/req.hostname.js:6-65",
+    "test/req.host.js:56-115",
+    "test/req.hostname.js:156-188"
+   ]
   },
   {
    "id": "express-019",
@@ -332,7 +385,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "examples/view-constructor/index.js:13-48",
+    "History.md:3331-3370",
+    "History.md:3301-3340",
+    "History.md:3901-3928",
+    "test/app.engine.js:16-75"
+   ]
   },
   {
    "id": "express-020",
@@ -370,7 +430,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "lib/application.js:336-349",
+    "lib/application.js:90-141",
+    "History.md:3481-3520",
+    "History.md:3451-3490",
+    "lib/application.js:385-403"
+   ]
   },
   {
    "id": "express-023",
@@ -407,7 +474,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "lib/request.js:283-295",
+    "test/req.protocol.js:6-65",
+    "test/req.protocol.js:56-113",
+    "lib/request.js:357-366",
+    "lib/request.js:297-315"
+   ]
   },
   {
    "id": "express-024",
@@ -444,7 +518,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "test/app.head.js:7-45",
+    "History.md:1081-1120",
+    "test/app.head.js:47-66",
+    "test/app.options.js:56-97",
+    "History.md:1111-1150"
+   ]
   },
   {
    "id": "express-027",
@@ -483,7 +564,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "test/res.send.js:512-571",
+    "History.md:2521-2560",
+    "History.md:2551-2590",
+    "History.md:1621-1660",
+    "test/res.send.js:462-521"
+   ]
   },
   {
    "id": "express-028",
@@ -523,7 +611,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "test/req.query.js:7-66",
+    "History.md:121-160",
+    "lib/utils.js:162-192",
+    "History.md:1471-1510",
+    "History.md:271-310"
+   ]
   },
   {
    "id": "express-032",
@@ -561,7 +656,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "test/Router.js:59-118",
+    "test/Route.js:209-268",
+    "test/Route.js:259-274",
+    "examples/mvc/lib/boot.js:61-83",
+    "test/Router.js:409-468"
+   ]
   },
   {
    "id": "express-036",
@@ -596,7 +698,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "History.md:2851-2890",
+    "History.md:2911-2950",
+    "History.md:2881-2920",
+    "test/express.static.js:516-575",
+    "test/app.head.js:7-45"
+   ]
   },
   {
    "id": "express-038",
@@ -631,7 +740,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "test/req.route.js:1-28",
+    "examples/auth/index.js:60-73",
+    "test/app.param.js:206-265",
+    "test/app.router.js:161-220",
+    "examples/route-separation/index.js:1-55"
+   ]
   },
   {
    "id": "express-040",
@@ -666,7 +782,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "History.md:601-640",
+    ".github/workflows/scorecard.yml:31-70",
+    ".github/workflows/scorecard.yml:1-40",
+    "test/support/tmpl.js:25-36",
+    "test/utils.js:92-115"
+   ]
   },
   {
    "id": "flask-001",
@@ -703,7 +826,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "docs/errorhandling.rst:151-190",
+    "docs/errorhandling.rst:121-160",
+    "tests/test_user_error_handler.py:61-97",
+    "docs/errorhandling.rst:211-250",
+    "tests/test_user_error_handler.py:100-133"
+   ]
   },
   {
    "id": "flask-003",
@@ -741,7 +871,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "docs/cli.rst:421-460",
+    "docs/cli.rst:451-490",
+    "docs/cli.rst:481-520",
+    "docs/lifecycle.rst:91-130",
+    "src/flask/cli.py:600-615"
+   ]
   },
   {
    "id": "flask-005",
@@ -778,7 +915,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "docs/config.rst:511-550",
+    "docs/config.rst:541-580",
+    "docs/config.rst:571-610",
+    "src/flask/config.py:126-185",
+    "docs/config.rst:601-640"
+   ]
   },
   {
    "id": "flask-006",
@@ -815,7 +959,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "src/flask/cli.py:41-91",
+    "src/flask/cli.py:120-179",
+    "src/flask/cli.py:170-197",
+    "docs/patterns/packages.rst:31-70",
+    "docs/patterns/packages.rst:61-100"
+   ]
   },
   {
    "id": "flask-007",
@@ -852,7 +1003,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "tests/test_signals.py:139-160",
+    "docs/patterns/flashing.rst:91-130",
+    "src/flask/helpers.py:318-349",
+    "tests/test_basic.py:628-687",
+    "docs/patterns/flashing.rst:121-148"
+   ]
   },
   {
    "id": "flask-009",
@@ -889,7 +1047,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "src/flask/cli.py:706-765",
+    "src/flask/cli.py:756-771",
+    "src/flask/cli.py:515-528",
+    "src/flask/cli.py:531-561",
+    "docs/cli.rst:151-190"
+   ]
   },
   {
    "id": "flask-017",
@@ -926,7 +1091,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "tests/test_basic.py:850-885",
+    "src/flask/sansio/scaffold.py:486-505",
+    "src/flask/app.py:1298-1324",
+    "docs/reqcontext.rst:181-220",
+    "src/flask/ctx.py:309-335"
+   ]
   },
   {
    "id": "flask-018",
@@ -963,7 +1135,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "docs/config.rst:61-100",
+    "src/flask/sansio/app.py:549-567",
+    "docs/reqcontext.rst:151-190",
+    "docs/debugging.rst:31-70",
+    "docs/debugging.rst:61-99"
+   ]
   },
   {
    "id": "flask-021",
@@ -1001,7 +1180,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "src/flask/sansio/scaffold.py:417-433",
+    "docs/blueprints.rst:91-130",
+    "src/flask/app.py:879-902",
+    "docs/cli.rst:1-40",
+    "docs/quickstart.rst:301-340"
+   ]
   },
   {
    "id": "flask-022",
@@ -1038,7 +1224,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "docs/testing.rst:151-190",
+    "tests/test_json.py:14-45",
+    "docs/quickstart.rst:511-550",
+    "docs/testing.rst:121-160",
+    "CHANGES.rst:931-970"
+   ]
   },
   {
    "id": "flask-025",
@@ -1078,7 +1271,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "src/flask/views.py:1-13",
+    "CHANGES.rst:1261-1300",
+    "docs/lifecycle.rst:61-100",
+    "docs/errorhandling.rst:361-400",
+    "CHANGES.rst:661-700"
+   ]
   },
   {
    "id": "flask-026",
@@ -1116,7 +1316,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "src/flask/sansio/blueprints.py:87-116",
+    "src/flask/sansio/blueprints.py:41-85",
+    "docs/tutorial/blog.rst:31-70",
+    "src/flask/sansio/blueprints.py:120-172",
+    "tests/test_blueprints.py:345-359"
+   ]
   },
   {
    "id": "flask-028",
@@ -1154,7 +1361,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "docs/errorhandling.rst:151-190",
+    "docs/blueprints.rst:211-250",
+    "src/flask/cli.py:706-765",
+    "src/flask/cli.py:515-528",
+    "src/flask/sansio/blueprints.py:120-172"
+   ]
   },
   {
    "id": "flask-033",
@@ -1189,7 +1403,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "tests/test_basic.py:1821-1842",
+    "docs/deploying/waitress.rst:61-75",
+    "docs/deploying/gevent.rst:61-76",
+    "src/flask/wrappers.py:59-90",
+    "docs/deploying/gunicorn.rst:91-116"
+   ]
   },
   {
    "id": "flask-036",
@@ -1224,7 +1445,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "docs/api.rst:211-250",
+    "examples/tutorial/tests/test_auth.py:39-69",
+    "examples/tutorial/tests/conftest.py:47-62",
+    "examples/tutorial/flaskr/auth.py:19-29",
+    "docs/tutorial/tests.rst:331-370"
+   ]
   },
   {
    "id": "flask-039",
@@ -1259,7 +1487,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "docs/tutorial/views.rst:181-220",
+    "docs/tutorial/views.rst:121-160",
+    "examples/tutorial/flaskr/auth.py:84-116",
+    "examples/tutorial/flaskr/auth.py:46-81",
+    "docs/tutorial/views.rst:91-130"
+   ]
   },
   {
    "id": "httpx-005",
@@ -1296,7 +1531,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "docs/advanced/authentication.md:1-40",
+    "httpx/_auth.py:126-142",
+    "docs/advanced/authentication.md:91-130",
+    "docs/advanced/authentication.md:31-70",
+    "docs/quickstart.md:451-490"
+   ]
   },
   {
    "id": "httpx-008",
@@ -1335,7 +1577,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "tests/models/test_headers.py:169-176",
+    "tests/models/test_headers.py:179-190",
+    "httpx/_main.py:287-298",
+    "httpx/_models.py:130-136",
+    "httpx/_models.py:1-53"
+   ]
   },
   {
    "id": "httpx-009",
@@ -1372,7 +1621,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "httpx/_client.py:639-698",
+    "httpx/_client.py:1353-1412",
+    "httpx/_transports/default.py:186-219",
+    "httpx/_transports/default.py:330-363",
+    "docs/index.md:91-130"
+   ]
   },
   {
    "id": "httpx-012",
@@ -1411,7 +1667,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "httpx/_client.py:1263-1273",
+    "httpx/_client.py:1275-1291",
+    "httpx/_client.py:1978-1988",
+    "httpx/_client.py:1990-2006",
+    "tests/client/test_client.py:305-323"
+   ]
   },
   {
    "id": "httpx-013",
@@ -1448,7 +1711,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "docs/advanced/text-encodings.md:1-40",
+    "tests/models/test_responses.py:261-272",
+    "httpx/_models.py:674-686",
+    "tests/models/test_responses.py:301-315",
+    "httpx/_models.py:641-650"
+   ]
   },
   {
    "id": "httpx-014",
@@ -1485,7 +1755,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "tests/client/test_redirects.py:229-263",
+    "httpx/_exceptions.py:222-255",
+    "docs/exceptions.md:1-40",
+    "docs/exceptions.md:91-124",
+    "httpx/__init__.py:79-106"
+   ]
   },
   {
    "id": "httpx-015",
@@ -1522,7 +1799,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "docs/quickstart.md:451-490",
+    "docs/compatibility.md:151-190",
+    "httpx/_auth.py:113-123",
+    "httpx/_config.py:86-130",
+    "docs/advanced/timeouts.md:61-71"
+   ]
   },
   {
    "id": "httpx-017",
@@ -1559,7 +1843,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "docs/advanced/authentication.md:1-40",
+    "docs/advanced/authentication.md:31-70",
+    "docs/quickstart.md:451-490",
+    "CHANGELOG.md:61-100",
+    "docs/advanced/authentication.md:91-130"
+   ]
   },
   {
    "id": "httpx-018",
@@ -1597,7 +1888,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "httpx/_client.py:879-928",
+    "httpx/_client.py:1594-1643",
+    "httpx/_client.py:1036-1063",
+    "docs/compatibility.md:1-40",
+    "httpx/_client.py:1065-1092"
+   ]
   },
   {
    "id": "httpx-019",
@@ -1634,7 +1932,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "httpx/_client.py:517-544",
+    "tests/client/test_redirects.py:8-67",
+    "docs/advanced/transports.md:271-310",
+    "tests/client/test_auth.py:616-632",
+    "tests/client/test_auth.py:596-613"
+   ]
   },
   {
    "id": "httpx-026",
@@ -1673,7 +1978,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "tests/client/test_auth.py:87-112",
+    "tests/client/test_auth.py:137-159",
+    "tests/client/test_auth.py:556-593",
+    "httpx/_client.py:546-571",
+    "tests/test_asgi.py:183-215"
+   ]
   },
   {
    "id": "httpx-031",
@@ -1712,7 +2024,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "httpx/_client.py:546-571",
+    "docs/advanced/clients.md:61-100",
+    "httpx/_main.py:313-372",
+    "tests/models/test_requests.py:153-161",
+    "tests/models/test_requests.py:111-119"
+   ]
   },
   {
    "id": "httpx-032",
@@ -1751,7 +2070,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "tests/models/test_responses.py:539-556",
+    "tests/models/test_responses.py:559-569",
+    "httpx/_models.py:884-905",
+    "tests/models/test_responses.py:520-536",
+    "tests/models/test_responses.py:717-728"
+   ]
   },
   {
    "id": "httpx-033",
@@ -1786,7 +2112,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "docs/contributing.md:121-160",
+    "docs/async.md:91-130",
+    ".github/CONTRIBUTING.md:91-130",
+    "docs/contributing.md:91-130",
+    ".github/CONTRIBUTING.md:121-160"
+   ]
   },
   {
    "id": "httpx-038",
@@ -1821,7 +2154,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "docs/advanced/clients.md:1-40",
+    "tests/models/whatwg.json:4111-4150",
+    "tests/models/whatwg.json:4081-4120",
+    "tests/models/whatwg.json:4561-4600",
+    "tests/models/whatwg.json:7891-7930"
+   ]
   },
   {
    "id": "httpx-039",
@@ -1856,7 +2196,14 @@
    "answer": null,
    "citations": [],
    "abstained": null,
-   "timings": {}
+   "timings": {},
+   "context": [
+    "httpx/_models.py:738-769",
+    "tests/client/test_event_hooks.py:51-63",
+    "tests/client/test_event_hooks.py:102-115",
+    "docs/advanced/event-hooks.md:1-40",
+    "CHANGELOG.md:301-340"
+   ]
   }
  ]
 }

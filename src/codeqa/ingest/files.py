@@ -6,9 +6,11 @@ Every skip is recorded with a reason so "why didn't it find X?" always has an an
 from __future__ import annotations
 
 import os
+import re
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
+from typing import Literal
 
 import pathspec
 
@@ -257,3 +259,23 @@ def _load_gitignore(root: Path) -> pathspec.GitIgnoreSpec:
     gi = root / ".gitignore"
     lines = gi.read_text(encoding="utf-8", errors="replace").splitlines() if gi.is_file() else []
     return pathspec.GitIgnoreSpec.from_lines(lines)
+
+
+_DOC_EXTENSIONS = frozenset({".md", ".rst", ".txt", ".adoc"})
+_TEST_DIRS = frozenset({"test", "tests", "__tests__", "spec", "specs", "testing"})
+
+
+def file_role(path: str) -> Literal["source", "test", "docs"]:
+    """Rough role of a file from its path alone: tests, prose documentation, or source.
+
+    Tests and docs repeat the identifiers of the code they describe, so they compete with
+    the implementation in retrieval. Examples count as source: they are runnable code.
+    """
+    p = PurePosixPath(path)
+    parts = {part.lower() for part in p.parts[:-1]}
+    name = p.name.lower()
+    if parts & _TEST_DIRS or name.startswith("test_") or re.search(r"[._-](test|spec)\.", name):
+        return "test"
+    if p.suffix.lower() in _DOC_EXTENSIONS or "docs" in parts or "doc" in parts:
+        return "docs"
+    return "source"

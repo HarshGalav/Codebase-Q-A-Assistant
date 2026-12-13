@@ -1,0 +1,7 @@
+name: p3a-source-prior
+description: p2c plus a source-file prior (fused scores of test and doc chunks x 0.5).
+chunker: {kind: ast, max_lines: 60, min_lines: 8, merge_max: 40, header: true}
+embedder: {provider: ollama, model: nomic-embed-text}
+retrieval: {mode: hybrid, top_k: 10, candidates: 50, rrf_k: 60, non_source_weight: 0.5}
+context: {k: 5}
+generation: {model: "qwen2.5-coder:3b", temperature: 0.0, num_ctx: 8192}

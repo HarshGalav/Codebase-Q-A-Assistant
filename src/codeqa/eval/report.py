@@ -15,6 +15,9 @@ COLUMNS: list[tuple[str, tuple[str, ...], str]] = [
     ("file R@10", ("retrieval", "file_recall@10"), "pct"),
     ("MRR", ("retrieval", "mrr"), "dec"),
     ("nDCG@10", ("retrieval", "ndcg@10"), "dec"),
+    ("ctx recall", ("context", "recall"), "pct"),
+    ("ctx lines", ("context", "mean_lines"), "int"),
+    ("retr. s", ("retrieval", "latency_p50_s"), "raw"),
     ("cited ans.", ("generation", "cited_answer_rate"), "pct"),
     ("# cit.", ("generation", "n_citations"), "raw"),
     ("cit. valid", ("generation", "citation_validity"), "pct"),
@@ -42,6 +45,8 @@ def _fmt(value: Any, kind: str) -> str:
         return f"{100 * value:.1f}%"
     if kind == "dec":
         return f"{value:.3f}"
+    if kind == "int":
+        return str(round(value))
     return str(value)
 
 
@@ -71,12 +76,17 @@ def render_tables(runs: list[dict[str, Any]]) -> str:
     if not parts:
         return "_No runs yet._\n"
     parts.append(
-        "Retrieval columns use answerable questions only. `cited ans.` = share of non-abstained "
-        "answers to answerable questions that cite at least one file+line span; `# cit.` = total "
+        "Retrieval columns use answerable questions only. `ctx recall` = share of gold spans "
+        "covered by the chunks given to the LLM (top hits plus any expanded definitions); "
+        "`ctx lines` = mean lines of code in that context; `retr. s` = median time from "
+        "question to context (embedding, search, reranking, expansion). "
+        "`cited ans.` = share of non-abstained answers to answerable questions that cite "
+        "at least one file+line span; `# cit.` = total "
         "citations parsed (read the citation columns with that sample size in mind). "
         "`cit. valid` = share of cited "
         "spans that exist in the repo (1 minus the hallucinated-citation rate). "
-        "Latency is end-to-end per question on an M1 / 8 GB laptop."
+        "`p50 s` is end-to-end per question including generation; all timings on an "
+        "M1 / 8 GB laptop."
     )
     return "\n".join(parts) + "\n"
 

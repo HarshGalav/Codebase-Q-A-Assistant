@@ -41,6 +41,9 @@ class Record:
     gold: list[str]
     retrieved: list[str]
     scores: list[float]
+    context: list[str] = field(default_factory=list)  # spans shown (or that would be) to the LLM
+    n_expanded: int = 0
+    expansion_terms: list[str] = field(default_factory=list)
     answer: str | None = None
     citations: list[str] = field(default_factory=list)
     abstained: bool | None = None
@@ -51,22 +54,32 @@ def evaluate_question(
     q: Question, repo_root: Path, pipeline: Pipeline, *, generate: bool
 ) -> Record:
     gold = resolve_question(q, repo_root).spans if q.answerable else []
-    answer = pipeline.answer(q.question) if generate else None
-    hits = answer.hits if answer else pipeline.retrieve(q.question)
     record = Record(
         id=q.id,
         repo=q.repo,
         type=q.type.value,
         answerable=q.answerable,
         gold=[str(g) for g in gold],
-        retrieved=[str(h.chunk.span) for h in hits],
-        scores=[round(h.score, 4) for h in hits],
+        retrieved=[],
+        scores=[],
     )
-    if answer:
+    if generate:
+        answer = pipeline.answer(q.question)
+        hits, context, n_expanded = answer.hits, answer.context, answer.n_expanded
+        terms, timings = answer.expansion_terms, answer.timings
         record.answer = answer.text
         record.citations = [str(c) for c in answer.citations]
         record.abstained = answer.abstained
-        record.timings = {k: round(v, 3) for k, v in answer.timings.items()}
+    else:
+        retrieval, ctx = pipeline.prepare(q.question)
+        hits, context, n_expanded = retrieval.hits, ctx.chunks, ctx.n_expanded
+        terms, timings = retrieval.expansion_terms, retrieval.timings
+    record.retrieved = [str(h.chunk.span) for h in hits]
+    record.scores = [round(h.score, 4) for h in hits]
+    record.context = [str(c.span) for c in context]
+    record.n_expanded = n_expanded
+    record.expansion_terms = terms
+    record.timings = {k: round(v, 3) for k, v in timings.items()}
     return record
 
 
@@ -98,6 +111,27 @@ def aggregate(records: Sequence[Record], file_lengths: dict[str, dict[str, int]]
     for ret, g, t in per_q:
         by_type[t].append(recall_at_k(ret, g, 10))
     out["retrieval"]["recall@10_by_type"] = {t: _mean(v) for t, v in sorted(by_type.items())}
+    retrieve_s = [r.timings["retrieve_s"] for r in records if "retrieve_s" in r.timings]
+    if retrieve_s:
+        out["retrieval"]["latency_p50_s"] = round(percentile(retrieve_s, 50), 3)
+
+    with_context = [r for r in answerable if r.context]
+    if with_context:
+        ctx_recall = [
+            (recall_at_k(spans(r.context), spans(r.gold), len(r.context)), r.type)
+            for r in with_context
+        ]
+        by_type_ctx: dict[str, list[float]] = defaultdict(list)
+        for value, t in ctx_recall:
+            by_type_ctx[t].append(value)
+        out["context"] = {
+            "recall": _mean(v for v, _ in ctx_recall),
+            "recall_by_type": {t: _mean(v) for t, v in sorted(by_type_ctx.items())},
+            "mean_chunks": _mean(len(r.context) for r in with_context),
+            "mean_lines": _mean(
+                sum(s.end - s.start + 1 for s in spans(r.context)) for r in with_context
+            ),
+        }
 
     generated = [r for r in records if r.answer is not None]
     if not generated:
@@ -131,7 +165,7 @@ def aggregate(records: Sequence[Record], file_lengths: dict[str, dict[str, int]]
     return out
 
 
-RETRIEVAL_METRICS = ("recall@5", "recall@10", "mrr", "ndcg@10")
+RETRIEVAL_METRICS = ("recall@5", "recall@10", "mrr", "ndcg@10", "context_recall")
 
 
 def per_question_retrieval(record: dict[str, Any], metric: str) -> float:
@@ -146,6 +180,9 @@ def per_question_retrieval(record: dict[str, Any], metric: str) -> float:
         return reciprocal_rank(ret, gold)
     if metric == "ndcg@10":
         return ndcg_at_k(ret, gold, 10)
+    if metric == "context_recall":
+        context = [Span.parse(x) for x in record.get("context") or record["retrieved"][:5]]
+        return recall_at_k(context, gold, len(context))
     raise ValueError(f"unknown metric {metric!r}")
 
 

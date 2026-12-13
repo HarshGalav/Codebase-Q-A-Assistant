@@ -5,4 +5,5 @@ description: >
 chunker: {kind: lines, size: 40, overlap: 10}
 embedder: {provider: ollama, model: nomic-embed-text}
 retrieval: {top_k: 10}
-generation: {model: "qwen2.5-coder:3b", context_k: 5, temperature: 0.0, num_ctx: 8192}
+context: {k: 5}
+generation: {model: "qwen2.5-coder:3b", temperature: 0.0, num_ctx: 8192}

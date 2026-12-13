@@ -1,0 +1,9 @@
+name: p3c-expand
+description: >
+  p3a plus context expansion: up to 3 definitions of functions/classes called by the top 3
+  context chunks, from the symbol table (names defined in more than 3 places are skipped).
+chunker: {kind: ast, max_lines: 60, min_lines: 8, merge_max: 40, header: true}
+embedder: {provider: ollama, model: nomic-embed-text}
+retrieval: {mode: hybrid, top_k: 10, candidates: 50, rrf_k: 60, non_source_weight: 0.5}
+context: {k: 5, expand_callees: 3, expand_from: 3, max_definitions: 3}
+generation: {model: "qwen2.5-coder:3b", temperature: 0.0, num_ctx: 8192}

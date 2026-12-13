@@ -143,10 +143,10 @@ class TestReport:
         assert [r["config"]["name"] for r in runs] == ["p1"]
 
         md = tmp_path / "RESULTS.md"
-        md.write_text(f"# R\nintro\n{START}\nold\n{END}\nfooter\n")
+        md.write_text(f"# R\nintro\n{START}\nSTALE-BLOCK\n{END}\nfooter\n")
         update_results_md(md, runs)
         out = md.read_text()
-        assert "old" not in out and "`p1`" in out
+        assert "STALE-BLOCK" not in out and "`p1`" in out
         assert out.startswith("# R\nintro\n") and out.endswith("footer\n")
 
 
@@ -169,4 +169,5 @@ def test_compare_command(tmp_path: Path) -> None:
     result = CliRunner().invoke(app, ["eval", "compare", str(a), str(b)])
     assert result.exit_code == 0, result.output
     assert "base -> better  (20 questions)" in result.output
-    assert "recall@5   0.000 -> 1.000  diff +1.000" in result.output
+    assert "recall@5       0.000 -> 1.000  diff +1.000" in result.output
+    assert "context_recall 0.000 -> 1.000" in result.output  # falls back to top 5

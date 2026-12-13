@@ -1,0 +1,9 @@
+name: p3c-control-k8
+description: >
+  Control for p3c: the same context budget (8 chunks) filled with the next retrieved
+  chunks instead of called definitions. Separates "more context" from "smarter context".
+chunker: {kind: ast, max_lines: 60, min_lines: 8, merge_max: 40, header: true}
+embedder: {provider: ollama, model: nomic-embed-text}
+retrieval: {mode: hybrid, top_k: 10, candidates: 50, rrf_k: 60, non_source_weight: 0.5}
+context: {k: 8}
+generation: {model: "qwen2.5-coder:3b", temperature: 0.0, num_ctx: 8192}

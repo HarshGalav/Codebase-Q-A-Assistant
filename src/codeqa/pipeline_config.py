@@ -37,16 +37,45 @@ class EmbedderConfig(_Cfg):
     batch_size: int = Field(16, ge=1)
 
 
+class RerankConfig(_Cfg):
+    model: str = "jinaai/jina-reranker-v1-tiny-en"
+    candidates: int = Field(30, ge=1)  # how many fused candidates the cross-encoder rescores
+    max_chars: int = Field(1500, ge=100)  # truncate chunks (the model reads ~512 tokens)
+    batch_size: int = Field(8, ge=1)
+    # "replace": order by cross-encoder score alone. "fuse": add the cross-encoder ranking
+    # as one more ranking in RRF, so it can promote candidates without overruling retrieval.
+    combine: Literal["replace", "fuse"] = "replace"
+
+
+class QueryExpansionConfig(_Cfg):
+    max_terms: int = Field(8, ge=1)  # identifiers/keywords the LLM may add to the BM25 query
+    max_tokens: int = Field(96, ge=16)
+
+
 class RetrievalConfig(_Cfg):
     top_k: int = Field(10, ge=1)  # how many chunks retrieval returns (and is scored on)
     mode: Literal["dense", "bm25", "hybrid"] = "dense"
     candidates: int = Field(50, ge=1)  # hybrid: how many each retriever contributes to fusion
     rrf_k: int = Field(60, ge=1)  # Reciprocal Rank Fusion constant
+    # Multiply fused scores of test and documentation chunks by this (1.0 = no prior).
+    non_source_weight: float = Field(1.0, gt=0.0, le=1.0)
+    rerank: RerankConfig | None = None
+    query_expansion: QueryExpansionConfig | None = None
+
+
+class ContextConfig(_Cfg):
+    """How retrieved chunks become the LLM's context."""
+
+    k: int = Field(5, ge=1)  # top retrieved chunks shown to the LLM
+    # Also add up to this many definitions of functions/classes the top chunks call
+    # (from the symbol table), so a call to `send_handling_auth` comes with its body.
+    expand_callees: int = Field(0, ge=0)
+    expand_from: int = Field(3, ge=1)  # look for calls in the top N context chunks
+    max_definitions: int = Field(3, ge=1)  # skip names defined in more places (ambiguous)
 
 
 class GenerationConfig(_Cfg):
     model: str = "qwen2.5-coder:3b"
-    context_k: int = Field(5, ge=1)  # how many retrieved chunks go into the prompt
     temperature: float = 0.0
     num_ctx: int = 8192
     max_tokens: int = 512
@@ -58,6 +87,7 @@ class PipelineConfig(_Cfg):
     chunker: ChunkerConfig = ChunkerConfig()
     embedder: EmbedderConfig = EmbedderConfig()
     retrieval: RetrievalConfig = RetrievalConfig()
+    context: ContextConfig = ContextConfig()
     generation: GenerationConfig = GenerationConfig()
 
     def index_fingerprint(self) -> str:

@@ -24,6 +24,7 @@ from codeqa.ingest.files import scan_repo
 from codeqa.llm import OllamaLLM
 from codeqa.pipeline import Pipeline
 from codeqa.pipeline_config import EmbedderConfig, PipelineConfig
+from codeqa.rerank import FastEmbedReranker, Reranker
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 eval_app = typer.Typer(no_args_is_help=True, help="Evaluation dataset tools.")
@@ -58,6 +59,27 @@ def _embedder(cfg: EmbedderConfig) -> Embedder:
     return FastEmbedEmbedder(cfg.model, cache_dir=settings.models_dir, batch_size=cfg.batch_size)
 
 
+@cache
+def _reranker(model: str, batch_size: int) -> Reranker:
+    return FastEmbedReranker(model, cache_dir=get_settings().models_dir, batch_size=batch_size)
+
+
+def _pipeline(
+    config: PipelineConfig, index: RepoIndex, *, generate: bool, repo_name: str
+) -> Pipeline:
+    """Build a pipeline with exactly the components the config switches on."""
+    rr = config.retrieval.rerank
+    needs_llm = generate or config.retrieval.query_expansion is not None
+    return Pipeline(
+        config,
+        index,
+        _embedder(config.embedder),
+        OllamaLLM(get_settings().ollama_url) if needs_llm else None,
+        reranker=_reranker(rr.model, rr.batch_size) if rr else None,
+        repo_name=repo_name,
+    )
+
+
 def _index(checkout: Checkout, config: PipelineConfig) -> RepoIndex:
     settings = get_settings()
     cache_dir = settings.index_dir / checkout.repo.slug / checkout.sha
@@ -75,13 +97,15 @@ def ask(repo: str, question: str, config_path: Path = CONFIG) -> None:
     config = PipelineConfig.load(config_path)
     checkout = fetch_repo(RepoRef.parse(repo), get_settings().repos_dir)
     index = _index(checkout, config)
-    embedder = _embedder(config.embedder)
-    pipeline = Pipeline(config, index, embedder, OllamaLLM(get_settings().ollama_url))
+    pipeline = _pipeline(
+        config, index, generate=True, repo_name=f"{checkout.repo.owner}/{checkout.repo.name}"
+    )
     answer = pipeline.answer(question)
     typer.echo(answer.text)
     typer.secho("\ncontext given to the model:", bold=True)
-    for h in answer.context:
-        typer.echo(f"  {h.score:.3f}  {h.chunk.span}")
+    n_top = len(answer.context) - answer.n_expanded
+    for i, chunk in enumerate(answer.context):
+        typer.echo(f"  {'' if i < n_top else '+ called: '}{chunk.span}")
     typer.echo(f"\n{answer.timings['total_s']:.1f}s")
 
 
@@ -189,8 +213,6 @@ def eval_run(
     config = PipelineConfig.load(config_path)
     dataset = load_dataset(eval_dir)
     questions = dataset.split(split_name)[: limit or None]
-    embedder = _embedder(config.embedder)
-    llm = None if retrieval_only else OllamaLLM(get_settings().ollama_url)
 
     pipelines: dict[str, tuple[Pipeline, Path]] = {}
     file_lengths: dict[str, dict[str, int]] = {}
@@ -200,7 +222,9 @@ def eval_run(
         typer.echo(f"index {key} ...", nl=False)
         index = _index(checkout, config)
         typer.echo(f" {len(index.chunks)} chunks")
-        pipelines[key] = (Pipeline(config, index, embedder, llm), checkout.path)
+        pinned = dataset.repos[key]
+        pipeline = _pipeline(config, index, generate=not retrieval_only, repo_name=pinned.github)
+        pipelines[key] = (pipeline, checkout.path)
         file_lengths[key] = index.file_lengths
         sizes = [c.span.end - c.span.start + 1 for c in index.chunks]
         index_stats[key] = {"chunks": len(sizes), "mean_lines": round(sum(sizes) / len(sizes), 1)}
@@ -250,7 +274,7 @@ def eval_compare(run_a: Path, run_b: Path) -> None:
         b = [runner.per_question_retrieval(b_recs[i], metric) for i in ids]
         r = paired_bootstrap(a, b)
         typer.echo(
-            f"  {metric:<10} {r.mean_a:.3f} -> {r.mean_b:.3f}  diff {r.diff:+.3f}  "
+            f"  {metric:<14} {r.mean_a:.3f} -> {r.mean_b:.3f}  diff {r.diff:+.3f}  "
             f"95% CI [{r.ci_low:+.3f}, {r.ci_high:+.3f}]  p={r.p_value:.3f}"
         )
 

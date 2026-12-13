@@ -83,6 +83,17 @@
     }
    },
    "mean_lines": 30.2
+  },
+  "context": {
+   "recall": 0.562,
+   "recall_by_type": {
+    "conceptual": 0.5833,
+    "lookup": 0.6852,
+    "multi_hop": 0.287
+   },
+   "mean_chunks": 5.0,
+   "mean_lines": 168.4872,
+   "backfilled": true
   }
  },
  "records": [
@@ -129,7 +140,14 @@
     "generate_s": 12.51,
     "total_s": 12.632,
     "prompt_tokens": 1999
-   }
+   },
+   "context": [
+    "History.md:1831-1870",
+    "History.md:2551-2590",
+    "History.md:2521-2560",
+    "History.md:961-1000",
+    "lib/utils.js:240-247"
+   ]
   },
   {
    "id": "express-009",
@@ -171,7 +189,14 @@
     "generate_s": 5.5,
     "total_s": 5.614,
     "prompt_tokens": 899
-   }
+   },
+   "context": [
+    "lib/response.js:715-722",
+    "test/res.clearCookie.js:6-62",
+    "test/res.clearCookie.js:1-4",
+    "examples/cookies/index.js:24-37",
+    "lib/response.js:702-713"
+   ]
   },
   {
    "id": "express-010",
@@ -214,7 +239,14 @@
     "generate_s": 8.454,
     "total_s": 8.508,
     "prompt_tokens": 1227
-   }
+   },
+   "context": [
+    "lib/view.js:1-50",
+    "History.md:3211-3250",
+    "examples/mvc/index.js:1-20",
+    "Readme.md:121-160",
+    "examples/view-constructor/github-view.js:1-21"
+   ]
   },
   {
    "id": "express-012",
@@ -257,7 +289,14 @@
     "generate_s": 8.553,
     "total_s": 8.621,
     "prompt_tokens": 1550
-   }
+   },
+   "context": [
+    "test/res.json.js:107-166",
+    "test/res.jsonp.js:258-317",
+    "lib/response.js:236-250",
+    "lib/response.js:1014-1024",
+    "test/res.json.js:57-116"
+   ]
   },
   {
    "id": "express-013",
@@ -299,7 +338,14 @@
     "generate_s": 3.575,
     "total_s": 3.64,
     "prompt_tokens": 877
-   }
+   },
+   "context": [
+    "lib/express.js:1-34",
+    "lib/express.js:36-56",
+    "test/express.text.js:549-566",
+    "test/express.raw.js:492-513",
+    "test/express.urlencoded.js:805-828"
+   ]
   },
   {
    "id": "express-014",
@@ -342,7 +388,14 @@
     "generate_s": 10.9,
     "total_s": 10.967,
     "prompt_tokens": 1718
-   }
+   },
+   "context": [
+    "test/req.hostname.js:56-115",
+    "test/req.hostname.js:156-188",
+    "test/req.host.js:56-115",
+    "test/req.hostname.js:6-65",
+    "test/req.hostname.js:106-165"
+   ]
   },
   {
    "id": "express-019",
@@ -384,7 +437,14 @@
     "generate_s": 13.911,
     "total_s": 13.979,
     "prompt_tokens": 2077
-   }
+   },
+   "context": [
+    "History.md:3751-3790",
+    "History.md:3331-3370",
+    "test/app.engine.js:16-75",
+    "History.md:3301-3340",
+    "test/app.render.js:208-267"
+   ]
   },
   {
    "id": "express-020",
@@ -427,7 +487,14 @@
     "generate_s": 7.193,
     "total_s": 7.272,
     "prompt_tokens": 996
-   }
+   },
+   "context": [
+    "lib/application.js:336-349",
+    "History.md:3481-3520",
+    "lib/application.js:90-141",
+    "lib/application.js:385-403",
+    "test/app.js:26-39"
+   ]
   },
   {
    "id": "express-023",
@@ -469,7 +536,14 @@
     "generate_s": 13.639,
     "total_s": 13.706,
     "prompt_tokens": 1936
-   }
+   },
+   "context": [
+    "test/req.protocol.js:56-113",
+    "test/req.protocol.js:6-65",
+    "test/req.host.js:56-115",
+    "test/req.hostname.js:56-115",
+    "test/req.ip.js:6-65"
+   ]
   },
   {
    "id": "express-024",
@@ -511,7 +585,14 @@
     "generate_s": 18.166,
     "total_s": 18.243,
     "prompt_tokens": 2727
-   }
+   },
+   "context": [
+    "History.md:1111-1150",
+    "lib/response.js:176-222",
+    "test/res.send.js:212-271",
+    "test/app.head.js:7-45",
+    "History.md:1-40"
+   ]
   },
   {
    "id": "express-027",
@@ -555,7 +636,14 @@
     "generate_s": 17.275,
     "total_s": 17.346,
     "prompt_tokens": 2043
-   }
+   },
+   "context": [
+    "History.md:2551-2590",
+    "History.md:1621-1660",
+    "History.md:2521-2560",
+    "test/res.send.js:462-521",
+    "test/res.send.js:512-571"
+   ]
   },
   {
    "id": "express-028",
@@ -600,7 +688,14 @@
     "generate_s": 8.47,
     "total_s": 8.542,
     "prompt_tokens": 1504
-   }
+   },
+   "context": [
+    "test/req.query.js:7-66",
+    "test/req.query.js:94-106",
+    "test/req.query.js:57-92",
+    "History.md:1771-1810",
+    "lib/request.js:230-241"
+   ]
   },
   {
    "id": "express-032",
@@ -643,7 +738,14 @@
     "generate_s": 5.129,
     "total_s": 5.211,
     "prompt_tokens": 1171
-   }
+   },
+   "context": [
+    "test/Route.js:209-268",
+    "test/Route.js:259-274",
+    "examples/error/index.js:44-53",
+    "examples/mvc/lib/boot.js:61-83",
+    "test/app.routes.error.js:7-62"
+   ]
   },
   {
    "id": "express-036",
@@ -683,7 +785,14 @@
     "generate_s": 6.055,
     "total_s": 6.113,
     "prompt_tokens": 1363
-   }
+   },
+   "context": [
+    "History.md:2851-2890",
+    "History.md:2881-2920",
+    "History.md:1741-1780",
+    "lib/request.js:407-416",
+    "lib/request.js:433-442"
+   ]
   },
   {
    "id": "express-038",
@@ -723,7 +832,14 @@
     "generate_s": 11.331,
     "total_s": 11.401,
     "prompt_tokens": 1671
-   }
+   },
+   "context": [
+    "test/req.route.js:1-28",
+    "test/app.router.js:161-220",
+    "examples/route-middleware/index.js:1-23",
+    "test/app.router.js:711-770",
+    "examples/route-separation/index.js:1-55"
+   ]
   },
   {
    "id": "express-040",
@@ -763,7 +879,14 @@
     "generate_s": 8.173,
     "total_s": 8.22,
     "prompt_tokens": 1815
-   }
+   },
+   "context": [
+    ".github/workflows/scorecard.yml:31-70",
+    "Readme.md:91-130",
+    ".github/workflows/scorecard.yml:1-40",
+    "History.md:2701-2740",
+    "History.md:3271-3310"
+   ]
   },
   {
    "id": "flask-001",
@@ -805,7 +928,14 @@
     "generate_s": 12.517,
     "total_s": 12.854,
     "prompt_tokens": 2011
-   }
+   },
+   "context": [
+    "docs/errorhandling.rst:151-190",
+    "docs/errorhandling.rst:121-160",
+    "docs/errorhandling.rst:241-280",
+    "src/flask/app.py:811-862",
+    "src/flask/sansio/app.py:823-846"
+   ]
   },
   {
    "id": "flask-003",
@@ -848,7 +978,14 @@
     "generate_s": 8.799,
     "total_s": 8.859,
     "prompt_tokens": 1816
-   }
+   },
+   "context": [
+    "docs/lifecycle.rst:91-130",
+    "docs/lifecycle.rst:61-100",
+    "src/flask/app.py:1529-1536",
+    "docs/quickstart.rst:871-905",
+    "docs/cli.rst:481-520"
+   ]
   },
   {
    "id": "flask-005",
@@ -892,7 +1029,14 @@
     "generate_s": 11.28,
     "total_s": 11.341,
     "prompt_tokens": 2055
-   }
+   },
+   "context": [
+    "docs/config.rst:511-550",
+    "docs/config.rst:541-580",
+    "src/flask/config.py:126-185",
+    "docs/config.rst:571-610",
+    "docs/config.rst:601-640"
+   ]
   },
   {
    "id": "flask-006",
@@ -934,7 +1078,14 @@
     "generate_s": 9.691,
     "total_s": 9.83,
     "prompt_tokens": 1868
-   }
+   },
+   "context": [
+    "src/flask/cli.py:170-197",
+    "src/flask/cli.py:41-91",
+    "docs/patterns/packages.rst:61-100",
+    "src/flask/cli.py:120-179",
+    "docs/cli.rst:1-40"
+   ]
   },
   {
    "id": "flask-007",
@@ -978,7 +1129,14 @@
     "generate_s": 9.024,
     "total_s": 9.107,
     "prompt_tokens": 1464
-   }
+   },
+   "context": [
+    "src/flask/helpers.py:318-349",
+    "tests/test_signals.py:139-160",
+    "docs/patterns/flashing.rst:91-130",
+    "docs/patterns/flashing.rst:121-148",
+    "docs/tutorial/templates.rst:61-100"
+   ]
   },
   {
    "id": "flask-009",
@@ -1020,7 +1178,14 @@
     "generate_s": 13.546,
     "total_s": 13.621,
     "prompt_tokens": 1714
-   }
+   },
+   "context": [
+    "src/flask/cli.py:515-528",
+    "src/flask/cli.py:756-771",
+    "src/flask/cli.py:706-765",
+    "docs/cli.rst:151-190",
+    "src/flask/cli.py:531-561"
+   ]
   },
   {
    "id": "flask-017",
@@ -1062,7 +1227,14 @@
     "generate_s": 5.911,
     "total_s": 6.002,
     "prompt_tokens": 1161
-   }
+   },
+   "context": [
+    "tests/test_basic.py:850-885",
+    "src/flask/sansio/scaffold.py:486-505",
+    "src/flask/app.py:1298-1324",
+    "src/flask/ctx.py:309-335",
+    "src/flask/sansio/blueprints.py:563-571"
+   ]
   },
   {
    "id": "flask-018",
@@ -1104,7 +1276,14 @@
     "generate_s": 9.909,
     "total_s": 9.959,
     "prompt_tokens": 1763
-   }
+   },
+   "context": [
+    "docs/config.rst:61-100",
+    "docs/debugging.rst:61-99",
+    "src/flask/sansio/app.py:549-567",
+    "docs/debugging.rst:31-70",
+    "src/flask/app.py:811-862"
+   ]
   },
   {
    "id": "flask-021",
@@ -1147,7 +1326,14 @@
     "generate_s": 9.119,
     "total_s": 9.204,
     "prompt_tokens": 1359
-   }
+   },
+   "context": [
+    "src/flask/app.py:879-902",
+    "src/flask/app.py:953-964",
+    "docs/quickstart.rst:301-340",
+    "tests/test_views.py:101-138",
+    "docs/api.rst:661-700"
+   ]
   },
   {
    "id": "flask-022",
@@ -1189,7 +1375,14 @@
     "generate_s": 11.781,
     "total_s": 11.936,
     "prompt_tokens": 1532
-   }
+   },
+   "context": [
+    "tests/test_json.py:14-45",
+    "docs/testing.rst:151-190",
+    "docs/errorhandling.rst:481-520",
+    "docs/errorhandling.rst:451-490",
+    "CHANGES.rst:991-1030"
+   ]
   },
   {
    "id": "flask-025",
@@ -1234,7 +1427,14 @@
     "generate_s": 29.971,
     "total_s": 30.047,
     "prompt_tokens": 2056
-   }
+   },
+   "context": [
+    "docs/lifecycle.rst:91-130",
+    "docs/lifecycle.rst:61-100",
+    "docs/lifecycle.rst:31-70",
+    "src/flask/views.py:1-13",
+    "docs/deploying/mod_wsgi.rst:61-94"
+   ]
   },
   {
    "id": "flask-026",
@@ -1277,7 +1477,14 @@
     "generate_s": 13.018,
     "total_s": 13.155,
     "prompt_tokens": 1348
-   }
+   },
+   "context": [
+    "src/flask/sansio/blueprints.py:87-116",
+    "docs/patterns/urlprocessors.rst:91-126",
+    "tests/test_blueprints.py:345-359",
+    "docs/blueprints.rst:121-160",
+    "src/flask/sansio/app.py:569-602"
+   ]
   },
   {
    "id": "flask-028",
@@ -1320,7 +1527,14 @@
     "generate_s": 9.736,
     "total_s": 9.895,
     "prompt_tokens": 1265
-   }
+   },
+   "context": [
+    "src/flask/sansio/app.py:823-846",
+    "src/flask/sansio/blueprints.py:595-610",
+    "docs/errorhandling.rst:361-400",
+    "tests/test_user_error_handler.py:136-160",
+    "src/flask/sansio/app.py:569-602"
+   ]
   },
   {
    "id": "flask-033",
@@ -1360,7 +1574,14 @@
     "generate_s": 10.756,
     "total_s": 10.916,
     "prompt_tokens": 1996
-   }
+   },
+   "context": [
+    "src/flask/wrappers.py:59-90",
+    "docs/patterns/fileuploads.rst:121-160",
+    "CHANGES.rst:841-880",
+    "src/flask/wrappers.py:119-144",
+    "src/flask/wrappers.py:92-117"
+   ]
   },
   {
    "id": "flask-036",
@@ -1400,7 +1621,14 @@
     "generate_s": 5.592,
     "total_s": 5.67,
     "prompt_tokens": 1058
-   }
+   },
+   "context": [
+    "examples/tutorial/flaskr/auth.py:19-29",
+    "examples/tutorial/tests/test_auth.py:1-21",
+    "examples/tutorial/tests/test_blog.py:1-22",
+    "examples/tutorial/flaskr/auth.py:84-116",
+    "docs/quickstart.rst:301-340"
+   ]
   },
   {
    "id": "flask-039",
@@ -1440,7 +1668,14 @@
     "generate_s": 11.559,
     "total_s": 11.638,
     "prompt_tokens": 1388
-   }
+   },
+   "context": [
+    "docs/tutorial/views.rst:181-220",
+    "examples/tutorial/flaskr/auth.py:84-116",
+    "examples/tutorial/flaskr/auth.py:46-81",
+    "examples/tutorial/flaskr/auth.py:1-16",
+    "docs/tutorial/views.rst:91-130"
+   ]
   },
   {
    "id": "httpx-005",
@@ -1484,7 +1719,14 @@
     "generate_s": 14.994,
     "total_s": 15.424,
     "prompt_tokens": 1612
-   }
+   },
+   "context": [
+    "httpx/_auth.py:126-142",
+    "docs/advanced/authentication.md:91-130",
+    "httpx/_client.py:272-303",
+    "docs/advanced/authentication.md:31-70",
+    "docs/advanced/authentication.md:1-40"
+   ]
   },
   {
    "id": "httpx-008",
@@ -1528,7 +1770,14 @@
     "generate_s": 15.897,
     "total_s": 16.013,
     "prompt_tokens": 843
-   }
+   },
+   "context": [
+    "tests/models/test_headers.py:169-176",
+    "tests/models/test_headers.py:179-190",
+    "httpx/_models.py:130-136",
+    "httpx/_models.py:366-379",
+    "httpx/_client.py:546-571"
+   ]
   },
   {
    "id": "httpx-009",
@@ -1570,7 +1819,14 @@
     "generate_s": 15.653,
     "total_s": 15.818,
     "prompt_tokens": 2538
-   }
+   },
+   "context": [
+    "httpx/_client.py:639-698",
+    "httpx/_client.py:1353-1412",
+    ".github/CONTRIBUTING.md:1-40",
+    "CHANGELOG.md:241-280",
+    "CHANGELOG.md:931-970"
+   ]
   },
   {
    "id": "httpx-012",
@@ -1614,7 +1870,14 @@
     "generate_s": 4.543,
     "total_s": 4.606,
     "prompt_tokens": 747
-   }
+   },
+   "context": [
+    "httpx/_client.py:1275-1291",
+    "httpx/_client.py:1263-1273",
+    "httpx/_client.py:125-136",
+    "tests/client/test_client.py:305-323",
+    "httpx/_client.py:223-237"
+   ]
   },
   {
    "id": "httpx-013",
@@ -1656,7 +1919,14 @@
     "generate_s": 7.27,
     "total_s": 7.308,
     "prompt_tokens": 1120
-   }
+   },
+   "context": [
+    "docs/advanced/text-encodings.md:1-40",
+    "httpx/_models.py:674-686",
+    "docs/quickstart.md:61-100",
+    "httpx/_models.py:641-650",
+    "tests/models/test_responses.py:301-315"
+   ]
   },
   {
    "id": "httpx-014",
@@ -1700,7 +1970,14 @@
     "generate_s": 5.645,
     "total_s": 5.697,
     "prompt_tokens": 1227
-   }
+   },
+   "context": [
+    "httpx/_exceptions.py:222-255",
+    "tests/client/test_redirects.py:229-263",
+    "httpx/_client.py:964-999",
+    "docs/exceptions.md:91-124",
+    "httpx/_client.py:1679-1715"
+   ]
   },
   {
    "id": "httpx-015",
@@ -1742,7 +2019,14 @@
     "generate_s": 13.985,
     "total_s": 14.037,
     "prompt_tokens": 1763
-   }
+   },
+   "context": [
+    "docs/quickstart.md:451-490",
+    "docs/advanced/extensions.md:121-160",
+    "httpx/_config.py:86-130",
+    "docs/advanced/timeouts.md:31-70",
+    "docs/advanced/timeouts.md:61-71"
+   ]
   },
   {
    "id": "httpx-017",
@@ -1784,7 +2068,14 @@
     "generate_s": 10.484,
     "total_s": 10.548,
     "prompt_tokens": 1857
-   }
+   },
+   "context": [
+    "docs/advanced/authentication.md:31-70",
+    "docs/advanced/authentication.md:1-40",
+    "docs/quickstart.md:481-520",
+    "docs/quickstart.md:451-490",
+    "docs/advanced/authentication.md:91-130"
+   ]
   },
   {
    "id": "httpx-018",
@@ -1827,7 +2118,14 @@
     "generate_s": 6.998,
     "total_s": 7.083,
     "prompt_tokens": 1118
-   }
+   },
+   "context": [
+    "docs/compatibility.md:1-40",
+    "tests/client/test_redirects.py:192-206",
+    "tests/client/test_redirects.py:116-137",
+    "httpx/_client.py:964-999",
+    "tests/client/test_redirects.py:140-151"
+   ]
   },
   {
    "id": "httpx-019",
@@ -1869,7 +2167,14 @@
     "generate_s": 9.929,
     "total_s": 10.092,
     "prompt_tokens": 1490
-   }
+   },
+   "context": [
+    "httpx/_client.py:517-544",
+    "tests/client/test_redirects.py:8-67",
+    "httpx/_models.py:771-792",
+    "httpx/_client.py:62-80",
+    "tests/client/test_redirects.py:192-206"
+   ]
   },
   {
    "id": "httpx-026",
@@ -1913,7 +2218,14 @@
     "generate_s": 9.41,
     "total_s": 9.534,
     "prompt_tokens": 1132
-   }
+   },
+   "context": [
+    "httpx/_client.py:546-571",
+    "tests/client/test_headers.py:260-269",
+    "tests/client/test_redirects.py:266-298",
+    "tests/client/test_headers.py:272-281",
+    "tests/client/test_redirects.py:301-320"
+   ]
   },
   {
    "id": "httpx-031",
@@ -1957,7 +2269,14 @@
     "generate_s": 7.967,
     "total_s": 8.096,
     "prompt_tokens": 1394
-   }
+   },
+   "context": [
+    "httpx/_client.py:546-571",
+    "httpx/_client.py:494-515",
+    "tests/client/test_redirects.py:301-320",
+    "tests/client/test_redirects.py:323-349",
+    "docs/quickstart.md:121-160"
+   ]
   },
   {
    "id": "httpx-032",
@@ -2001,7 +2320,14 @@
     "generate_s": 11.11,
     "total_s": 11.172,
     "prompt_tokens": 1205
-   }
+   },
+   "context": [
+    "httpx/_models.py:884-905",
+    "httpx/_models.py:907-924",
+    "tests/test_decoders.py:51-62",
+    "tests/models/test_responses.py:539-556",
+    "docs/quickstart.md:331-370"
+   ]
   },
   {
    "id": "httpx-033",
@@ -2041,7 +2367,14 @@
     "generate_s": 14.164,
     "total_s": 14.228,
     "prompt_tokens": 2483
-   }
+   },
+   "context": [
+    "httpx/_client.py:595-637",
+    "docs/compatibility.md:211-232",
+    "docs/advanced/clients.md:1-40",
+    "docs/compatibility.md:181-220",
+    "httpx/_client.py:1308-1351"
+   ]
   },
   {
    "id": "httpx-038",
@@ -2081,7 +2414,14 @@
     "generate_s": 9.972,
     "total_s": 10.031,
     "prompt_tokens": 1871
-   }
+   },
+   "context": [
+    ".github/PULL_REQUEST_TEMPLATE.md:1-14",
+    "docs/index.md:91-130",
+    "docs/compatibility.md:181-220",
+    "docs/compatibility.md:211-232",
+    "tests/client/test_event_hooks.py:1-13"
+   ]
   },
   {
    "id": "httpx-039",
@@ -2121,7 +2461,14 @@
     "generate_s": 9.539,
     "total_s": 9.605,
     "prompt_tokens": 1737
-   }
+   },
+   "context": [
+    "httpx/_models.py:738-769",
+    "docs/quickstart.md:271-310",
+    "docs/compatibility.md:181-220",
+    "tests/client/test_event_hooks.py:51-63",
+    "docs/quickstart.md:511-547"
+   ]
   }
  ]
 }

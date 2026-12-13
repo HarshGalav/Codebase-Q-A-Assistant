@@ -138,14 +138,14 @@ class TestIndex:
 
     def test_generation_settings_do_not_change_fingerprint(self) -> None:
         a = PipelineConfig(name="a")
-        b = PipelineConfig.model_validate({"name": "b", "generation": {"context_k": 9}})
+        b = PipelineConfig.model_validate({"name": "b", "context": {"k": 9}})
         assert a.index_fingerprint() == b.index_fingerprint()
 
 
 class TestPipeline:
     def test_answer_flows_context_and_citations(self) -> None:
         cfg = PipelineConfig.model_validate(
-            {"name": "t", "chunker": {"size": 8, "overlap": 2}, "generation": {"context_k": 2}}
+            {"name": "t", "chunker": {"size": 8, "overlap": 2}, "context": {"k": 2}}
         )
         index = build_index(FIXTURE, cfg, HashingEmbedder())
 
@@ -157,7 +157,7 @@ class TestPipeline:
         llm = FakeLLM(reply)
         ans = Pipeline(cfg, index, HashingEmbedder(), llm).answer("How is the password hashed?")
         assert len(ans.context) == 2 and len(ans.hits) == cfg.retrieval.top_k
-        assert ans.citations[0] == ans.context[0].chunk.span
+        assert ans.citations[0] == ans.context[0].span
         assert Span("ghost.py", 1, 2) in ans.citations  # baseline does not filter fakes
         assert not ans.abstained
         system, prompt, options = llm.calls[0]
