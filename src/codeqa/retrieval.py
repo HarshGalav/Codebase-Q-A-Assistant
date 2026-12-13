@@ -38,6 +38,9 @@ class Retrieval:
     hits: list[Hit]
     expansion_terms: list[str] = field(default_factory=list)
     timings: dict[str, float] = field(default_factory=dict)
+    # Raw retriever confidence (top dense cosine, top BM25 score), used by the abstain gate:
+    # fused RRF scores only encode ranks, so they cannot say "nothing here is relevant".
+    signals: dict[str, float] = field(default_factory=dict)
 
 
 class Retriever:
@@ -124,11 +127,14 @@ class Retriever:
         pool = max(cfg.top_k, cfg.candidates) if reorders else cfg.top_k
         if cfg.mode == "dense":
             hits = self.dense(question, pool)
+            out.signals = _signals(hits, [])
         elif cfg.mode == "bm25":
             hits = self.keyword(keyword_query, pool)
+            out.signals = _signals([], hits)
         else:
             dense = self.dense(question, cfg.candidates)
             keyword = self.keyword(keyword_query, cfg.candidates)
+            out.signals = _signals(dense, keyword)
             fused = reciprocal_rank_fusion(
                 [[h.chunk.id for h in dense], [h.chunk.id for h in keyword]], k=cfg.rrf_k
             )
@@ -164,6 +170,23 @@ class Retriever:
             )
             reranked = [Hit(self._chunk(cid), score) for cid, score in fused]
         return reranked + tail
+
+
+def _signals(dense: Sequence[Hit], keyword: Sequence[Hit]) -> dict[str, float]:
+    def top(hits: Sequence[Hit], source_only: bool) -> float:
+        for h in hits:
+            if not source_only or file_role(h.chunk.span.path) == "source":
+                return round(h.score, 4)
+        return 0.0
+
+    out: dict[str, float] = {}
+    if dense:
+        out["dense_top"] = top(dense, False)
+        out["dense_top_source"] = top(dense, True)
+    if keyword:
+        out["bm25_top"] = top(keyword, False)
+        out["bm25_top_source"] = top(keyword, True)
+    return out
 
 
 def apply_source_prior(hits: Sequence[Hit], weight: float) -> list[Hit]:

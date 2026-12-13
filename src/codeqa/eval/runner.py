@@ -48,6 +48,12 @@ class Record:
     citations: list[str] = field(default_factory=list)
     abstained: bool | None = None
     timings: dict[str, float] = field(default_factory=dict)
+    signals: dict[str, float] = field(default_factory=dict)
+    gated: bool = False
+    # grounded mode: [{text, citations, verified, unknown_identifiers, invalid_refs}]
+    claims: list[dict[str, Any]] = field(default_factory=list)
+    unknown_identifiers: list[str] = field(default_factory=list)
+    parse_error: bool = False
 
 
 def evaluate_question(
@@ -67,19 +73,34 @@ def evaluate_question(
         answer = pipeline.answer(q.question)
         hits, context, n_expanded = answer.hits, answer.context, answer.n_expanded
         terms, timings = answer.expansion_terms, answer.timings
+        signals = answer.signals
         record.answer = answer.text
         record.citations = [str(c) for c in answer.citations]
         record.abstained = answer.abstained
+        record.gated = answer.gated
+        record.claims = [
+            {
+                "text": c.text,
+                "citations": [str(s) for s in c.citations],
+                "verified": c.verified,
+                "unknown_identifiers": c.unknown_identifiers,
+                "invalid_refs": c.invalid_refs,
+            }
+            for c in answer.claims
+        ]
+        record.unknown_identifiers = answer.unknown_identifiers
+        record.parse_error = answer.parse_error
     else:
         retrieval, ctx = pipeline.prepare(q.question)
         hits, context, n_expanded = retrieval.hits, ctx.chunks, ctx.n_expanded
-        terms, timings = retrieval.expansion_terms, retrieval.timings
+        terms, timings, signals = retrieval.expansion_terms, retrieval.timings, retrieval.signals
     record.retrieved = [str(h.chunk.span) for h in hits]
     record.scores = [round(h.score, 4) for h in hits]
     record.context = [str(c.span) for c in context]
     record.n_expanded = n_expanded
     record.expansion_terms = terms
     record.timings = {k: round(v, 3) for k, v in timings.items()}
+    record.signals = signals
     return record
 
 
@@ -161,7 +182,25 @@ def aggregate(records: Sequence[Record], file_lengths: dict[str, dict[str, int]]
         "abstention": {k: round(v, 4) for k, v in asdict(abst).items()},
         "latency_p50_s": round(percentile(totals, 50), 2) if totals else None,
         "latency_p95_s": round(percentile(totals, 95), 2) if totals else None,
+        "gated": sum(r.gated for r in generated),
     }
+    structured = [r for r in generated if r.claims or r.parse_error]
+    if structured:
+        claims = [c for r in structured for c in r.claims]
+        answered_any = [r for r in generated if not r.abstained]
+        out["generation"]["verifier"] = {
+            "n_claims": len(claims),
+            "unverified_claim_rate": (
+                round(sum(not c["verified"] for c in claims) / len(claims), 4) if claims else None
+            ),
+            "invalid_block_refs": sum(len(c["invalid_refs"]) for c in claims),
+            "answers_with_unknown_identifier": (
+                round(sum(bool(r.unknown_identifiers) for r in answered_any) / len(answered_any), 4)
+                if answered_any
+                else None
+            ),
+            "parse_errors": sum(r.parse_error for r in generated),
+        }
     return out
 
 
@@ -237,3 +276,36 @@ def result_document(
         "metrics": metrics,
         "records": [asdict(r) for r in records],
     }
+
+
+@dataclass(frozen=True, slots=True)
+class GateChoice:
+    threshold: float
+    false_abstain_rate: float  # answerable questions the gate would refuse
+    unanswerable_caught: float  # unanswerable questions the gate would refuse
+    n_answerable: int
+    n_unanswerable: int
+
+
+def tune_gate(
+    records: Sequence[dict[str, Any]], signal: str = "dense_top", max_false_abstain: float = 0.05
+) -> GateChoice:
+    """Highest threshold whose false-abstain rate on these (dev) records stays within budget.
+
+    Rule: refuse when the signal is below the threshold. Raising the threshold catches more
+    unanswerable questions but refuses more answerable ones; the budget fixes that trade-off
+    up front instead of picking whatever looks best on the test set.
+    """
+    pos = sorted(r["signals"][signal] for r in records if r["answerable"])
+    neg = [r["signals"][signal] for r in records if not r["answerable"]]
+    if not pos:
+        raise ValueError("need answerable records with signals")
+    allowed = int(max_false_abstain * len(pos))  # answerable questions we may refuse
+    threshold = pos[allowed]  # refusing below this refuses exactly `allowed` of them
+    return GateChoice(
+        threshold=threshold,
+        false_abstain_rate=sum(v < threshold for v in pos) / len(pos),
+        unanswerable_caught=sum(v < threshold for v in neg) / len(neg) if neg else 0.0,
+        n_answerable=len(pos),
+        n_unanswerable=len(neg),
+    )

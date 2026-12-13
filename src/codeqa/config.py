@@ -13,6 +13,9 @@ class Settings(BaseSettings):
     data_dir: Path = Path("data")
     max_file_bytes: int = 1_000_000
     ollama_url: str = "http://localhost:11434"
+    # CPU threads Ollama may use per request (None = its default, all performance cores).
+    # Lower runs cooler and slower: useful for long eval runs on a laptop.
+    ollama_num_thread: int | None = None
 
     @property
     def repos_dir(self) -> Path:

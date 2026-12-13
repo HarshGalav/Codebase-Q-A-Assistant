@@ -37,8 +37,14 @@ class LLMError(RuntimeError):
 class OllamaLLM:
     """Minimal client for Ollama's /api/chat (non-streaming, deterministic seed)."""
 
-    def __init__(self, base_url: str = "http://localhost:11434", timeout: float = 600.0) -> None:
+    def __init__(
+        self,
+        base_url: str = "http://localhost:11434",
+        timeout: float = 600.0,
+        num_thread: int | None = None,
+    ) -> None:
         self._client = httpx.Client(base_url=base_url, timeout=timeout)
+        self._num_thread = num_thread
 
     def generate(self, system: str, prompt: str, options: GenerateOptions) -> LLMResult:
         body: dict[str, Any] = {
@@ -55,6 +61,8 @@ class OllamaLLM:
                 "seed": 0,
             },
         }
+        if self._num_thread is not None:
+            body["options"]["num_thread"] = self._num_thread
         if options.json_schema is not None:
             body["format"] = options.json_schema
         started = time.perf_counter()

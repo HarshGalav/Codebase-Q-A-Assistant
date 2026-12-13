@@ -29,3 +29,10 @@ jobs:
       - run: uv sync --locked
       - run: make eval-validate
       - run: make eval-stats
+
+  docker:
+    # The one-command path must keep building.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build

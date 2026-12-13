@@ -1,0 +1,4743 @@
+{
+ "config": {
+  "name": "p4a-grounded",
+  "description": "p3a context with structured JSON output (citations by block number) and the deterministic verifier; no abstain gate.",
+  "chunker": {
+   "kind": "ast",
+   "size": 40,
+   "overlap": 10,
+   "max_lines": 60,
+   "min_lines": 8,
+   "merge_max": 40,
+   "header": true
+  },
+  "embedder": {
+   "provider": "ollama",
+   "model": "nomic-embed-text",
+   "document_prefix": "search_document: ",
+   "query_prefix": "search_query: ",
+   "max_chars": 3000,
+   "batch_size": 16
+  },
+  "retrieval": {
+   "top_k": 10,
+   "mode": "hybrid",
+   "candidates": 50,
+   "rrf_k": 60,
+   "non_source_weight": 0.5,
+   "rerank": null,
+   "query_expansion": null
+  },
+  "context": {
+   "k": 5,
+   "expand_callees": 0,
+   "expand_from": 3,
+   "max_definitions": 3
+  },
+  "generation": {
+   "mode": "grounded",
+   "model": "qwen2.5-coder:3b",
+   "abstain_below": null,
+   "temperature": 0.0,
+   "num_ctx": 8192,
+   "max_tokens": 512
+  }
+ },
+ "split": "dev",
+ "dataset_hash": "2f738b529a98",
+ "git": "5ecca92-dirty",
+ "created": "2026-12-13T03:23:33+00:00",
+ "metrics": {
+  "n": 48,
+  "n_answerable": 39,
+  "retrieval": {
+   "recall@5": 0.7949,
+   "recall@10": 0.8526,
+   "file_recall@10": 0.953,
+   "mrr": 0.7359,
+   "ndcg@10": 0.7034,
+   "recall@10_by_type": {
+    "conceptual": 0.9583,
+    "lookup": 0.9444,
+    "multi_hop": 0.5278
+   },
+   "latency_p50_s": 0.097
+  },
+  "context": {
+   "recall": 0.7949,
+   "recall_by_type": {
+    "conceptual": 0.875,
+    "lookup": 0.9074,
+    "multi_hop": 0.463
+   },
+   "mean_chunks": 5.0,
+   "mean_lines": 147.3846
+  },
+  "generation": {
+   "n_citations": 48,
+   "citation_validity": 1.0,
+   "citation_precision": 0.6036,
+   "citation_recall": 0.482,
+   "cited_answer_rate": 1.0,
+   "abstention": {
+    "precision": 0.7143,
+    "recall": 0.5556,
+    "f1": 0.625,
+    "false_abstain_rate": 0.0513
+   },
+   "latency_p50_s": 21.99,
+   "latency_p95_s": 42.04,
+   "gated": 0,
+   "verifier": {
+    "n_claims": 106,
+    "unverified_claim_rate": 0.0094,
+    "invalid_block_refs": 0,
+    "answers_with_unknown_identifier": 0.0244,
+    "parse_errors": 0
+   }
+  },
+  "index": {
+   "per_repo": {
+    "express": {
+     "chunks": 877,
+     "mean_lines": 34.8
+    },
+    "flask": {
+     "chunks": 1330,
+     "mean_lines": 28.5
+    },
+    "httpx": {
+     "chunks": 1294,
+     "mean_lines": 28.8
+    }
+   },
+   "mean_lines": 30.2
+  },
+  "judge": {
+   "model": "phi3",
+   "key_fact_recall": 0.5577,
+   "key_fact_recall_answered": 0.5878,
+   "faithfulness": 0.9348,
+   "n_claims_judged": 92,
+   "missing_verdicts": 33
+  }
+ },
+ "records": [
+  {
+   "id": "express-007",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/utils.js:249-257",
+    "lib/utils.js:130-152"
+   ],
+   "retrieved": [
+    "lib/utils.js:240-247",
+    "lib/response.js:176-222",
+    "lib/utils.js:249-271",
+    "lib/request.js:460-467",
+    "lib/utils.js:130-160",
+    "lib/response.js:126-185",
+    "History.md:1831-1870",
+    "History.md:2551-2590",
+    "History.md:2521-2560",
+    "History.md:961-1000"
+   ],
+   "scores": [
+    0.0295,
+    0.0271,
+    0.0243,
+    0.0242,
+    0.0209,
+    0.0164,
+    0.0151,
+    0.015,
+    0.0148,
+    0.0148
+   ],
+   "context": [
+    "lib/utils.js:240-247",
+    "lib/response.js:176-222",
+    "lib/utils.js:249-271",
+    "lib/request.js:460-467",
+    "lib/utils.js:130-160"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "ETags for responses are generated in the `res.send` function in `lib/response.js`.",
+   "citations": [
+    "lib/response.js:176-222"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.431,
+    "context_s": 0.0,
+    "retrieve_s": 0.431,
+    "generate_s": 7.509,
+    "total_s": 7.94,
+    "prompt_tokens": 909
+   },
+   "signals": {
+    "dense_top": 0.7419,
+    "dense_top_source": 0.7063,
+    "bm25_top": 13.5393,
+    "bm25_top_source": 13.5393
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "ETags are generated in the `res.send` function.",
+     "citations": [
+      "lib/response.js:176-222"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     null
+    ],
+    "claims": [
+     true
+    ]
+   }
+  },
+  {
+   "id": "express-009",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/response.js:715-722"
+   ],
+   "retrieved": [
+    "lib/response.js:715-722",
+    "examples/cookies/index.js:24-37",
+    "lib/response.js:702-713",
+    "lib/response.js:724-746",
+    "examples/cookie-sessions/index.js:1-25",
+    "lib/response.js:748-781",
+    "examples/cookies/index.js:39-53",
+    "examples/cookies/index.js:1-22",
+    "test/res.clearCookie.js:6-62",
+    "test/res.clearCookie.js:1-4"
+   ],
+   "scores": [
+    0.0328,
+    0.0305,
+    0.0292,
+    0.023,
+    0.0225,
+    0.0216,
+    0.0202,
+    0.0184,
+    0.0161,
+    0.0157
+   ],
+   "context": [
+    "lib/response.js:715-722",
+    "examples/cookies/index.js:24-37",
+    "lib/response.js:702-713",
+    "lib/response.js:724-746",
+    "examples/cookie-sessions/index.js:1-25"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "res.clearCookie removes a cookie by setting its expiration date to the past.",
+   "citations": [
+    "lib/response.js:715-722"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.123,
+    "context_s": 0.0,
+    "retrieve_s": 0.123,
+    "generate_s": 6.616,
+    "total_s": 6.739,
+    "prompt_tokens": 902
+   },
+   "signals": {
+    "dense_top": 0.8014,
+    "dense_top_source": 0.8014,
+    "bm25_top": 21.0177,
+    "bm25_top_source": 21.0177
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "res.clearCookie sets the cookie's expiration date to the past.",
+     "citations": [
+      "lib/response.js:715-722"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     false,
+     true
+    ],
+    "claims": [
+     true
+    ]
+   }
+  },
+  {
+   "id": "express-010",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/view.js:104-123",
+    "lib/view.js:169-187"
+   ],
+   "retrieved": [
+    "lib/view.js:1-50",
+    "examples/mvc/index.js:1-20",
+    "examples/view-constructor/github-view.js:1-21",
+    "lib/application.js:260-292",
+    "examples/view-constructor/index.js:13-48",
+    "examples/view-constructor/index.js:1-11",
+    "lib/application.js:505-520",
+    "examples/ejs/index.js:1-43",
+    "examples/view-locals/index.js:1-24",
+    "lib/view.js:52-95"
+   ],
+   "scores": [
+    0.0323,
+    0.0306,
+    0.0298,
+    0.029,
+    0.0264,
+    0.0259,
+    0.0246,
+    0.0237,
+    0.0216,
+    0.02
+   ],
+   "context": [
+    "lib/view.js:1-50",
+    "examples/mvc/index.js:1-20",
+    "examples/view-constructor/github-view.js:1-21",
+    "lib/application.js:260-292",
+    "examples/view-constructor/index.js:13-48"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "Express locates view template files on disk by resolving the view path using the `path.join` method and then checking if the file exists using the `fs.existsSync` method.",
+   "citations": [
+    "lib/application.js:260-292"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.089,
+    "context_s": 0.0,
+    "retrieve_s": 0.09,
+    "generate_s": 9.84,
+    "total_s": 9.93,
+    "prompt_tokens": 1305
+   },
+   "signals": {
+    "dense_top": 0.717,
+    "dense_top_source": 0.717,
+    "bm25_top": 10.1208,
+    "bm25_top_source": 10.1208
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "Express uses `path.join` to resolve the view path.",
+     "citations": [
+      "lib/application.js:260-292"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "Express uses `fs.existsSync` to check if the file exists.",
+     "citations": [
+      "lib/application.js:260-292"
+     ],
+     "verified": false,
+     "unknown_identifiers": [
+      "fs.existsSync"
+     ],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [
+    "fs.existsSync"
+   ],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     false
+    ],
+    "claims": [
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "id": "express-012",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/response.js:1026-1050",
+    "lib/response.js:236-250"
+   ],
+   "retrieved": [
+    "lib/response.js:236-250",
+    "lib/response.js:1014-1024",
+    "lib/response.js:1026-1050",
+    "examples/markdown/index.js:1-15",
+    "package.json:31-70",
+    "examples/route-map/index.js:1-12",
+    "lib/response.js:264-308",
+    "lib/application.js:336-349",
+    "examples/route-map/index.js:31-53",
+    "test/res.json.js:107-166"
+   ],
+   "scores": [
+    0.0315,
+    0.0313,
+    0.0274,
+    0.027,
+    0.026,
+    0.0259,
+    0.0252,
+    0.0241,
+    0.0235,
+    0.0161
+   ],
+   "context": [
+    "lib/response.js:236-250",
+    "lib/response.js:1014-1024",
+    "lib/response.js:1026-1050",
+    "examples/markdown/index.js:1-15",
+    "package.json:31-70"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "The 'json escape' setting is applied in the `res.json` function at line 243.",
+   "citations": [
+    "lib/response.js:236-250"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.098,
+    "context_s": 0.0,
+    "retrieve_s": 0.098,
+    "generate_s": 6.689,
+    "total_s": 6.787,
+    "prompt_tokens": 1147
+   },
+   "signals": {
+    "dense_top": 0.7523,
+    "dense_top_source": 0.7523,
+    "bm25_top": 12.0909,
+    "bm25_top_source": 12.0909
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "The 'json escape' setting is applied in the `res.json` function.",
+     "citations": [
+      "lib/response.js:236-250"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     false
+    ],
+    "claims": [
+     true
+    ]
+   }
+  },
+  {
+   "id": "express-013",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/express.js:36-56"
+   ],
+   "retrieved": [
+    "lib/express.js:1-34",
+    "lib/express.js:36-56",
+    "examples/web-service/index.js:1-19",
+    "lib/response.js:334-373",
+    "lib/application.js:577-596",
+    "examples/hello-world/index.js:1-15",
+    "test/express.text.js:549-566",
+    "test/express.raw.js:492-513",
+    "test/express.urlencoded.js:805-828",
+    "examples/multi-router/index.js:1-18"
+   ],
+   "scores": [
+    0.0315,
+    0.0304,
+    0.0242,
+    0.0161,
+    0.0154,
+    0.0152,
+    0.014,
+    0.0136,
+    0.0136,
+    0.0135
+   ],
+   "context": [
+    "lib/express.js:1-34",
+    "lib/express.js:36-56",
+    "examples/web-service/index.js:1-19",
+    "lib/response.js:334-373",
+    "lib/application.js:577-596"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "An instance of the Express application",
+   "citations": [
+    "lib/express.js:1-34"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.056,
+    "context_s": 0.0,
+    "retrieve_s": 0.057,
+    "generate_s": 4.628,
+    "total_s": 4.684,
+    "prompt_tokens": 1158
+   },
+   "signals": {
+    "dense_top": 0.7069,
+    "dense_top_source": 0.7069,
+    "bm25_top": 5.5274,
+    "bm25_top_source": 5.4534
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "Calling `express()` creates an instance of the Express application",
+     "citations": [
+      "lib/express.js:1-34"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     null,
+     null,
+     null
+    ],
+    "claims": [
+     true
+    ]
+   }
+  },
+  {
+   "id": "express-014",
+   "repo": "express",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "lib/request.js:418-431",
+    "lib/request.js:444-458"
+   ],
+   "retrieved": [
+    "lib/request.js:444-458",
+    "lib/request.js:433-442",
+    "lib/request.js:418-431",
+    "lib/request.js:407-416",
+    "lib/request.js:297-315",
+    "test/req.hostname.js:56-115",
+    "test/req.hostname.js:156-188",
+    "test/req.host.js:56-115",
+    "test/req.hostname.js:6-65",
+    "test/req.hostname.js:106-165"
+   ],
+   "scores": [
+    0.0304,
+    0.0288,
+    0.0277,
+    0.0262,
+    0.0207,
+    0.0164,
+    0.0158,
+    0.0157,
+    0.0156,
+    0.0154
+   ],
+   "context": [
+    "lib/request.js:444-458",
+    "lib/request.js:433-442",
+    "lib/request.js:418-431",
+    "lib/request.js:407-416",
+    "lib/request.js:297-315"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "req.hostname handles X-Forwarded-Host by checking if the host is an IPv6 literal and parsing the appropriate part of the header. It also trusts the socket address if the 'trust proxy' setting is enabled.",
+   "citations": [
+    "lib/request.js:444-458"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.061,
+    "context_s": 0.0,
+    "retrieve_s": 0.062,
+    "generate_s": 11.505,
+    "total_s": 11.568,
+    "prompt_tokens": 794
+   },
+   "signals": {
+    "dense_top": 0.7695,
+    "dense_top_source": 0.6932,
+    "bm25_top": 27.1842,
+    "bm25_top_source": 26.0733
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "req.hostname handles X-Forwarded-Host by checking if the host is an IPv6 literal and parsing the appropriate part of the header.",
+     "citations": [
+      "lib/request.js:444-458"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "It also trusts the socket address if the 'trust proxy' setting is enabled.",
+     "citations": [
+      "lib/request.js:444-458"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     false,
+     false,
+     false
+    ],
+    "claims": [
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "id": "express-019",
+   "repo": "express",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "lib/application.js:522-575"
+   ],
+   "retrieved": [
+    "lib/application.js:505-520",
+    "examples/view-constructor/github-view.js:1-21",
+    "lib/view.js:1-50",
+    "examples/view-constructor/index.js:13-48",
+    "examples/mvc/index.js:1-20",
+    "lib/application.js:522-575",
+    "lib/application.js:260-292",
+    "examples/view-constructor/github-view.js:23-34",
+    "lib/response.js:884-895",
+    "History.md:3751-3790"
+   ],
+   "scores": [
+    0.0277,
+    0.0277,
+    0.0267,
+    0.026,
+    0.0255,
+    0.0244,
+    0.0232,
+    0.0195,
+    0.0156,
+    0.0155
+   ],
+   "context": [
+    "lib/application.js:505-520",
+    "examples/view-constructor/github-view.js:1-21",
+    "lib/view.js:1-50",
+    "examples/view-constructor/index.js:13-48",
+    "examples/mvc/index.js:1-20"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "View caching is not explicitly mentioned in the provided code blocks.",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "search_s": 0.082,
+    "context_s": 0.0,
+    "retrieve_s": 0.083,
+    "generate_s": 19.142,
+    "total_s": 19.225,
+    "prompt_tokens": 1094
+   },
+   "signals": {
+    "dense_top": 0.7363,
+    "dense_top_source": 0.6815,
+    "bm25_top": 12.4383,
+    "bm25_top_source": 12.4383
+   },
+   "gated": false,
+   "claims": [],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": null,
+    "claims": null
+   }
+  },
+  {
+   "id": "express-020",
+   "repo": "express",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "lib/application.js:190-244",
+    "lib/application.js:90-141"
+   ],
+   "retrieved": [
+    "lib/application.js:336-349",
+    "lib/application.js:90-141",
+    "lib/application.js:385-403",
+    "lib/application.js:351-383",
+    "lib/application.js:190-244",
+    "examples/vhost/index.js:1-40",
+    "lib/application.js:180-188",
+    "History.md:3481-3520",
+    "test/app.js:26-39",
+    "examples/vhost/index.js:42-53"
+   ],
+   "scores": [
+    0.0323,
+    0.0311,
+    0.031,
+    0.0265,
+    0.0242,
+    0.0242,
+    0.0235,
+    0.016,
+    0.0152,
+    0.0145
+   ],
+   "context": [
+    "lib/application.js:336-349",
+    "lib/application.js:90-141",
+    "lib/application.js:385-403",
+    "lib/application.js:351-383",
+    "lib/application.js:190-244"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "A sub-app mounted with `app.use` inherits settings from its parent by copying the parent's settings to the sub-app's settings object. This is done in the `onmount` event handler, which is triggered when the sub-app is mounted on a parent app. The sub-app's settings object is then updated to include the parent's settings, and the `trustProxyDefaultSymbol` is set to `false` to indicate that the sub-app is not inheriting the parent's trust proxy settings.",
+   "citations": [
+    "lib/application.js:90-141"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.162,
+    "context_s": 0.0,
+    "retrieve_s": 0.162,
+    "generate_s": 35.071,
+    "total_s": 35.233,
+    "prompt_tokens": 1320
+   },
+   "signals": {
+    "dense_top": 0.6926,
+    "dense_top_source": 0.6825,
+    "bm25_top": 20.1859,
+    "bm25_top_source": 20.1859
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "A sub-app mounted with `app.use` inherits settings from its parent.",
+     "citations": [
+      "lib/application.js:90-141"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "The `onmount` event handler is triggered when a sub-app is mounted on a parent app.",
+     "citations": [
+      "lib/application.js:90-141"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "The sub-app's settings object is updated to include the parent's settings.",
+     "citations": [
+      "lib/application.js:90-141"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "The `trustProxyDefaultSymbol` is set to `false` to indicate that the sub-app is not inheriting the parent's trust proxy settings.",
+     "citations": [
+      "lib/application.js:90-141"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": [
+     true,
+     true,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "id": "express-023",
+   "repo": "express",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "lib/request.js:297-315"
+   ],
+   "retrieved": [
+    "lib/request.js:357-366",
+    "lib/request.js:297-315",
+    "lib/request.js:330-343",
+    "lib/request.js:283-295",
+    "test/req.protocol.js:56-113",
+    "test/req.protocol.js:6-65",
+    "examples/auth/index.js:30-39",
+    "test/req.host.js:56-115",
+    "test/req.hostname.js:56-115",
+    "test/req.ip.js:6-65"
+   ],
+   "scores": [
+    0.0281,
+    0.0266,
+    0.0237,
+    0.0164,
+    0.0161,
+    0.016,
+    0.0152,
+    0.0147,
+    0.0144,
+    0.0141
+   ],
+   "context": [
+    "lib/request.js:357-366",
+    "lib/request.js:297-315",
+    "lib/request.js:330-343",
+    "lib/request.js:283-295",
+    "test/req.protocol.js:56-113"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "req.protocol returns 'https' if the socket is encrypted and 'http' otherwise. If 'trust proxy' is enabled, it checks the 'X-Forwarded-Proto' header to determine the protocol. If 'trust proxy' is set to a number, it checks the 'X-Forwarded-Proto' header up to that number of hops.",
+   "citations": [
+    "lib/request.js:283-295"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.134,
+    "context_s": 0.0,
+    "retrieve_s": 0.134,
+    "generate_s": 28.115,
+    "total_s": 28.249,
+    "prompt_tokens": 998
+   },
+   "signals": {
+    "dense_top": 0.7576,
+    "dense_top_source": 0.7279,
+    "bm25_top": 25.1178,
+    "bm25_top_source": 25.1178
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "req.protocol returns 'https' if the socket is encrypted",
+     "citations": [
+      "lib/request.js:283-295"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "req.protocol returns 'http' otherwise",
+     "citations": [
+      "lib/request.js:283-295"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "If 'trust proxy' is enabled, it checks the 'X-Forwarded-Proto' header",
+     "citations": [
+      "lib/request.js:283-295"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "If 'trust proxy' is set to a number, it checks the 'X-Forwarded-Proto' header up to that number of hops",
+     "citations": [
+      "lib/request.js:283-295"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     false,
+     false
+    ],
+    "claims": [
+     true,
+     true,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "id": "express-024",
+   "repo": "express",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "lib/response.js:126-222"
+   ],
+   "retrieved": [
+    "lib/response.js:176-222",
+    "lib/response.js:113-124",
+    "lib/response.js:516-572",
+    "History.md:1111-1150",
+    "lib/response.js:334-373",
+    "test/res.send.js:212-271",
+    "test/app.head.js:7-45",
+    "examples/web-service/index.js:93-117",
+    "lib/response.js:801-813",
+    "lib/response.js:126-185"
+   ],
+   "scores": [
+    0.0302,
+    0.0213,
+    0.0183,
+    0.0155,
+    0.0145,
+    0.0143,
+    0.0143,
+    0.0143,
+    0.0141,
+    0.0137
+   ],
+   "context": [
+    "lib/response.js:176-222",
+    "lib/response.js:113-124",
+    "lib/response.js:516-572",
+    "History.md:1111-1150",
+    "lib/response.js:334-373"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "res.send treats HEAD requests by skipping the body and ending the response. For 204 or 205 responses, it sets the Content-Length to 0, removes the Transfer-Encoding header, and ends the response without sending any body.",
+   "citations": [
+    "lib/response.js:176-222"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.154,
+    "context_s": 0.0,
+    "retrieve_s": 0.155,
+    "generate_s": 42.08,
+    "total_s": 42.235,
+    "prompt_tokens": 1805
+   },
+   "signals": {
+    "dense_top": 0.6493,
+    "dense_top_source": 0.644,
+    "bm25_top": 9.2724,
+    "bm25_top_source": 7.951
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "res.send skips the body for HEAD requests",
+     "citations": [
+      "lib/response.js:176-222"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "res.send sets Content-Length to 0 for 204 responses",
+     "citations": [
+      "lib/response.js:176-222"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "res.send removes Transfer-Encoding header for 204 responses",
+     "citations": [
+      "lib/response.js:176-222"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "res.send ends response without body for 204 responses",
+     "citations": [
+      "lib/response.js:176-222"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "res.send sets Content-Length to 0 for 205 responses",
+     "citations": [
+      "lib/response.js:176-222"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "res.send removes Transfer-Encoding header for 205 responses",
+     "citations": [
+      "lib/response.js:176-222"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "res.send ends response without body for 205 responses",
+     "citations": [
+      "lib/response.js:176-222"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     true,
+     false
+    ],
+    "claims": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "id": "express-027",
+   "repo": "express",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "lib/application.js:351-383",
+    "lib/utils.js:130-152",
+    "lib/response.js:126-222"
+   ],
+   "retrieved": [
+    "lib/application.js:351-383",
+    "History.md:2551-2590",
+    "History.md:1621-1660",
+    "History.md:2521-2560",
+    "lib/application.js:336-349",
+    "lib/utils.js:130-160",
+    "test/res.send.js:462-521",
+    "lib/application.js:260-292",
+    "lib/utils.js:1-59",
+    "examples/session/redis.js:27-39"
+   ],
+   "scores": [
+    0.025,
+    0.0161,
+    0.0156,
+    0.0155,
+    0.0152,
+    0.0152,
+    0.015,
+    0.0149,
+    0.0147,
+    0.0145
+   ],
+   "context": [
+    "lib/application.js:351-383",
+    "History.md:2551-2590",
+    "History.md:1621-1660",
+    "History.md:2521-2560",
+    "lib/application.js:336-349"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "When you call `app.set('etag', 'strong')`, the following happens internally in the `app.set` function in `lib/application.js`:\n\n1. The function checks if the `setting` is 'etag'.\n2. It then sets the `etag` setting to 'strong' in the `this.settings` object.\n3. The function triggers a switch statement that checks the `setting`.\n4. Since the `setting` is 'etag', it executes the case for 'etag'.\n5. It sets the `etag fn` to the result of `compileETag(val)`, where `val` is 'strong'.\n6. The `compileETag` function is called with 'strong' as an argument, which returns a function that generates a strong ETag based on the body and encoding.\n7. The `etag fn` is then set as the `etag fn` in the `this.settings` object.\n8. The function returns `this` to allow chaining.",
+   "citations": [
+    "lib/application.js:351-383"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.137,
+    "context_s": 0.0,
+    "retrieve_s": 0.137,
+    "generate_s": 51.574,
+    "total_s": 51.711,
+    "prompt_tokens": 1722
+   },
+   "signals": {
+    "dense_top": 0.7512,
+    "dense_top_source": 0.6843,
+    "bm25_top": 11.6366,
+    "bm25_top_source": 9.0576
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "When `app.set('etag', 'strong')` is called, the `etag` setting is set to 'strong'.",
+     "citations": [
+      "lib/application.js:351-383"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "The `etag fn` is set to the result of `compileETag(val)`, where `val` is 'strong'.",
+     "citations": [
+      "lib/application.js:351-383"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "The `compileETag` function is called with 'strong' as an argument, which returns a function that generates a strong ETag based on the body and encoding.",
+     "citations": [
+      "lib/application.js:351-383"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "The `etag fn` is then set as the `etag fn` in the `this.settings` object.",
+     "citations": [
+      "lib/application.js:351-383"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": [
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "id": "express-028",
+   "repo": "express",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "lib/application.js:351-383",
+    "lib/utils.js:162-184",
+    "lib/utils.js:267-271",
+    "lib/request.js:230-241"
+   ],
+   "retrieved": [
+    "lib/request.js:230-241",
+    "lib/application.js:351-383",
+    "lib/request.js:220-228",
+    "lib/utils.js:162-192",
+    "test/req.query.js:7-66",
+    "test/req.query.js:94-106",
+    "test/req.query.js:57-92",
+    "lib/utils.js:249-271",
+    "History.md:1771-1810",
+    "lib/application.js:336-349"
+   ],
+   "scores": [
+    0.0299,
+    0.0274,
+    0.0272,
+    0.0159,
+    0.0157,
+    0.0154,
+    0.0152,
+    0.0152,
+    0.015,
+    0.0143
+   ],
+   "context": [
+    "lib/request.js:230-241",
+    "lib/application.js:351-383",
+    "lib/request.js:220-228",
+    "lib/utils.js:162-192",
+    "test/req.query.js:7-66"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "app.set('query parser', 'extended') changes req.query to parse complex keys and parameters with dots.",
+   "citations": [
+    "lib/application.js:351-383",
+    "lib/request.js:220-228",
+    "lib/utils.js:162-192"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.105,
+    "context_s": 0.0,
+    "retrieve_s": 0.108,
+    "generate_s": 24.973,
+    "total_s": 25.081,
+    "prompt_tokens": 1219
+   },
+   "signals": {
+    "dense_top": 0.7832,
+    "dense_top_source": 0.7166,
+    "bm25_top": 16.3956,
+    "bm25_top_source": 15.7554
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "app.set('query parser', 'extended') sets the 'query parser' setting to 'extended'.",
+     "citations": [
+      "lib/application.js:351-383"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "When 'query parser' is 'extended', req.query parses complex keys.",
+     "citations": [
+      "lib/request.js:220-228",
+      "lib/utils.js:162-192"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "When 'query parser' is 'extended', req.query parses parameters with dots.",
+     "citations": [
+      "lib/request.js:220-228",
+      "lib/utils.js:162-192"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     false,
+     true
+    ],
+    "claims": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "id": "express-032",
+   "repo": "express",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "lib/application.js:152-178",
+    "lib/application.js:615-618"
+   ],
+   "retrieved": [
+    "examples/error/index.js:44-53",
+    "examples/mvc/lib/boot.js:61-83",
+    "lib/application.js:143-150",
+    "examples/error/index.js:20-32",
+    "examples/error-pages/index.js:53-61",
+    "examples/error-pages/index.js:1-39",
+    "test/Route.js:209-268",
+    "test/Route.js:259-274",
+    "test/app.routes.error.js:7-62",
+    "test/app.router.js:911-970"
+   ],
+   "scores": [
+    0.0307,
+    0.0283,
+    0.0267,
+    0.0251,
+    0.0205,
+    0.0199,
+    0.0156,
+    0.0156,
+    0.0137,
+    0.0135
+   ],
+   "context": [
+    "examples/error/index.js:44-53",
+    "examples/mvc/lib/boot.js:61-83",
+    "lib/application.js:143-150",
+    "examples/error/index.js:20-32",
+    "examples/error-pages/index.js:53-61"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "The application responds with a 500 'Internal Server Error' status and sends the message 'Internal Server Error'.",
+   "citations": [
+    "examples/error/index.js:20-32"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.169,
+    "context_s": 0.0,
+    "retrieve_s": 0.172,
+    "generate_s": 12.707,
+    "total_s": 12.879,
+    "prompt_tokens": 746
+   },
+   "signals": {
+    "dense_top": 0.7393,
+    "dense_top_source": 0.7393,
+    "bm25_top": 15.6233,
+    "bm25_top_source": 12.7496
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "When a route handler throws an error and no error handler is registered, the application responds with a 500 status and sends 'Internal Server Error'.",
+     "citations": [
+      "examples/error/index.js:20-32"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": [
+     true
+    ]
+   }
+  },
+  {
+   "id": "express-036",
+   "repo": "express",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "lib/request.js:407-416",
+    "lib/request.js:433-442",
+    "History.md:2851-2890",
+    "lib/express.js:1-34",
+    "History.md:2881-2920",
+    "examples/multi-router/index.js:1-18",
+    "examples/vhost/index.js:42-53",
+    "examples/ejs/index.js:1-43",
+    "History.md:1741-1780",
+    "lib/application.js:260-292"
+   ],
+   "scores": [
+    0.022,
+    0.0214,
+    0.0161,
+    0.0156,
+    0.0155,
+    0.0147,
+    0.0143,
+    0.0137,
+    0.0132,
+    0.013
+   ],
+   "context": [
+    "lib/request.js:407-416",
+    "lib/request.js:433-442",
+    "History.md:2851-2890",
+    "lib/express.js:1-34",
+    "History.md:2881-2920"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "Express sets CORS headers for cross-origin requests by default when the `cors` middleware is used.",
+   "citations": [
+    "lib/express.js:1-34"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.083,
+    "context_s": 0.0,
+    "retrieve_s": 0.083,
+    "generate_s": 16.339,
+    "total_s": 16.422,
+    "prompt_tokens": 1140
+   },
+   "signals": {
+    "dense_top": 0.6758,
+    "dense_top_source": 0.6585,
+    "bm25_top": 7.3477,
+    "bm25_top_source": 3.8417
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "Express sets CORS headers for cross-origin requests by default when the `cors` middleware is used.",
+     "citations": [
+      "lib/express.js:1-34"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": null,
+    "claims": [
+     true
+    ]
+   }
+  },
+  {
+   "id": "express-038",
+   "repo": "express",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "examples/route-middleware/index.js:1-23",
+    "examples/route-separation/index.js:1-55",
+    "examples/route-separation/user.js:14-38",
+    "examples/route-middleware/index.js:36-48",
+    "test/req.route.js:1-28",
+    "examples/auth/index.js:60-73",
+    "test/app.router.js:161-220",
+    "test/app.router.js:711-770",
+    "examples/multi-router/controllers/api_v2.js:1-15",
+    "examples/mvc/controllers/user/index.js:11-41"
+   ],
+   "scores": [
+    0.029,
+    0.0277,
+    0.0223,
+    0.022,
+    0.0163,
+    0.0161,
+    0.0156,
+    0.0143,
+    0.0141,
+    0.0139
+   ],
+   "context": [
+    "examples/route-middleware/index.js:1-23",
+    "examples/route-separation/index.js:1-55",
+    "examples/route-separation/user.js:14-38",
+    "examples/route-middleware/index.js:36-48",
+    "test/req.route.js:1-28"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "Express uses regular expressions to match request paths against route patterns. In the case of /users/:id, the colon (:) before id indicates that it is a parameter that can be dynamically replaced with a value when the route is matched.",
+   "citations": [
+    "examples/route-middleware/index.js:1-23"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.09,
+    "context_s": 0.0,
+    "retrieve_s": 0.092,
+    "generate_s": 27.674,
+    "total_s": 27.766,
+    "prompt_tokens": 1259
+   },
+   "signals": {
+    "dense_top": 0.7081,
+    "dense_top_source": 0.6886,
+    "bm25_top": 15.6306,
+    "bm25_top_source": 13.0497
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "Express uses regular expressions to match request paths against route patterns.",
+     "citations": [
+      "examples/route-middleware/index.js:1-23"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "In the case of /users/:id, the colon (:) before id indicates that it is a parameter that can be dynamically replaced with a value when the route is matched.",
+     "citations": [
+      "examples/route-middleware/index.js:1-23"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": null,
+    "claims": [
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "id": "express-040",
+   "repo": "express",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    ".github/workflows/scorecard.yml:31-70",
+    ".github/workflows/scorecard.yml:1-40",
+    "lib/express.js:1-34",
+    "package.json:1-40",
+    "Readme.md:91-130",
+    "lib/application.js:1-57",
+    "lib/request.js:488-511",
+    "examples/route-middleware/index.js:1-23",
+    "package.json:61-99",
+    "lib/response.js:65-77"
+   ],
+   "scores": [
+    0.0318,
+    0.0252,
+    0.0159,
+    0.0154,
+    0.0139,
+    0.0135,
+    0.0133,
+    0.0132,
+    0.013,
+    0.0128
+   ],
+   "context": [
+    ".github/workflows/scorecard.yml:31-70",
+    ".github/workflows/scorecard.yml:1-40",
+    "lib/express.js:1-34",
+    "package.json:1-40",
+    "Readme.md:91-130"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "Express does not generate or check CSRF tokens by default. CSRF protection is typically handled by middleware like `csurf` or `express-session` in combination with a CSRF token stored in the session.",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "search_s": 0.11,
+    "context_s": 0.0,
+    "retrieve_s": 0.113,
+    "generate_s": 29.124,
+    "total_s": 29.237,
+    "prompt_tokens": 1973
+   },
+   "signals": {
+    "dense_top": 0.6935,
+    "dense_top_source": 0.6715,
+    "bm25_top": 9.2031,
+    "bm25_top_source": 8.3582
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "CSRF protection is typically handled by middleware like `csurf` or `express-session`.",
+     "citations": [
+      "package.json:1-40"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": null,
+    "claims": null
+   }
+  },
+  {
+   "id": "flask-001",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/sansio/app.py:823-846"
+   ],
+   "retrieved": [
+    "src/flask/app.py:811-862",
+    "src/flask/sansio/app.py:823-846",
+    "src/flask/app.py:744-777",
+    "src/flask/app.py:779-809",
+    "src/flask/sansio/scaffold.py:597-639",
+    "src/flask/sansio/scaffold.py:641-654",
+    "src/flask/app.py:864-877",
+    "src/flask/sansio/blueprints.py:595-610",
+    "src/flask/app.py:922-951",
+    "docs/errorhandling.rst:151-190"
+   ],
+   "scores": [
+    0.0301,
+    0.0292,
+    0.0286,
+    0.0283,
+    0.028,
+    0.0271,
+    0.026,
+    0.0233,
+    0.022,
+    0.0164
+   ],
+   "context": [
+    "src/flask/app.py:811-862",
+    "src/flask/sansio/app.py:823-846",
+    "src/flask/app.py:744-777",
+    "src/flask/app.py:779-809",
+    "src/flask/sansio/scaffold.py:597-639"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "Flask decides which registered error handler to use for an exception by first checking if there is a handler registered for the specific code of the exception. If not, it checks if there is a handler registered for the exception class itself. If neither is found, it checks if there is a handler registered for the base `HTTPException` class. If all these checks fail, it returns the exception as is.",
+   "citations": [
+    "src/flask/app.py:811-862"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.505,
+    "context_s": 0.0,
+    "retrieve_s": 0.506,
+    "generate_s": 41.16,
+    "total_s": 41.666,
+    "prompt_tokens": 1858
+   },
+   "signals": {
+    "dense_top": 0.8214,
+    "dense_top_source": 0.793,
+    "bm25_top": 15.2755,
+    "bm25_top_source": 13.7331
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "Flask checks for a handler registered for the specific code of the exception first.",
+     "citations": [
+      "src/flask/app.py:811-862"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "If no handler is found for the specific code, Flask checks for a handler registered for the exception class itself.",
+     "citations": [
+      "src/flask/app.py:811-862"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "If no handler is found for the exception class, Flask checks for a handler registered for the base `HTTPException` class.",
+     "citations": [
+      "src/flask/app.py:811-862"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "If no handler is found for the base `HTTPException` class, Flask returns the exception as is.",
+     "citations": [
+      "src/flask/app.py:811-862"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     null,
+     null,
+     null
+    ],
+    "claims": [
+     true,
+     true,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "id": "flask-003",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/app.py:1479-1527",
+    "src/flask/app.py:1529-1536"
+   ],
+   "retrieved": [
+    "src/flask/app.py:1529-1536",
+    "src/flask/app.py:1407-1421",
+    "src/flask/app.py:1479-1527",
+    "src/flask/logging.py:15-28",
+    "src/flask/app.py:1423-1477",
+    "src/flask/cli.py:1-38",
+    "docs/lifecycle.rst:91-130",
+    "docs/lifecycle.rst:61-100",
+    "src/flask/cli.py:600-615",
+    "src/flask/sansio/app.py:60-119"
+   ],
+   "scores": [
+    0.0301,
+    0.0265,
+    0.0254,
+    0.0243,
+    0.0212,
+    0.0194,
+    0.0157,
+    0.0156,
+    0.0154,
+    0.0154
+   ],
+   "context": [
+    "src/flask/app.py:1529-1536",
+    "src/flask/app.py:1407-1421",
+    "src/flask/app.py:1479-1527",
+    "src/flask/logging.py:15-28",
+    "src/flask/app.py:1423-1477"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "Flask.wsgi_app",
+   "citations": [
+    "src/flask/app.py:1479-1527"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.139,
+    "context_s": 0.0,
+    "retrieve_s": 0.139,
+    "generate_s": 19.978,
+    "total_s": 20.117,
+    "prompt_tokens": 1580
+   },
+   "signals": {
+    "dense_top": 0.7707,
+    "dense_top_source": 0.7707,
+    "bm25_top": 15.7128,
+    "bm25_top_source": 11.3017
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "Flask.wsgi_app is the actual WSGI application.",
+     "citations": [
+      "src/flask/app.py:1479-1527"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": [
+     true
+    ]
+   }
+  },
+  {
+   "id": "flask-005",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/config.py:126-185"
+   ],
+   "retrieved": [
+    "src/flask/config.py:126-185",
+    "src/flask/config.py:94-124",
+    "src/flask/app.py:596-655",
+    "src/flask/config.py:51-92",
+    "src/flask/cli.py:531-561",
+    "src/flask/cli.py:515-528",
+    "src/flask/cli.py:1118-1135",
+    "src/flask/cli.py:706-765",
+    "src/flask/app.py:385-423",
+    "docs/config.rst:511-550"
+   ],
+   "scores": [
+    0.0315,
+    0.0301,
+    0.028,
+    0.0278,
+    0.027,
+    0.0258,
+    0.0246,
+    0.0229,
+    0.0196,
+    0.0163
+   ],
+   "context": [
+    "src/flask/config.py:126-185",
+    "src/flask/config.py:94-124",
+    "src/flask/app.py:596-655",
+    "src/flask/config.py:51-92",
+    "src/flask/cli.py:531-561"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "Flask loads FLASK_-prefixed environment variables into the config in the `from_prefixed_env` method of the `Config` class.",
+   "citations": [
+    "src/flask/config.py:126-185"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.119,
+    "context_s": 0.0,
+    "retrieve_s": 0.12,
+    "generate_s": 28.618,
+    "total_s": 28.738,
+    "prompt_tokens": 2169
+   },
+   "signals": {
+    "dense_top": 0.8115,
+    "dense_top_source": 0.7729,
+    "bm25_top": 20.0339,
+    "bm25_top_source": 16.4784
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "Flask loads FLASK_-prefixed environment variables into the config.",
+     "citations": [
+      "src/flask/config.py:126-185"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     false,
+     null
+    ],
+    "claims": [
+     true
+    ]
+   }
+  },
+  {
+   "id": "flask-006",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/cli.py:41-91"
+   ],
+   "retrieved": [
+    "src/flask/cli.py:170-197",
+    "src/flask/cli.py:41-91",
+    "src/flask/cli.py:120-179",
+    "src/flask/cli.py:241-264",
+    "src/flask/app.py:546-605",
+    "src/flask/cli.py:440-465",
+    "src/flask/cli.py:1118-1135",
+    "src/flask/sansio/app.py:510-521",
+    "src/flask/app.py:82-141",
+    "docs/patterns/packages.rst:61-100"
+   ],
+   "scores": [
+    0.0323,
+    0.0318,
+    0.0306,
+    0.0272,
+    0.0252,
+    0.0247,
+    0.0222,
+    0.0215,
+    0.0159,
+    0.0158
+   ],
+   "context": [
+    "src/flask/cli.py:170-197",
+    "src/flask/cli.py:41-91",
+    "src/flask/cli.py:120-179",
+    "src/flask/cli.py:241-264",
+    "src/flask/app.py:546-605"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "It uses the `find_best_app` function to find the best possible application in the module.",
+   "citations": [
+    "src/flask/cli.py:241-264"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.123,
+    "context_s": 0.0,
+    "retrieve_s": 0.124,
+    "generate_s": 28.296,
+    "total_s": 28.42,
+    "prompt_tokens": 2244
+   },
+   "signals": {
+    "dense_top": 0.779,
+    "dense_top_source": 0.779,
+    "bm25_top": 16.8331,
+    "bm25_top_source": 16.8331
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "The `flask run` function uses the `find_best_app` function to find the best possible application in the module.",
+     "citations": [
+      "src/flask/cli.py:241-264"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "claims": [
+     true
+    ]
+   }
+  },
+  {
+   "id": "flask-007",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/helpers.py:318-349"
+   ],
+   "retrieved": [
+    "src/flask/helpers.py:318-349",
+    "src/flask/helpers.py:352-391",
+    "examples/tutorial/flaskr/templates/base.html:1-24",
+    "src/flask/signals.py:1-17",
+    "tests/test_signals.py:139-160",
+    "docs/patterns/flashing.rst:91-130",
+    "docs/patterns/flashing.rst:121-148",
+    "docs/tutorial/templates.rst:61-100",
+    "src/flask/__init__.py:1-43",
+    "tests/test_basic.py:628-687"
+   ],
+   "scores": [
+    0.0323,
+    0.0281,
+    0.0277,
+    0.0249,
+    0.016,
+    0.016,
+    0.0158,
+    0.0149,
+    0.0149,
+    0.0148
+   ],
+   "context": [
+    "src/flask/helpers.py:318-349",
+    "src/flask/helpers.py:352-391",
+    "examples/tutorial/flaskr/templates/base.html:1-24",
+    "src/flask/signals.py:1-17",
+    "tests/test_signals.py:139-160"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "flash() is implemented in `flask/helpers.py` at lines 318-349. Flashed messages are stored in the session under the key `_flashes`.",
+   "citations": [
+    "src/flask/helpers.py:318-349"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.147,
+    "context_s": 0.0,
+    "retrieve_s": 0.147,
+    "generate_s": 32.699,
+    "total_s": 32.846,
+    "prompt_tokens": 1525
+   },
+   "signals": {
+    "dense_top": 0.7509,
+    "dense_top_source": 0.7509,
+    "bm25_top": 17.2646,
+    "bm25_top_source": 16.2144
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "flash() is implemented in `flask/helpers.py` at lines 318-349.",
+     "citations": [
+      "src/flask/helpers.py:318-349"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "Flashed messages are stored in the session under the key `_flashes`.",
+     "citations": [
+      "src/flask/helpers.py:318-349"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     null,
+     null
+    ],
+    "claims": [
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "id": "flask-009",
+   "repo": "flask",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "src/flask/cli.py:706-771"
+   ],
+   "retrieved": [
+    "src/flask/cli.py:515-528",
+    "src/flask/cli.py:756-771",
+    "src/flask/cli.py:706-765",
+    "src/flask/cli.py:531-561",
+    "src/flask/app.py:596-655",
+    "src/flask/config.py:126-185",
+    "src/flask/cli.py:305-331",
+    "src/flask/cli.py:563-598",
+    "src/flask/app.py:546-605",
+    "src/flask/config.py:94-124"
+   ],
+   "scores": [
+    0.0323,
+    0.0323,
+    0.032,
+    0.0301,
+    0.0285,
+    0.0273,
+    0.0263,
+    0.0259,
+    0.0245,
+    0.0234
+   ],
+   "context": [
+    "src/flask/cli.py:515-528",
+    "src/flask/cli.py:756-771",
+    "src/flask/cli.py:706-765",
+    "src/flask/cli.py:531-561",
+    "src/flask/app.py:596-655"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": ".env files are loaded first, then .flaskenv files, and finally any environment variables set directly in the environment. If a key is already set in os.environ, it is not overwritten.",
+   "citations": [
+    "src/flask/cli.py:706-765"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.155,
+    "context_s": 0.0,
+    "retrieve_s": 0.156,
+    "generate_s": 30.181,
+    "total_s": 30.337,
+    "prompt_tokens": 1877
+   },
+   "signals": {
+    "dense_top": 0.8081,
+    "dense_top_source": 0.8081,
+    "bm25_top": 16.4855,
+    "bm25_top_source": 16.4855
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": ".env files are loaded first",
+     "citations": [
+      "src/flask/cli.py:706-765"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": ".flaskenv files are loaded next",
+     "citations": [
+      "src/flask/cli.py:706-765"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "Environment variables set directly in the environment take highest precedence",
+     "citations": [
+      "src/flask/cli.py:706-765"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "If a key is already set in os.environ, it is not overwritten",
+     "citations": [
+      "src/flask/cli.py:706-765"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     true,
+     false
+    ],
+    "claims": [
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "id": "flask-017",
+   "repo": "flask",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "src/flask/app.py:1298-1324"
+   ],
+   "retrieved": [
+    "src/flask/sansio/scaffold.py:486-505",
+    "src/flask/app.py:1298-1324",
+    "src/flask/ctx.py:309-335",
+    "src/flask/sansio/blueprints.py:563-571",
+    "src/flask/ctx.py:117-152",
+    "src/flask/sansio/scaffold.py:558-581",
+    "src/flask/sansio/scaffold.py:507-539",
+    "src/flask/sansio/scaffold.py:125-184",
+    "tests/test_basic.py:850-885",
+    "tests/test_basic.py:709-731"
+   ],
+   "scores": [
+    0.0323,
+    0.0308,
+    0.0301,
+    0.0297,
+    0.0266,
+    0.0233,
+    0.0229,
+    0.022,
+    0.0161,
+    0.0145
+   ],
+   "context": [
+    "src/flask/sansio/scaffold.py:486-505",
+    "src/flask/app.py:1298-1324",
+    "src/flask/ctx.py:309-335",
+    "src/flask/sansio/blueprints.py:563-571",
+    "src/flask/ctx.py:117-152"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "After_request functions are called in reverse order of registration.",
+   "citations": [
+    "src/flask/sansio/scaffold.py:486-505"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.094,
+    "context_s": 0.0,
+    "retrieve_s": 0.096,
+    "generate_s": 14.906,
+    "total_s": 15.002,
+    "prompt_tokens": 1352
+   },
+   "signals": {
+    "dense_top": 0.7729,
+    "dense_top_source": 0.7729,
+    "bm25_top": 20.7411,
+    "bm25_top_source": 18.9667
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "After_request functions are called in reverse order of registration.",
+     "citations": [
+      "src/flask/sansio/scaffold.py:486-505"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "claims": [
+     true
+    ]
+   }
+  },
+  {
+   "id": "flask-018",
+   "repo": "flask",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "src/flask/app.py:811-862"
+   ],
+   "retrieved": [
+    "src/flask/sansio/app.py:549-567",
+    "src/flask/app.py:811-862",
+    "src/flask/app.py:546-605",
+    "src/flask/app.py:779-809",
+    "src/flask/helpers.py:1-33",
+    "src/flask/cli.py:468-490",
+    "docs/config.rst:61-100",
+    "docs/debugging.rst:61-99",
+    "docs/debugging.rst:31-70",
+    "docs/reqcontext.rst:151-190"
+   ],
+   "scores": [
+    0.0315,
+    0.0299,
+    0.0274,
+    0.0247,
+    0.0223,
+    0.0208,
+    0.0164,
+    0.0158,
+    0.0156,
+    0.0143
+   ],
+   "context": [
+    "src/flask/sansio/app.py:549-567",
+    "src/flask/app.py:811-862",
+    "src/flask/app.py:546-605",
+    "src/flask/app.py:779-809",
+    "src/flask/helpers.py:1-33"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "In production, Flask logs the exception and returns a generic 500 Internal Server Error response. In debug mode, it re-raises the exception so the debugger can display it. In testing mode, it also re-raises the exception.",
+   "citations": [
+    "src/flask/app.py:811-862"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.066,
+    "context_s": 0.0,
+    "retrieve_s": 0.068,
+    "generate_s": 29.722,
+    "total_s": 29.79,
+    "prompt_tokens": 2074
+   },
+   "signals": {
+    "dense_top": 0.7627,
+    "dense_top_source": 0.7466,
+    "bm25_top": 23.2309,
+    "bm25_top_source": 20.4492
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "In production, Flask logs the exception and returns a generic 500 Internal Server Error response.",
+     "citations": [
+      "src/flask/app.py:811-862"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "In debug mode, Flask re-raises the exception so the debugger can display it.",
+     "citations": [
+      "src/flask/app.py:811-862"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "In testing mode, Flask also re-raises the exception.",
+     "citations": [
+      "src/flask/app.py:811-862"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "claims": [
+     true,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "id": "flask-021",
+   "repo": "flask",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "src/flask/app.py:879-902",
+    "src/flask/app.py:953-964"
+   ],
+   "retrieved": [
+    "src/flask/app.py:879-902",
+    "src/flask/app.py:953-964",
+    "src/flask/ctx.py:287-307",
+    "src/flask/sansio/scaffold.py:417-433",
+    "src/flask/sansio/scaffold.py:335-365",
+    ".github/workflows/lock.yaml:1-24",
+    "src/flask/app.py:1298-1324",
+    "src/flask/sansio/blueprints.py:87-116",
+    "src/flask/sansio/scaffold.py:367-426",
+    "src/flask/json/provider.py:89-105"
+   ],
+   "scores": [
+    0.0308,
+    0.0282,
+    0.022,
+    0.0164,
+    0.0152,
+    0.0149,
+    0.0147,
+    0.0147,
+    0.0145,
+    0.0141
+   ],
+   "context": [
+    "src/flask/app.py:879-902",
+    "src/flask/app.py:953-964",
+    "src/flask/ctx.py:287-307",
+    "src/flask/sansio/scaffold.py:417-433",
+    "src/flask/sansio/scaffold.py:335-365"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "Flask responds to OPTIONS requests automatically by checking if the `provide_automatic_options` attribute is set on the rule and if the request method is `OPTIONS`. If both conditions are met, it calls the `make_default_options_response` method to create and return the default `OPTIONS` response.",
+   "citations": [
+    "src/flask/sansio/scaffold.py:417-433"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.1,
+    "context_s": 0.0,
+    "retrieve_s": 0.101,
+    "generate_s": 22.594,
+    "total_s": 22.696,
+    "prompt_tokens": 1322
+   },
+   "signals": {
+    "dense_top": 0.8167,
+    "dense_top_source": 0.8167,
+    "bm25_top": 13.7088,
+    "bm25_top_source": 13.7088
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "Flask checks if the `provide_automatic_options` attribute is set on the rule.",
+     "citations": [
+      "src/flask/sansio/scaffold.py:417-433"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "Flask checks if the request method is `OPTIONS`.",
+     "citations": [
+      "src/flask/sansio/scaffold.py:417-433"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "If both conditions are met, Flask calls the `make_default_options_response` method.",
+     "citations": [
+      "src/flask/sansio/scaffold.py:417-433"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     false,
+     false
+    ],
+    "claims": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "id": "flask-022",
+   "repo": "flask",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "src/flask/wrappers.py:212-219"
+   ],
+   "retrieved": [
+    "src/flask/wrappers.py:212-219",
+    "src/flask/wrappers.py:18-57",
+    "tests/test_json.py:14-45",
+    "docs/testing.rst:151-190",
+    "docs/errorhandling.rst:481-520",
+    "docs/errorhandling.rst:451-490",
+    "CHANGES.rst:991-1030",
+    "CHANGES.rst:901-940",
+    "docs/patterns/javascript.rst:241-261",
+    "tests/test_testing.py:252-268"
+   ],
+   "scores": [
+    0.0262,
+    0.0253,
+    0.016,
+    0.015,
+    0.0142,
+    0.0142,
+    0.0141,
+    0.0138,
+    0.0138,
+    0.0132
+   ],
+   "context": [
+    "src/flask/wrappers.py:212-219",
+    "src/flask/wrappers.py:18-57",
+    "tests/test_json.py:14-45",
+    "docs/testing.rst:151-190",
+    "docs/errorhandling.rst:481-520"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "When a request contains invalid JSON, the `on_json_loading_failed` method in `flask/wrappers.py` is called. If the request is in debug mode, it raises the exception; otherwise, it raises a `BadRequest` exception.",
+   "citations": [
+    "src/flask/wrappers.py:212-219"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.075,
+    "context_s": 0.0,
+    "retrieve_s": 0.076,
+    "generate_s": 23.598,
+    "total_s": 23.674,
+    "prompt_tokens": 1524
+   },
+   "signals": {
+    "dense_top": 0.7664,
+    "dense_top_source": 0.7535,
+    "bm25_top": 10.1441,
+    "bm25_top_source": 7.3221
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "When a request contains invalid JSON, the `on_json_loading_failed` method is called.",
+     "citations": [
+      "src/flask/wrappers.py:212-219"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "If the request is in debug mode, it raises the exception.",
+     "citations": [
+      "src/flask/wrappers.py:212-219"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "Otherwise, it raises a `BadRequest` exception.",
+     "citations": [
+      "src/flask/wrappers.py:212-219"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     null
+    ],
+    "claims": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "id": "flask-025",
+   "repo": "flask",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "src/flask/app.py:1479-1527",
+    "src/flask/ctx.py:377-404",
+    "src/flask/app.py:904-920",
+    "src/flask/app.py:879-902"
+   ],
+   "retrieved": [
+    "src/flask/views.py:1-13",
+    "src/flask/app.py:1529-1536",
+    "src/flask/app.py:1423-1477",
+    "docs/lifecycle.rst:91-130",
+    "src/flask/app.py:1479-1527",
+    "docs/lifecycle.rst:61-100",
+    "src/flask/logging.py:15-28",
+    "docs/lifecycle.rst:31-70",
+    "examples/tutorial/flaskr/auth.py:19-29",
+    "docs/deploying/mod_wsgi.rst:61-94"
+   ],
+   "scores": [
+    0.0266,
+    0.0255,
+    0.0244,
+    0.0154,
+    0.0152,
+    0.015,
+    0.0145,
+    0.0135,
+    0.0133,
+    0.0132
+   ],
+   "context": [
+    "src/flask/views.py:1-13",
+    "src/flask/app.py:1529-1536",
+    "src/flask/app.py:1423-1477",
+    "docs/lifecycle.rst:91-130",
+    "src/flask/app.py:1479-1527"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "The request is handled by the WSGI server calling the Flask object, which calls `Flask.wsgi_app`. This method creates a `RequestContext` object, which converts the WSGI `environ` dict into a `Request` object and creates an `AppContext` object. The `AppContext` is pushed, making `current_app` and `g` available. The `RequestContext` is also pushed, making `request` and `session` available. The session is opened, and the URL is matched against the URL rules. If there is a match, the view function is called and the return value is passed back to the server.",
+   "citations": [
+    "docs/lifecycle.rst:91-130"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.101,
+    "context_s": 0.0,
+    "retrieve_s": 0.102,
+    "generate_s": 42.329,
+    "total_s": 42.431,
+    "prompt_tokens": 1932
+   },
+   "signals": {
+    "dense_top": 0.7412,
+    "dense_top_source": 0.7166,
+    "bm25_top": 12.121,
+    "bm25_top_source": 12.121
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "The WSGI server calls the Flask object, which calls `Flask.wsgi_app`.",
+     "citations": [
+      "docs/lifecycle.rst:91-130"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "The `RequestContext` object is created and pushed.",
+     "citations": [
+      "docs/lifecycle.rst:91-130"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "The `AppContext` object is created and pushed.",
+     "citations": [
+      "docs/lifecycle.rst:91-130"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "The `RequestContext` object is pushed, making `request` and `session` available.",
+     "citations": [
+      "docs/lifecycle.rst:91-130"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "The session is opened.",
+     "citations": [
+      "docs/lifecycle.rst:91-130"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "The URL is matched against the URL rules.",
+     "citations": [
+      "docs/lifecycle.rst:91-130"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "If there is a match, the view function is called.",
+     "citations": [
+      "docs/lifecycle.rst:91-130"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     null,
+     null,
+     null
+    ],
+    "claims": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "id": "flask-026",
+   "repo": "flask",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "src/flask/sansio/blueprints.py:273-377",
+    "src/flask/sansio/blueprints.py:87-116"
+   ],
+   "retrieved": [
+    "src/flask/sansio/blueprints.py:87-116",
+    "src/flask/sansio/app.py:569-602",
+    "src/flask/sansio/blueprints.py:41-85",
+    "src/flask/sansio/blueprints.py:120-172",
+    "src/flask/sansio/blueprints.py:323-377",
+    "src/flask/sansio/blueprints.py:412-441",
+    "src/flask/wrappers.py:161-178",
+    "src/flask/sansio/blueprints.py:273-332",
+    "docs/patterns/urlprocessors.rst:91-126",
+    "tests/test_blueprints.py:345-359"
+   ],
+   "scores": [
+    0.0325,
+    0.0295,
+    0.0286,
+    0.0284,
+    0.028,
+    0.0276,
+    0.0273,
+    0.0231,
+    0.0158,
+    0.0149
+   ],
+   "context": [
+    "src/flask/sansio/blueprints.py:87-116",
+    "src/flask/sansio/app.py:569-602",
+    "src/flask/sansio/blueprints.py:41-85",
+    "src/flask/sansio/blueprints.py:120-172",
+    "src/flask/sansio/blueprints.py:323-377"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "The url_prefix is prepended to all of the blueprint's URLs, to make them distinct from the rest of the app's routes.",
+   "citations": [
+    "src/flask/sansio/blueprints.py:120-172"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.095,
+    "context_s": 0.0,
+    "retrieve_s": 0.096,
+    "generate_s": 25.61,
+    "total_s": 25.706,
+    "prompt_tokens": 2239
+   },
+   "signals": {
+    "dense_top": 0.7957,
+    "dense_top_source": 0.7927,
+    "bm25_top": 21.1655,
+    "bm25_top_source": 21.1655
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "When a blueprint is registered with a url_prefix, the prefix is prepended to all of the blueprint's URLs.",
+     "citations": [
+      "src/flask/sansio/blueprints.py:120-172"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "claims": [
+     true
+    ]
+   }
+  },
+  {
+   "id": "flask-028",
+   "repo": "flask",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "src/flask/sansio/app.py:823-846",
+    "src/flask/wrappers.py:180-195"
+   ],
+   "retrieved": [
+    "src/flask/sansio/app.py:823-846",
+    "src/flask/sansio/blueprints.py:595-610",
+    "src/flask/sansio/app.py:569-602",
+    "src/flask/sansio/blueprints.py:120-172",
+    "src/flask/sansio/scaffold.py:597-639",
+    "src/flask/sansio/blueprints.py:273-332",
+    "src/flask/sansio/blueprints.py:213-221",
+    "src/flask/sansio/blueprints.py:41-85",
+    "src/flask/sansio/blueprints.py:255-271",
+    "src/flask/cli.py:706-765"
+   ],
+   "scores": [
+    0.0299,
+    0.0291,
+    0.0274,
+    0.0273,
+    0.027,
+    0.0256,
+    0.0239,
+    0.0216,
+    0.0213,
+    0.0159
+   ],
+   "context": [
+    "src/flask/sansio/app.py:823-846",
+    "src/flask/sansio/blueprints.py:595-610",
+    "src/flask/sansio/app.py:569-602",
+    "src/flask/sansio/blueprints.py:120-172",
+    "src/flask/sansio/scaffold.py:597-639"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "An error handler registered on a blueprint takes precedence over the app's handler when the blueprint has a `url_prefix` and the app's static route is not used.",
+   "citations": [
+    "src/flask/sansio/blueprints.py:120-172"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.091,
+    "context_s": 0.0,
+    "retrieve_s": 0.091,
+    "generate_s": 28.31,
+    "total_s": 28.401,
+    "prompt_tokens": 1890
+   },
+   "signals": {
+    "dense_top": 0.7819,
+    "dense_top_source": 0.7819,
+    "bm25_top": 21.9984,
+    "bm25_top_source": 16.1156
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "Blueprints have a `url_prefix` that can be used to make their routes distinct from the rest of the app's routes.",
+     "citations": [
+      "src/flask/sansio/blueprints.py:120-172"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "Blueprints have a static route that can be used to serve static files.",
+     "citations": [
+      "src/flask/sansio/blueprints.py:120-172"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "If a blueprint has a `url_prefix` and the app's static route is not used, the blueprint's static files won't be accessible.",
+     "citations": [
+      "src/flask/sansio/blueprints.py:120-172"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     true,
+     false
+    ],
+    "claims": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "id": "flask-033",
+   "repo": "flask",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "src/flask/wrappers.py:59-90",
+    "src/flask/wrappers.py:119-144",
+    "src/flask/wrappers.py:92-117",
+    "src/flask/ctx.py:287-307",
+    "docs/patterns/fileuploads.rst:121-160",
+    "CHANGES.rst:841-880",
+    "tests/test_request.py:25-54",
+    "src/flask/ctx.py:377-404",
+    "CHANGES.rst:31-70",
+    "docs/config.rst:301-340"
+   ],
+   "scores": [
+    0.0315,
+    0.0284,
+    0.0278,
+    0.0251,
+    0.0144,
+    0.0144,
+    0.0135,
+    0.0133,
+    0.0128,
+    0.0121
+   ],
+   "context": [
+    "src/flask/wrappers.py:59-90",
+    "src/flask/wrappers.py:119-144",
+    "src/flask/wrappers.py:92-117",
+    "src/flask/ctx.py:287-307",
+    "docs/patterns/fileuploads.rst:121-160"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "Flask does not have built-in rate-limiting for requests per client IP address. However, you can implement rate-limiting using third-party libraries like Flask-Limiter or Flask-Smorest.",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "search_s": 0.095,
+    "context_s": 0.0,
+    "retrieve_s": 0.097,
+    "generate_s": 20.834,
+    "total_s": 20.93,
+    "prompt_tokens": 1730
+   },
+   "signals": {
+    "dense_top": 0.7344,
+    "dense_top_source": 0.7208,
+    "bm25_top": 12.0381,
+    "bm25_top_source": 11.5805
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "Flask does not have built-in rate-limiting for requests per client IP address.",
+     "citations": [
+      "src/flask/wrappers.py:59-90"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": null,
+    "claims": null
+   }
+  },
+  {
+   "id": "flask-036",
+   "repo": "flask",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "examples/tutorial/flaskr/auth.py:19-29",
+    "examples/tutorial/flaskr/auth.py:84-116",
+    "examples/tutorial/flaskr/auth.py:46-81",
+    "src/flask/sansio/app.py:332-391",
+    "examples/tutorial/flaskr/templates/auth/login.html:1-15",
+    "src/flask/json/provider.py:19-47",
+    "examples/tutorial/flaskr/auth.py:32-43",
+    "examples/tutorial/tests/test_auth.py:1-21",
+    "src/flask/sansio/app.py:282-341",
+    "examples/tutorial/tests/test_blog.py:1-22"
+   ],
+   "scores": [
+    0.032,
+    0.0287,
+    0.024,
+    0.0226,
+    0.0222,
+    0.0212,
+    0.0161,
+    0.0147,
+    0.0147,
+    0.0144
+   ],
+   "context": [
+    "examples/tutorial/flaskr/auth.py:19-29",
+    "examples/tutorial/flaskr/auth.py:84-116",
+    "examples/tutorial/flaskr/auth.py:46-81",
+    "src/flask/sansio/app.py:332-391",
+    "examples/tutorial/flaskr/templates/auth/login.html:1-15"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "Flask's built-in login does not support OAuth providers.",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "search_s": 0.09,
+    "context_s": 0.0,
+    "retrieve_s": 0.09,
+    "generate_s": 16.597,
+    "total_s": 16.688,
+    "prompt_tokens": 1542
+   },
+   "signals": {
+    "dense_top": 0.6877,
+    "dense_top_source": 0.6877,
+    "bm25_top": 12.3017,
+    "bm25_top_source": 10.8403
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "Flask's built-in login does not support OAuth providers.",
+     "citations": [
+      "examples/tutorial/flaskr/auth.py:19-29"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": null,
+    "claims": null
+   }
+  },
+  {
+   "id": "flask-039",
+   "repo": "flask",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "examples/tutorial/flaskr/auth.py:84-116",
+    "examples/tutorial/flaskr/auth.py:46-81",
+    "examples/tutorial/flaskr/auth.py:1-16",
+    "examples/tutorial/flaskr/auth.py:32-43",
+    "examples/tutorial/flaskr/templates/auth/register.html:1-15",
+    "examples/tutorial/flaskr/templates/auth/login.html:1-15",
+    "docs/tutorial/views.rst:181-220",
+    "docs/tutorial/views.rst:91-130",
+    "docs/tutorial/views.rst:31-70",
+    "docs/tutorial/views.rst:1-40"
+   ],
+   "scores": [
+    0.0317,
+    0.0312,
+    0.0311,
+    0.0252,
+    0.0217,
+    0.0208,
+    0.0159,
+    0.0148,
+    0.0148,
+    0.0146
+   ],
+   "context": [
+    "examples/tutorial/flaskr/auth.py:84-116",
+    "examples/tutorial/flaskr/auth.py:46-81",
+    "examples/tutorial/flaskr/auth.py:1-16",
+    "examples/tutorial/flaskr/auth.py:32-43",
+    "examples/tutorial/flaskr/templates/auth/register.html:1-15"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "Flask hashes user passwords with bcrypt.",
+   "citations": [
+    "examples/tutorial/flaskr/auth.py:1-16"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.099,
+    "context_s": 0.0,
+    "retrieve_s": 0.102,
+    "generate_s": 17.21,
+    "total_s": 17.312,
+    "prompt_tokens": 1043
+   },
+   "signals": {
+    "dense_top": 0.727,
+    "dense_top_source": 0.727,
+    "bm25_top": 16.4117,
+    "bm25_top_source": 14.6519
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "Flask uses the `werkzeug.security` module to hash passwords.",
+     "citations": [
+      "examples/tutorial/flaskr/auth.py:1-16"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "The `werkzeug.security` module provides the `generate_password_hash` function for hashing passwords.",
+     "citations": [
+      "examples/tutorial/flaskr/auth.py:1-16"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "The `check_password_hash` function is used to verify the hashed password against a given password.",
+     "citations": [
+      "examples/tutorial/flaskr/auth.py:1-16"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": null,
+    "claims": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "id": "httpx-005",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_auth.py:139-142"
+   ],
+   "retrieved": [
+    "httpx/_auth.py:126-142",
+    "httpx/_client.py:272-303",
+    "httpx/_auth.py:145-172",
+    "httpx/_config.py:201-243",
+    "httpx/_client.py:445-455",
+    "docs/advanced/authentication.md:91-130",
+    "docs/advanced/authentication.md:31-70",
+    "docs/advanced/authentication.md:1-40",
+    "httpx/_client.py:457-473",
+    "tests/test_auth.py:14-26"
+   ],
+   "scores": [
+    0.0323,
+    0.0307,
+    0.0278,
+    0.0234,
+    0.0156,
+    0.0154,
+    0.0149,
+    0.0148,
+    0.0147,
+    0.0141
+   ],
+   "context": [
+    "httpx/_auth.py:126-142",
+    "httpx/_client.py:272-303",
+    "httpx/_auth.py:145-172",
+    "httpx/_config.py:201-243",
+    "httpx/_client.py:445-455"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "The HTTP Basic authentication header is built in the `_build_auth_header` method of the `BasicAuth` class.",
+   "citations": [
+    "httpx/_auth.py:126-142"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.433,
+    "context_s": 0.0,
+    "retrieve_s": 0.433,
+    "generate_s": 20.038,
+    "total_s": 20.471,
+    "prompt_tokens": 1423
+   },
+   "signals": {
+    "dense_top": 0.7381,
+    "dense_top_source": 0.7381,
+    "bm25_top": 13.7499,
+    "bm25_top_source": 12.2485
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "The `BasicAuth` class has a method `_build_auth_header` that builds the authentication header.",
+     "citations": [
+      "httpx/_auth.py:126-142"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     true
+    ],
+    "claims": [
+     true
+    ]
+   }
+  },
+  {
+   "id": "httpx-008",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_models.py:130-136",
+    "httpx/_models.py:53-53",
+    "httpx/_models.py:366-379"
+   ],
+   "retrieved": [
+    "httpx/_models.py:130-136",
+    "httpx/_models.py:366-379",
+    "httpx/_client.py:546-571",
+    "httpx/_main.py:287-298",
+    "httpx/_main.py:363-422",
+    "httpx/_main.py:26-85",
+    "httpx/_models.py:74-90",
+    "tests/models/test_headers.py:169-176",
+    "tests/models/test_headers.py:179-190",
+    "httpx/_models.py:1-53"
+   ],
+   "scores": [
+    0.0318,
+    0.0284,
+    0.0275,
+    0.0264,
+    0.0264,
+    0.0235,
+    0.0223,
+    0.0164,
+    0.016,
+    0.0154
+   ],
+   "context": [
+    "httpx/_models.py:130-136",
+    "httpx/_models.py:366-379",
+    "httpx/_client.py:546-571",
+    "httpx/_main.py:287-298",
+    "httpx/_main.py:363-422"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "httpx obfuscates sensitive header values like Authorization by replacing them with '[secure]' when headers are printed.",
+   "citations": [
+    "httpx/_models.py:366-379"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.133,
+    "context_s": 0.0,
+    "retrieve_s": 0.133,
+    "generate_s": 16.918,
+    "total_s": 17.051,
+    "prompt_tokens": 1165
+   },
+   "signals": {
+    "dense_top": 0.7395,
+    "dense_top_source": 0.7139,
+    "bm25_top": 21.0881,
+    "bm25_top_source": 12.7071
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "httpx obfuscates sensitive header values like Authorization by replacing them with '[secure]' when headers are printed.",
+     "citations": [
+      "httpx/_models.py:366-379"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     null
+    ],
+    "claims": [
+     true
+    ]
+   }
+  },
+  {
+   "id": "httpx-009",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:639-716"
+   ],
+   "retrieved": [
+    "httpx/_client.py:639-698",
+    "httpx/_client.py:1353-1412",
+    "httpx/_transports/default.py:136-195",
+    "httpx/_transports/default.py:280-339",
+    "httpx/__init__.py:1-26",
+    "httpx/_main.py:463-506",
+    "httpx/_client.py:718-738",
+    "httpx/_client.py:689-716",
+    "httpx/_client.py:740-758",
+    "httpx/_client.py:1403-1430"
+   ],
+   "scores": [
+    0.0328,
+    0.0323,
+    0.0275,
+    0.0247,
+    0.0246,
+    0.0233,
+    0.0221,
+    0.0212,
+    0.0205,
+    0.0198
+   ],
+   "context": [
+    "httpx/_client.py:639-698",
+    "httpx/_client.py:1353-1412",
+    "httpx/_transports/default.py:136-195",
+    "httpx/_transports/default.py:280-339",
+    "httpx/__init__.py:1-26"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "An ImportError is raised with a message indicating that the 'h2' package is not installed and suggesting to install it using `pip install httpx[http2]`.",
+   "citations": [
+    "httpx/_client.py:639-698"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.051,
+    "context_s": 0.0,
+    "retrieve_s": 0.051,
+    "generate_s": 32.211,
+    "total_s": 32.263,
+    "prompt_tokens": 2479
+   },
+   "signals": {
+    "dense_top": 0.7243,
+    "dense_top_source": 0.7243,
+    "bm25_top": 18.9239,
+    "bm25_top_source": 18.9239
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "If http2=True is specified and the h2 package is not installed, an ImportError is raised.",
+     "citations": [
+      "httpx/_client.py:639-698"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     null
+    ],
+    "claims": [
+     true
+    ]
+   }
+  },
+  {
+   "id": "httpx-012",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:125-136",
+    "httpx/_client.py:879-928",
+    "httpx/_client.py:1275-1291"
+   ],
+   "retrieved": [
+    "httpx/_client.py:1275-1291",
+    "httpx/_client.py:1263-1273",
+    "httpx/_client.py:125-136",
+    "httpx/_client.py:223-237",
+    "httpx/_client.py:1990-2006",
+    "httpx/_client.py:94-111",
+    "httpx/_client.py:1978-1988",
+    "httpx/_client.py:1293-1304",
+    "httpx/_client.py:879-928",
+    "httpx/_client.py:188-221"
+   ],
+   "scores": [
+    0.0323,
+    0.032,
+    0.0313,
+    0.0301,
+    0.0291,
+    0.0285,
+    0.0282,
+    0.0272,
+    0.0257,
+    0.0222
+   ],
+   "context": [
+    "httpx/_client.py:1275-1291",
+    "httpx/_client.py:1263-1273",
+    "httpx/_client.py:125-136",
+    "httpx/_client.py:223-237",
+    "httpx/_client.py:1990-2006"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "A Client has three lifecycle states: UNOPENED, OPENED, and CLOSED. If you use a closed client, it raises a RuntimeError with a message indicating that the client cannot be opened or reopened.",
+   "citations": [
+    "httpx/_client.py:125-136",
+    "httpx/_client.py:1275-1291",
+    "httpx/_client.py:1263-1273"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.08,
+    "context_s": 0.0,
+    "retrieve_s": 0.081,
+    "generate_s": 18.674,
+    "total_s": 18.755,
+    "prompt_tokens": 896
+   },
+   "signals": {
+    "dense_top": 0.7049,
+    "dense_top_source": 0.7049,
+    "bm25_top": 15.2556,
+    "bm25_top_source": 15.2556
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "A Client has three lifecycle states: UNOPENED, OPENED, and CLOSED.",
+     "citations": [
+      "httpx/_client.py:125-136"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "If you use a closed client, it raises a RuntimeError with a message indicating that the client cannot be opened or reopened.",
+     "citations": [
+      "httpx/_client.py:1275-1291",
+      "httpx/_client.py:1263-1273"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": [
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "id": "httpx-013",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_models.py:652-672"
+   ],
+   "retrieved": [
+    "httpx/_models.py:674-686",
+    "httpx/_models.py:641-650",
+    "httpx/_models.py:907-924",
+    "httpx/_models.py:652-672",
+    "httpx/_content.py:221-240",
+    "httpx/_models.py:1007-1026",
+    "httpx/_models.py:516-569",
+    "httpx/_decoders.py:306-318",
+    "docs/advanced/text-encodings.md:1-40",
+    "docs/quickstart.md:61-100"
+   ],
+   "scores": [
+    0.0315,
+    0.0303,
+    0.028,
+    0.027,
+    0.0266,
+    0.0266,
+    0.0242,
+    0.0219,
+    0.0164,
+    0.0155
+   ],
+   "context": [
+    "httpx/_models.py:674-686",
+    "httpx/_models.py:641-650",
+    "httpx/_models.py:907-924",
+    "httpx/_models.py:652-672",
+    "httpx/_content.py:221-240"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "httpx uses the following priority order to determine the text encoding for response.text: `.encoding = <>` has been set explicitly, the encoding as specified by the charset parameter in the Content-Type header, and the encoding as determined by `default_encoding`, which may either be a string like 'utf-8' indicating the encoding to use, or may be a callable that enables charset autodetection.",
+   "citations": [
+    "httpx/_models.py:674-686",
+    "httpx/_models.py:652-672"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.08,
+    "context_s": 0.0,
+    "retrieve_s": 0.081,
+    "generate_s": 25.15,
+    "total_s": 25.231,
+    "prompt_tokens": 992
+   },
+   "signals": {
+    "dense_top": 0.8457,
+    "dense_top_source": 0.7746,
+    "bm25_top": 9.816,
+    "bm25_top_source": 9.4977
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "httpx uses the `.encoding` attribute to set the encoding for decoding the byte content into text.",
+     "citations": [
+      "httpx/_models.py:674-686"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "httpx uses the `Content-Type` header to determine the encoding of the response.",
+     "citations": [
+      "httpx/_models.py:652-672"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "httpx uses the `default_encoding` attribute to determine the encoding of the response.",
+     "citations": [
+      "httpx/_models.py:652-672"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "claims": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "id": "httpx-014",
+   "repo": "httpx",
+   "type": "lookup",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:964-999"
+   ],
+   "retrieved": [
+    "httpx/_exceptions.py:222-255",
+    "httpx/_client.py:964-999",
+    "httpx/_client.py:1679-1715",
+    "httpx/__init__.py:79-106",
+    "httpx/_exceptions.py:1-40",
+    "httpx/_models.py:771-792",
+    "httpx/_status_codes.py:87-146",
+    "httpx/_exceptions.py:258-277",
+    "tests/client/test_redirects.py:229-263",
+    "docs/exceptions.md:91-124"
+   ],
+   "scores": [
+    0.0325,
+    0.0313,
+    0.0306,
+    0.0284,
+    0.0268,
+    0.0254,
+    0.0242,
+    0.0238,
+    0.0158,
+    0.0156
+   ],
+   "context": [
+    "httpx/_exceptions.py:222-255",
+    "httpx/_client.py:964-999",
+    "httpx/_client.py:1679-1715",
+    "httpx/__init__.py:79-106",
+    "httpx/_exceptions.py:1-40"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "TooManyRedirects is raised in the `_send_handling_redirects` method of both `Client` and `AsyncClient` classes.",
+   "citations": [
+    "httpx/_client.py:964-999",
+    "httpx/_client.py:1679-1715"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.083,
+    "context_s": 0.0,
+    "retrieve_s": 0.083,
+    "generate_s": 18.032,
+    "total_s": 18.115,
+    "prompt_tokens": 1193
+   },
+   "signals": {
+    "dense_top": 0.5709,
+    "dense_top_source": 0.5709,
+    "bm25_top": 23.8968,
+    "bm25_top_source": 23.0123
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "TooManyRedirects is raised in the `_send_handling_redirects` method of both `Client` and `AsyncClient` classes.",
+     "citations": [
+      "httpx/_client.py:964-999",
+      "httpx/_client.py:1679-1715"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true
+    ],
+    "claims": [
+     true
+    ]
+   }
+  },
+  {
+   "id": "httpx-015",
+   "repo": "httpx",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "httpx/_config.py:86-130"
+   ],
+   "retrieved": [
+    "httpx/_config.py:86-130",
+    "httpx/_config.py:72-84",
+    "httpx/_client.py:584-591",
+    "httpx/_exceptions.py:146-184",
+    "httpx/_client.py:94-111",
+    "httpx/_exceptions.py:107-143",
+    "httpx/_client.py:239-270",
+    "httpx/_config.py:246-248",
+    "httpx/_api.py:210-243",
+    "httpx/_api.py:174-207"
+   ],
+   "scores": [
+    0.0308,
+    0.0267,
+    0.0263,
+    0.0234,
+    0.0226,
+    0.0216,
+    0.0214,
+    0.0201,
+    0.02,
+    0.0194
+   ],
+   "context": [
+    "httpx/_config.py:86-130",
+    "httpx/_config.py:72-84",
+    "httpx/_client.py:584-591",
+    "httpx/_exceptions.py:146-184",
+    "httpx/_client.py:94-111"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "httpx.Timeout interprets the arguments passed to it by checking the type of the timeout parameter. If it's a `Timeout` object, it assigns the values from that object to the instance variables. If it's a tuple, it assigns the values from the tuple to the instance variables. If it's a single value, it assigns that value to all instance variables. If it's `None`, it raises a `ValueError` if all other parameters are also `None`. Otherwise, it assigns the values from the parameters to the instance variables.",
+   "citations": [
+    "httpx/_config.py:86-130"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.076,
+    "context_s": 0.0,
+    "retrieve_s": 0.077,
+    "generate_s": 38.589,
+    "total_s": 38.666,
+    "prompt_tokens": 1256
+   },
+   "signals": {
+    "dense_top": 0.795,
+    "dense_top_source": 0.7542,
+    "bm25_top": 13.1831,
+    "bm25_top_source": 9.7854
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "httpx.Timeout interprets the arguments passed to it by checking the type of the timeout parameter.",
+     "citations": [
+      "httpx/_config.py:86-130"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "If the timeout parameter is a Timeout object, it assigns the values from that object to the instance variables.",
+     "citations": [
+      "httpx/_config.py:86-130"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "If the timeout parameter is a tuple, it assigns the values from the tuple to the instance variables.",
+     "citations": [
+      "httpx/_config.py:86-130"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "If the timeout parameter is a single value, it assigns that value to all instance variables.",
+     "citations": [
+      "httpx/_config.py:86-130"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "If the timeout parameter is None, it raises a ValueError if all other parameters are also None.",
+     "citations": [
+      "httpx/_config.py:86-130"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "Otherwise, it assigns the values from the parameters to the instance variables.",
+     "citations": [
+      "httpx/_config.py:86-130"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "claims": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "id": "httpx-017",
+   "repo": "httpx",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "httpx/_auth.py:193-222"
+   ],
+   "retrieved": [
+    "httpx/_auth.py:224-253",
+    "httpx/_auth.py:255-301",
+    "httpx/_auth.py:175-191",
+    "httpx/_auth.py:193-222",
+    "httpx/_auth.py:329-340",
+    "httpx/_auth.py:343-348",
+    "httpx/_auth.py:62-85",
+    "docs/advanced/authentication.md:31-70",
+    "docs/advanced/authentication.md:1-40",
+    "docs/quickstart.md:481-520"
+   ],
+   "scores": [
+    0.027,
+    0.025,
+    0.0248,
+    0.0237,
+    0.0236,
+    0.0223,
+    0.0202,
+    0.0163,
+    0.0161,
+    0.0155
+   ],
+   "context": [
+    "httpx/_auth.py:224-253",
+    "httpx/_auth.py:255-301",
+    "httpx/_auth.py:175-191",
+    "httpx/_auth.py:193-222",
+    "httpx/_auth.py:329-340"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "Digest authentication in httpx involves the client sending a request with a username and password, and the server responding with a challenge. The client then computes a response based on the challenge and sends it back to the server. The server verifies the response and either grants access or denies it.",
+   "citations": [
+    "httpx/_auth.py:175-191",
+    "httpx/_auth.py:255-301"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.08,
+    "context_s": 0.0,
+    "retrieve_s": 0.081,
+    "generate_s": 31.306,
+    "total_s": 31.387,
+    "prompt_tokens": 1601
+   },
+   "signals": {
+    "dense_top": 0.8186,
+    "dense_top_source": 0.7481,
+    "bm25_top": 11.5381,
+    "bm25_top_source": 6.3491
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "Digest authentication involves the client sending a request with a username and password.",
+     "citations": [
+      "httpx/_auth.py:175-191"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "The server responds with a challenge.",
+     "citations": [
+      "httpx/_auth.py:175-191"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "The client computes a response based on the challenge.",
+     "citations": [
+      "httpx/_auth.py:255-301"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "The server verifies the response.",
+     "citations": [
+      "httpx/_auth.py:255-301"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "Digest authentication can grant access or deny it.",
+     "citations": [
+      "httpx/_auth.py:255-301"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     false,
+     true,
+     false
+    ],
+    "claims": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "id": "httpx-018",
+   "repo": "httpx",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:964-999",
+    "httpx/_client.py:475-492"
+   ],
+   "retrieved": [
+    "httpx/_client.py:964-999",
+    "httpx/_client.py:930-962",
+    "httpx/_client.py:1679-1715",
+    "httpx/_client.py:1645-1677",
+    "httpx/_main.py:463-506",
+    "httpx/_client.py:879-928",
+    "httpx/_client.py:1594-1643",
+    "httpx/_client.py:1036-1063",
+    "httpx/_client.py:1065-1092",
+    "httpx/_models.py:771-792"
+   ],
+   "scores": [
+    0.026,
+    0.0251,
+    0.024,
+    0.0229,
+    0.0227,
+    0.0164,
+    0.0161,
+    0.0159,
+    0.0154,
+    0.0154
+   ],
+   "context": [
+    "httpx/_client.py:964-999",
+    "httpx/_client.py:930-962",
+    "httpx/_client.py:1679-1715",
+    "httpx/_client.py:1645-1677",
+    "httpx/_main.py:463-506"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "You cannot follow a redirect manually when follow_redirects=False. The client will not automatically follow redirects in this case.",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "search_s": 0.101,
+    "context_s": 0.0,
+    "retrieve_s": 0.101,
+    "generate_s": 18.935,
+    "total_s": 19.037,
+    "prompt_tokens": 1349
+   },
+   "signals": {
+    "dense_top": 0.7836,
+    "dense_top_source": 0.719,
+    "bm25_top": 14.208,
+    "bm25_top_source": 14.208
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "When follow_redirects=False, the client does not automatically follow redirects.",
+     "citations": [
+      "httpx/_client.py:964-999",
+      "httpx/_client.py:930-962",
+      "httpx/_client.py:1679-1715",
+      "httpx/_client.py:1645-1677"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": null,
+    "claims": null
+   }
+  },
+  {
+   "id": "httpx-019",
+   "repo": "httpx",
+   "type": "conceptual",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:517-544"
+   ],
+   "retrieved": [
+    "httpx/_client.py:517-544",
+    "httpx/_models.py:771-792",
+    "httpx/_client.py:62-80",
+    "httpx/_exceptions.py:222-255",
+    "httpx/_client.py:546-571",
+    "tests/client/test_redirects.py:8-67",
+    "httpx/_models.py:738-769",
+    "tests/client/test_redirects.py:192-206",
+    "tests/client/test_redirects.py:58-113",
+    "httpx/_client.py:964-999"
+   ],
+   "scores": [
+    0.0328,
+    0.03,
+    0.029,
+    0.0265,
+    0.0159,
+    0.0154,
+    0.0149,
+    0.0143,
+    0.0142,
+    0.0135
+   ],
+   "context": [
+    "httpx/_client.py:517-544",
+    "httpx/_models.py:771-792",
+    "httpx/_client.py:62-80",
+    "httpx/_exceptions.py:222-255",
+    "httpx/_client.py:546-571"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "httpx handles relative or malformed Location headers by joining them with the original request URL's host and port, and ensuring the resulting URL is valid.",
+   "citations": [
+    "httpx/_client.py:517-544"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.084,
+    "context_s": 0.0,
+    "retrieve_s": 0.085,
+    "generate_s": 21.172,
+    "total_s": 21.257,
+    "prompt_tokens": 1285
+   },
+   "signals": {
+    "dense_top": 0.7992,
+    "dense_top_source": 0.7992,
+    "bm25_top": 21.0928,
+    "bm25_top_source": 21.0928
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "httpx handles relative or malformed Location headers by joining them with the original request URL's host and port.",
+     "citations": [
+      "httpx/_client.py:517-544"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "httpx ensures the resulting URL is valid by checking if the scheme and host are correctly set.",
+     "citations": [
+      "httpx/_client.py:517-544"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "claims": [
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "id": "httpx-026",
+   "repo": "httpx",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:930-962",
+    "httpx/_client.py:964-999",
+    "httpx/_client.py:546-571"
+   ],
+   "retrieved": [
+    "httpx/_client.py:546-571",
+    "httpx/_client.py:517-544",
+    "httpx/_main.py:363-422",
+    "httpx/_client.py:272-303",
+    "tests/client/test_headers.py:260-269",
+    "tests/client/test_redirects.py:266-298",
+    "httpx/_models.py:771-792",
+    "tests/client/test_headers.py:272-281",
+    "tests/client/test_redirects.py:301-320",
+    "tests/client/test_headers.py:284-293"
+   ],
+   "scores": [
+    0.0318,
+    0.0237,
+    0.0224,
+    0.0194,
+    0.0154,
+    0.0154,
+    0.0152,
+    0.015,
+    0.015,
+    0.0145
+   ],
+   "context": [
+    "httpx/_client.py:546-571",
+    "httpx/_client.py:517-544",
+    "httpx/_main.py:363-422",
+    "httpx/_client.py:272-303",
+    "tests/client/test_headers.py:260-269"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "The Authorization header is not sent to a different host after a redirect.",
+   "citations": [
+    "httpx/_client.py:546-571"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.09,
+    "context_s": 0.0,
+    "retrieve_s": 0.091,
+    "generate_s": 21.199,
+    "total_s": 21.29,
+    "prompt_tokens": 1411
+   },
+   "signals": {
+    "dense_top": 0.7572,
+    "dense_top_source": 0.7416,
+    "bm25_top": 14.4188,
+    "bm25_top_source": 12.3937
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "The Authorization header is stripped when responses are redirected away from the origin.",
+     "citations": [
+      "httpx/_client.py:546-571"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "The Host header is updated when a redirect occurs.",
+     "citations": [
+      "httpx/_client.py:546-571"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     null,
+     null,
+     null
+    ],
+    "claims": [
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "id": "httpx-031",
+   "repo": "httpx",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "httpx/_client.py:494-515",
+    "httpx/_client.py:573-582",
+    "httpx/_client.py:546-571"
+   ],
+   "retrieved": [
+    "httpx/_client.py:546-571",
+    "httpx/_client.py:494-515",
+    "httpx/_client.py:1123-1158",
+    "httpx/_client.py:1838-1873",
+    "httpx/_main.py:313-372",
+    "httpx/_models.py:771-792",
+    "tests/client/test_redirects.py:301-320",
+    "tests/client/test_redirects.py:323-349",
+    "httpx/_client.py:475-492",
+    "httpx/_content.py:107-133"
+   ],
+   "scores": [
+    0.0323,
+    0.0315,
+    0.0215,
+    0.0211,
+    0.0159,
+    0.0152,
+    0.0151,
+    0.015,
+    0.0147,
+    0.0147
+   ],
+   "context": [
+    "httpx/_client.py:546-571",
+    "httpx/_client.py:494-515",
+    "httpx/_client.py:1123-1158",
+    "httpx/_client.py:1838-1873",
+    "httpx/_main.py:313-372"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "The request body and its headers are not included in the redirected request.",
+   "citations": [
+    "httpx/_client.py:494-515"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.072,
+    "context_s": 0.0,
+    "retrieve_s": 0.072,
+    "generate_s": 20.049,
+    "total_s": 20.121,
+    "prompt_tokens": 1555
+   },
+   "signals": {
+    "dense_top": 0.7403,
+    "dense_top_source": 0.7403,
+    "bm25_top": 11.7592,
+    "bm25_top_source": 11.7592
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "When a POST is redirected with a 303, the request body and its headers are not included in the redirected request.",
+     "citations": [
+      "httpx/_client.py:494-515"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": [
+     true
+    ]
+   }
+  },
+  {
+   "id": "httpx-032",
+   "repo": "httpx",
+   "type": "multi_hop",
+   "answerable": true,
+   "gold": [
+    "httpx/_models.py:884-905",
+    "httpx/_models.py:699-722",
+    "httpx/_decoders.py:85-105"
+   ],
+   "retrieved": [
+    "httpx/_models.py:884-905",
+    "httpx/_models.py:907-924",
+    "httpx/_models.py:982-1005",
+    "httpx/_models.py:1007-1026",
+    "httpx/_models.py:935-959",
+    "httpx/_multipart.py:224-242",
+    "tests/test_decoders.py:51-62",
+    "tests/models/test_responses.py:539-556",
+    "docs/quickstart.md:331-370",
+    "tests/models/test_responses.py:559-569"
+   ],
+   "scores": [
+    0.0323,
+    0.0311,
+    0.0246,
+    0.0237,
+    0.0232,
+    0.021,
+    0.0152,
+    0.0149,
+    0.0147,
+    0.0143
+   ],
+   "context": [
+    "httpx/_models.py:884-905",
+    "httpx/_models.py:907-924",
+    "httpx/_models.py:982-1005",
+    "httpx/_models.py:1007-1026",
+    "httpx/_models.py:935-959"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "Gzip-compressed response content is decompressed using the `gzip` module in Python. The `Response.iter_bytes` method uses a `ByteChunker` to decode the raw bytes into chunks, which are then yielded as decompressed byte data.",
+   "citations": [
+    "httpx/_models.py:884-905"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.096,
+    "context_s": 0.0,
+    "retrieve_s": 0.097,
+    "generate_s": 26.919,
+    "total_s": 27.016,
+    "prompt_tokens": 1287
+   },
+   "signals": {
+    "dense_top": 0.7658,
+    "dense_top_source": 0.7658,
+    "bm25_top": 24.8732,
+    "bm25_top_source": 20.471
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "Gzip-compressed response content is decompressed using the `gzip` module in Python.",
+     "citations": [
+      "httpx/_models.py:884-905"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "The `Response.iter_bytes` method uses a `ByteChunker` to decode the raw bytes into chunks.",
+     "citations": [
+      "httpx/_models.py:884-905"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "The `ByteChunker` is responsible for decoding the raw bytes into decompressed byte data.",
+     "citations": [
+      "httpx/_models.py:884-905"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": [
+     false,
+     true,
+     null
+    ],
+    "claims": [
+     true,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "id": "httpx-033",
+   "repo": "httpx",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "httpx/_client.py:595-637",
+    "httpx/_client.py:1308-1351",
+    "httpx/_exceptions.py:146-184",
+    "httpx/_exceptions.py:187-219",
+    "httpx/_exceptions.py:222-255",
+    "httpx/_auth.py:62-85",
+    "httpx/_auth.py:87-110",
+    "httpx/_status_codes.py:87-146",
+    "httpx/_client.py:272-303",
+    "httpx/_client.py:930-962"
+   ],
+   "scores": [
+    0.0266,
+    0.0241,
+    0.0198,
+    0.0147,
+    0.0145,
+    0.0143,
+    0.0141,
+    0.0141,
+    0.0139,
+    0.0135
+   ],
+   "context": [
+    "httpx/_client.py:595-637",
+    "httpx/_client.py:1308-1351",
+    "httpx/_exceptions.py:146-184",
+    "httpx/_exceptions.py:187-219",
+    "httpx/_exceptions.py:222-255"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "httpx's circuit breaker stops sending requests to a failing host by implementing a retry mechanism and a timeout mechanism.",
+   "citations": [
+    "httpx/_exceptions.py:146-184"
+   ],
+   "abstained": false,
+   "timings": {
+    "search_s": 0.091,
+    "context_s": 0.0,
+    "retrieve_s": 0.092,
+    "generate_s": 23.966,
+    "total_s": 24.058,
+    "prompt_tokens": 1654
+   },
+   "signals": {
+    "dense_top": 0.7045,
+    "dense_top_source": 0.6695,
+    "bm25_top": 9.8141,
+    "bm25_top_source": 8.0683
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "httpx uses a retry mechanism to handle transient errors.",
+     "citations": [
+      "httpx/_exceptions.py:146-184"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    },
+    {
+     "text": "httpx uses a timeout mechanism to prevent requests from hanging indefinitely.",
+     "citations": [
+      "httpx/_exceptions.py:146-184"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": null,
+    "claims": [
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "id": "httpx-038",
+   "repo": "httpx",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    ".github/ISSUE_TEMPLATE/config.yml:1-11",
+    ".github/PULL_REQUEST_TEMPLATE.md:1-14",
+    "httpx/_urls.py:307-325",
+    "docs/index.md:91-130",
+    "docs/compatibility.md:181-220",
+    "docs/compatibility.md:211-232",
+    "httpx/_exceptions.py:74-104",
+    "tests/client/test_event_hooks.py:1-13",
+    "docs/advanced/clients.md:1-40",
+    "docs/index.md:61-100"
+   ],
+   "scores": [
+    0.0152,
+    0.0142,
+    0.0141,
+    0.0136,
+    0.0131,
+    0.0129,
+    0.012,
+    0.0107,
+    0.0082,
+    0.0082
+   ],
+   "context": [
+    ".github/ISSUE_TEMPLATE/config.yml:1-11",
+    ".github/PULL_REQUEST_TEMPLATE.md:1-14",
+    "httpx/_urls.py:307-325",
+    "docs/index.md:91-130",
+    "docs/compatibility.md:181-220"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "httpx does not export Prometheus metrics about request latency.",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "search_s": 0.091,
+    "context_s": 0.0,
+    "retrieve_s": 0.092,
+    "generate_s": 18.818,
+    "total_s": 18.91,
+    "prompt_tokens": 1729
+   },
+   "signals": {
+    "dense_top": 0.6944,
+    "dense_top_source": 0.6449,
+    "bm25_top": 10.6946,
+    "bm25_top_source": 7.1511
+   },
+   "gated": false,
+   "claims": [],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": null,
+    "claims": null
+   }
+  },
+  {
+   "id": "httpx-039",
+   "repo": "httpx",
+   "type": "unanswerable",
+   "answerable": false,
+   "gold": [],
+   "retrieved": [
+    "httpx/_models.py:738-769",
+    "httpx/_exceptions.py:258-277",
+    "httpx/_models.py:771-792",
+    "httpx/_models.py:794-832",
+    "httpx/_client.py:930-962",
+    "docs/quickstart.md:271-310",
+    "httpx/_status_codes.py:45-78",
+    "httpx/_models.py:571-593",
+    "httpx/_status_codes.py:80-85",
+    "httpx/_models.py:699-736"
+   ],
+   "scores": [
+    0.0303,
+    0.0259,
+    0.0254,
+    0.0156,
+    0.0152,
+    0.0146,
+    0.0145,
+    0.0143,
+    0.0143,
+    0.0139
+   ],
+   "context": [
+    "httpx/_models.py:738-769",
+    "httpx/_exceptions.py:258-277",
+    "httpx/_models.py:771-792",
+    "httpx/_models.py:794-832",
+    "httpx/_client.py:930-962"
+   ],
+   "n_expanded": 0,
+   "expansion_terms": [],
+   "answer": "httpx does not retry 5xx responses with exponential backoff. It raises an HTTPStatusError for 5xx responses.",
+   "citations": [],
+   "abstained": true,
+   "timings": {
+    "search_s": 0.087,
+    "context_s": 0.0,
+    "retrieve_s": 0.088,
+    "generate_s": 18.742,
+    "total_s": 18.83,
+    "prompt_tokens": 1382
+   },
+   "signals": {
+    "dense_top": 0.6638,
+    "dense_top_source": 0.6482,
+    "bm25_top": 9.9448,
+    "bm25_top_source": 9.9448
+   },
+   "gated": false,
+   "claims": [
+    {
+     "text": "httpx raises an HTTPStatusError for 5xx responses.",
+     "citations": [
+      "httpx/_exceptions.py:258-277"
+     ],
+     "verified": true,
+     "unknown_identifiers": [],
+     "invalid_refs": []
+    }
+   ],
+   "unknown_identifiers": [],
+   "parse_error": false,
+   "judge": {
+    "facts": null,
+    "claims": null
+   }
+  }
+ ]
+}

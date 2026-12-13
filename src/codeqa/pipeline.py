@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 
 from codeqa.chunking import Chunk
 from codeqa.context import SymbolTable, callee_definitions
+from codeqa.generation import grounded as grounded_prompt
 from codeqa.generation.naive import SYSTEM_PROMPT, build_prompt, is_abstention, parse_citations
 from codeqa.index.embedder import Embedder
 from codeqa.index.repo_index import Hit, RepoIndex
@@ -15,6 +16,12 @@ from codeqa.pipeline_config import PipelineConfig
 from codeqa.rerank import Reranker
 from codeqa.retrieval import Retrieval, Retriever
 from codeqa.spans import Span
+from codeqa.verify import VerifiedClaim, Vocabulary, verify
+
+GATED_MESSAGE = (
+    "I could not find code relevant to this question in the indexed repository, "
+    "so I am not answering rather than guessing."
+)
 
 
 @dataclass(slots=True)
@@ -28,6 +35,11 @@ class Answer:
     n_expanded: int = 0  # how many context chunks came from context expansion
     expansion_terms: list[str] = field(default_factory=list)
     timings: dict[str, float] = field(default_factory=dict)
+    signals: dict[str, float] = field(default_factory=dict)  # retrieval confidence
+    gated: bool = False  # abstained before generation (low retrieval confidence)
+    claims: list[VerifiedClaim] = field(default_factory=list)  # grounded mode only
+    unknown_identifiers: list[str] = field(default_factory=list)
+    parse_error: bool = False
 
 
 @dataclass(slots=True)
@@ -55,6 +67,7 @@ class Pipeline:
             config, index, embedder, reranker=reranker, llm=llm, repo_name=repo_name
         )
         self._symbols: SymbolTable | None = None
+        self._vocab: Vocabulary | None = None
 
     @property
     def symbols(self) -> SymbolTable:
@@ -92,39 +105,69 @@ class Pipeline:
         retrieval.timings["retrieve_s"] = time.perf_counter() - t0
         return retrieval, context
 
+    @property
+    def vocabulary(self) -> Vocabulary:
+        if self._vocab is None:
+            self._vocab = Vocabulary(c.text for c in self.index.chunks)
+        return self._vocab
+
     def answer(self, question: str) -> Answer:
         if self.llm is None:
             raise RuntimeError("this pipeline was built without an LLM (retrieval only)")
+        gen = self.config.generation
         t0 = time.perf_counter()
         retrieval, context = self.prepare(question)
-        hits = retrieval.hits
         t1 = time.perf_counter()
-        gen = self.config.generation
+        answer = Answer(
+            question=question,
+            text="",
+            citations=[],
+            abstained=False,
+            hits=retrieval.hits,
+            context=context.chunks,
+            n_expanded=context.n_expanded,
+            expansion_terms=retrieval.expansion_terms,
+            signals=retrieval.signals,
+        )
+        timings = {**retrieval.timings, "retrieve_s": t1 - t0}
+        confidence = retrieval.signals.get("dense_top")
+        gate = gen.abstain_below
+        if gate is not None and confidence is not None and confidence < gate:
+            answer.text = GATED_MESSAGE
+            answer.abstained = answer.gated = True
+            answer.timings = {**timings, "generate_s": 0.0, "total_s": t1 - t0}
+            return answer
+
+        grounded = gen.mode == "grounded"
         result = self.llm.generate(
-            SYSTEM_PROMPT,
-            build_prompt(question, context.chunks),
+            grounded_prompt.SYSTEM_PROMPT if grounded else SYSTEM_PROMPT,
+            (grounded_prompt.build_prompt if grounded else build_prompt)(question, context.chunks),
             GenerateOptions(
                 model=gen.model,
                 temperature=gen.temperature,
                 num_ctx=gen.num_ctx,
                 max_tokens=gen.max_tokens,
+                json_schema=grounded_prompt.SCHEMA if grounded else None,
             ),
         )
         t2 = time.perf_counter()
-        return Answer(
-            question=question,
-            text=result.text,
-            citations=parse_citations(result.text),
-            abstained=is_abstention(result.text),
-            hits=hits,
-            context=context.chunks,
-            n_expanded=context.n_expanded,
-            expansion_terms=retrieval.expansion_terms,
-            timings={
-                **retrieval.timings,
-                "retrieve_s": t1 - t0,
-                "generate_s": t2 - t1,
-                "total_s": t2 - t0,
-                "prompt_tokens": result.prompt_tokens,
-            },
-        )
+        if grounded:
+            parsed = grounded_prompt.parse_answer(result.text)
+            check = verify(parsed, context.chunks, self.vocabulary)
+            answer.text = parsed.answer
+            answer.abstained = not parsed.answerable
+            answer.claims = check.claims
+            answer.citations = [] if answer.abstained else check.citations
+            answer.unknown_identifiers = check.unknown_identifiers
+            answer.parse_error = parsed.parse_error
+        else:
+            answer.text = result.text
+            answer.citations = parse_citations(result.text)
+            answer.abstained = is_abstention(result.text)
+        answer.timings = {
+            **timings,
+            "generate_s": t2 - t1,
+            "total_s": t2 - t0,
+            "prompt_tokens": result.prompt_tokens,
+        }
+        return answer

@@ -23,6 +23,9 @@ COLUMNS: list[tuple[str, tuple[str, ...], str]] = [
     ("cit. valid", ("generation", "citation_validity"), "pct"),
     ("cit. prec.", ("generation", "citation_precision"), "pct"),
     ("cit. recall", ("generation", "citation_recall"), "pct"),
+    ("unverified claims", ("generation", "verifier", "unverified_claim_rate"), "pct"),
+    ("fact recall", ("judge", "key_fact_recall"), "pct"),
+    ("faithful", ("judge", "faithfulness"), "pct"),
     ("abstain F1", ("generation", "abstention", "f1"), "dec"),
     ("false abstain", ("generation", "abstention", "false_abstain_rate"), "pct"),
     ("p50 s", ("generation", "latency_p50_s"), "raw"),
@@ -85,6 +88,11 @@ def render_tables(runs: list[dict[str, Any]]) -> str:
         "citations parsed (read the citation columns with that sample size in mind). "
         "`cit. valid` = share of cited "
         "spans that exist in the repo (1 minus the hallucinated-citation rate). "
+        "`unverified claims` = grounded-mode claims the verifier could not tie to a valid "
+        "citation or that name an identifier absent from the repo. `fact recall` = share of "
+        "reference key facts the answer conveys (LLM judge; refusing an answerable question "
+        "scores 0); `faithful` = share of cited claims the judge finds supported by the cited "
+        "code. "
         "`p50 s` is end-to-end per question including generation; all timings on an "
         "M1 / 8 GB laptop."
     )

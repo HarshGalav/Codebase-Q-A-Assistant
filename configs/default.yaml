@@ -1,0 +1,12 @@
+# The pipeline the app runs: the best measured configuration (= p4a-grounded).
+# See eval/RESULTS.md for why each part is here and why the others are not.
+name: default
+description: >
+  AST chunks with file/symbol headers; hybrid BM25 + dense retrieval fused with RRF; test
+  and doc chunks down-weighted x0.5; top 5 chunks as numbered blocks; structured JSON answer
+  citing block numbers; deterministic citation verifier. No abstain gate (it did not pay on dev).
+chunker: {kind: ast, max_lines: 60, min_lines: 8, merge_max: 40, header: true}
+embedder: {provider: ollama, model: nomic-embed-text}
+retrieval: {mode: hybrid, top_k: 10, candidates: 50, rrf_k: 60, non_source_weight: 0.5}
+context: {k: 5}
+generation: {mode: grounded, model: "qwen2.5-coder:3b", temperature: 0.0, num_ctx: 8192}

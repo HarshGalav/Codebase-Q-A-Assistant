@@ -171,3 +171,27 @@ def test_compare_command(tmp_path: Path) -> None:
     assert "base -> better  (20 questions)" in result.output
     assert "recall@5       0.000 -> 1.000  diff +1.000" in result.output
     assert "context_recall 0.000 -> 1.000" in result.output  # falls back to top 5
+
+
+def test_chart_svg_has_one_bar_per_available_step(tmp_path: Path) -> None:
+    from codeqa.eval.chart import chart_rows, write_charts
+
+    def run(name: str, r5: float) -> dict[str, object]:
+        return {
+            "config": {"name": name},
+            "split": "test",
+            "metrics": {"n": 72, "n_answerable": 57, "retrieval": {"recall@5": r5}},
+        }
+
+    runs = [
+        run("p1-baseline", 0.336),
+        run("p3a-source-prior-retrieval", 0.697),
+        run("p3b-rerank-retrieval", 0.689),
+        run("unrelated", 0.9),
+    ]
+    rows = chart_rows(runs)
+    assert [(r[1], r[2]) for r in rows] == [(0.336, True), (0.697, True), (0.689, False)]
+    light, dark = write_charts(runs, tmp_path)
+    svg = light.read_text()
+    assert svg.count("<path") == 3 and "69.7%" in svg and "57 answerable" in svg
+    assert "not adopted" in svg and "#191919" in dark.read_text()

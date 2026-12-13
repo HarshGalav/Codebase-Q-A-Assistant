@@ -1,0 +1,467 @@
+# For each item set `label: true` if the answer states or clearly implies the fact,
+# otherwise `label: false`. Do not look up the judge's verdict. Then run:
+#   uv run codeqa eval kappa eval/labels/key_facts.yaml
+- run: eval/results/p4a-grounded__test.json
+  id: httpx-028
+  fact_index: 2
+  question: When are event hooks called, and do response hooks see intermediate redirect responses?
+  answer: 'Event hooks are called before and after each request and response. Response hooks do not see
+    intermediate redirect responses.
+
+    - Event hooks are called before and after each request and response.
+
+    - Response hooks do not see intermediate redirect responses.'
+  fact: Response hooks run on every response, including intermediate redirect responses.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: express-021
+  fact_index: 2
+  question: How does res.sendFile validate the path and handle errors?
+  answer: 'res.sendFile validates the path by checking if it is a string and if it is absolute or specifies
+    a root. It throws a TypeError if the path is not a string or if it is not absolute or specifies a
+    root. It also throws a TypeError if the path is not provided.
+
+    - res.sendFile validates the path by checking if it is a string and if it is absolute or specifies
+    a root.
+
+    - res.sendFile throws a TypeError if the path is not a string or if it is not absolute or specifies
+    a root.
+
+    - res.sendFile throws a TypeError if the path is not provided.'
+  fact: An EISDIR error calls next().
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: httpx-004
+  fact_index: 0
+  question: How are httpcore exceptions translated into httpx exceptions?
+  answer: 'httpcore exceptions are translated into httpx exceptions by mapping them using the `map_httpcore_exceptions`
+    function. This function uses a dictionary `HTTPCORE_EXC_MAP` to map httpcore exceptions to httpx exceptions.
+    If an exception is caught, it checks the `HTTPCORE_EXC_MAP` to find the most specific httpx exception
+    that matches the caught exception. If no match is found, it raises the original exception.
+
+    - httpcore exceptions are translated into httpx exceptions using the `map_httpcore_exceptions` function.
+
+    - The `map_httpcore_exceptions` function uses a dictionary `HTTPCORE_EXC_MAP` to map httpcore exceptions
+    to httpx exceptions.
+
+    - If an exception is caught, it checks the `HTTPCORE_EXC_MAP` to find the most specific httpx exception
+    that matches the caught exception.
+
+    - If no match is found, it raises the original exception.'
+  fact: A dict maps each httpcore exception class to an httpx exception class.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: flask-014
+  fact_index: 0
+  question: Where is the error raised when you add a route after the app already handled its first request?
+  answer: 'The error is raised in `src/flask/sansio/app.py` at line 413-423 in the `_check_setup_finished`
+    method.
+
+    - The error is raised in the `_check_setup_finished` method.'
+  fact: Setup methods are wrapped by the setupmethod decorator, which calls _check_setup_finished.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: express-029
+  fact_index: 2
+  question: How does res.render find, render and send a template?
+  answer: 'res.render finds the template by looking at the view parameter, merges the locals with the
+    options, and then calls the app.render function to render the template. The result is then sent back
+    to the client.
+
+    - res.render finds the template by looking at the view parameter
+
+    - res.render merges the locals with the options
+
+    - res.render calls the app.render function to render the template
+
+    - res.render sends the result back to the client'
+  fact: View resolves the engine and file path, and View.prototype.render calls the engine.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: httpx-021
+  fact_index: 2
+  question: How are responses with several Content-Encoding values decoded?
+  answer: 'Responses with several Content-Encoding values are decoded using a MultiDecoder, which applies
+    each decoder in sequence to the raw byte content.
+
+    - Responses with several Content-Encoding values are decoded using a MultiDecoder.'
+  fact: With no known encodings, IdentityDecoder is used.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: express-025
+  fact_index: 2
+  question: Trace what happens from an incoming HTTP request to Express handing it to the router.
+  answer: 'An incoming HTTP request is received by Express, which then uses the `parseurl` module to parse
+    the URL and extract the path. This path is used to determine which router to use to handle the request.
+    The router then uses the `type-is` module to determine the content type of the request and the `fresh`
+    module to check if the response is fresh. If the response is not fresh, the router uses the `parseRange`
+    module to parse the range header and the `proxyaddr` module to determine the client''s IP address.
+    Finally, the router uses the `accepts` module to determine the acceptable content types for the response
+    and calls the appropriate route handler function.
+
+    - The incoming HTTP request is received by Express.
+
+    - The `parseurl` module is used to parse the URL and extract the path.
+
+    - The router uses the `type-is` module to determine the content type of the request.
+
+    - The router uses the `fresh` module to check if the response is fresh.
+
+    - If the response is not fresh, the router uses the `parseRange` module to parse the range header.
+
+    - The router uses the `proxyaddr` module to determine the client''s IP address.
+
+    - The router uses the `accepts` module to determine the acceptable content types for the response.
+
+    - The router calls the appropriate route handler function.'
+  fact: It delegates to this.router.handle, with finalhandler as the final callback.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: express-008
+  fact_index: 0
+  question: Where is the query string parsed into req.query?
+  answer: 'The query string is parsed into `req.query` in `lib/request.js` at lines 230-241.
+
+    - The query string is parsed into `req.query` in `lib/request.js` at lines 230-241.'
+  fact: req.query is a lazy getter that uses the 'query parser fn' setting.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: flask-015
+  fact_index: 2
+  question: How does Flask decide whether to send a Set-Cookie header for the session on a given response?
+  answer: 'Flask decides whether to send a Set-Cookie header for the session on a given response by calling
+    the `should_set_cookie` method of the session interface. This method checks if the session has been
+    modified or if it is permanent and the `SESSION_REFRESH_EACH_REQUEST` config is true. If either condition
+    is met, the method returns `True`, indicating that a Set-Cookie header should be sent.
+
+    - Flask uses the `should_set_cookie` method of the session interface to determine if a Set-Cookie
+    header should be sent.
+
+    - The `should_set_cookie` method checks if the session has been modified.
+
+    - The `should_set_cookie` method also checks if the session is permanent and the `SESSION_REFRESH_EACH_REQUEST`
+    config is true.
+
+    - If either condition is met, the `should_set_cookie` method returns `True`, indicating that a Set-Cookie
+    header should be sent.'
+  fact: An empty, unmodified session sets no cookie.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: httpx-027
+  fact_index: 0
+  question: How are cookies from a response stored and then sent on later requests, including redirects?
+  answer: 'Cookies from a response are stored in the client''s cookie store and then sent on later requests,
+    including redirects, by the client''s `request` method.
+
+    - Cookies are stored in the client''s cookie store.
+
+    - Cookies are sent on later requests, including redirects, by the client''s `request` method.'
+  fact: _send_single_request calls self.cookies.extract_cookies(response).
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: flask-004
+  fact_index: 1
+  question: Where are Flask's default configuration values defined, and what is the default permanent
+    session lifetime?
+  answer: 'Flask''s default configuration values are defined in `src/flask/app.py:178-224`. The default
+    permanent session lifetime is 31 days.
+
+    - Flask''s default configuration values are defined in `src/flask/app.py:178-224`.
+
+    - The default permanent session lifetime is 31 days.'
+  fact: PERMANENT_SESSION_LIFETIME defaults to 31 days.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: httpx-011
+  fact_index: 2
+  question: Where does httpx read proxy settings from environment variables?
+  answer: 'httpx reads proxy settings from environment variables using the `get_environment_proxies` function
+    in `httpx/_utils.py`.
+
+    - httpx reads proxy settings from environment variables.'
+  fact: NO_PROXY=* disables all proxies.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: httpx-030
+  fact_index: 2
+  question: How does setting NO_PROXY=localhost cause requests to localhost to bypass the proxy?
+  answer: 'Setting NO_PROXY=localhost causes requests to localhost to bypass the proxy because it specifically
+    targets all requests to ''localhost'' and disables them, regardless of the proxy configuration.
+
+    - NO_PROXY=localhost disables requests to localhost.'
+  fact: _transport_for_url uses the default, non-proxy transport for a mount whose value is None.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: express-018
+  fact_index: 2
+  question: How does res.jsonp work, and how does it protect against JSONP abuse?
+  answer: 'res.jsonp sends JSON data in a JSONP format, allowing client-side scripts to handle the response.
+    It checks for a callback parameter in the query string and uses it to wrap the JSON response. This
+    helps protect against JSONP abuse by restricting the callback charset and escaping characters that
+    could be used for injection attacks.
+
+    - res.jsonp sends JSON data in a JSONP format
+
+    - res.jsonp checks for a callback parameter in the query string
+
+    - res.jsonp uses the callback parameter to wrap the JSON response
+
+    - res.jsonp restricts the callback charset
+
+    - res.jsonp escapes characters that could be used for injection attacks'
+  fact: X-Content-Type-Options nosniff is set and the content type is text/javascript.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: httpx-003
+  fact_index: 1
+  question: What are httpx's default timeout, connection pool limits and maximum number of redirects?
+  answer: 'httpx''s default timeout is 5.0 seconds, the connection pool limits are 100 max connections
+    and 20 max keepalive connections, and the maximum number of redirects is 20.
+
+    - httpx''s default timeout is 5.0 seconds.
+
+    - httpx''s default connection pool limits are 100 max connections and 20 max keepalive connections.
+
+    - httpx''s maximum number of redirects is 20.'
+  fact: The defaults are 100 max connections and 20 keep-alive connections.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: express-016
+  fact_index: 1
+  question: When does Express respond with 304 Not Modified?
+  answer: 'Express responds with 304 Not Modified when the request is fresh, meaning the Last-Modified
+    or ETag headers still match.
+
+    - Express checks if the request is fresh using the `req.fresh` method.
+
+    - If the request is fresh, Express sends a 304 Not Modified response.'
+  fact: req.fresh is true only for GET, HEAD or QUERY requests with a 2xx or 304 status.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: flask-030
+  fact_index: 2
+  question: How does a view's return value, such as a dict or a tuple, become a Response object?
+  answer: 'A view''s return value, such as a dict or a tuple, becomes a Response object by being converted
+    by the Flask framework. This conversion is handled by the `make_response` method, which is called
+    by the `dispatch_request` method. The `make_response` method checks the type of the return value and
+    converts it to a Response object if necessary. For example, if the return value is a dict, it is converted
+    to a JSON response using the `json.response` method. If the return value is a tuple, it is unpacked
+    to extract the body, status, and headers, which are then used to create a Response object. If the
+    return value is a generator or iterator, it is converted to a streaming response. If the return value
+    is a WSGI callable, it is called as a WSGI application and the result is used to create a Response
+    object.
+
+    - The `make_response` method is called by the `dispatch_request` method to convert a view''s return
+    value to a Response object.
+
+    - If the return value is a dict, it is converted to a JSON response using the `json.response` method.
+
+    - If the return value is a tuple, it is unpacked to extract the body, status, and headers, which are
+    then used to create a Response object.
+
+    - If the return value is a generator or iterator, it is converted to a streaming response.
+
+    - If the return value is a WSGI callable, it is called as a WSGI application and the result is used
+    to create a Response object.'
+  fact: make_response converts dicts and lists to JSON and unpacks (body, status, headers) tuples.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: flask-027
+  fact_index: 0
+  question: How is the session opened at the start of a request and saved at the end?
+  answer: 'The session is opened at the start of a request by the `open_session` method of the session
+    interface, which returns a session object. This session object is then used to store data during the
+    request. At the end of the request, the `save_session` method of the session interface is called to
+    save the session data. This method is responsible for writing the session data to a storage backend,
+    such as a database or a file.
+
+    - The session is opened at the start of a request by the `open_session` method of the session interface.
+
+    - The session object returned by the `open_session` method is used to store data during the request.
+
+    - At the end of the request, the `save_session` method of the session interface is called to save
+    the session data.
+
+    - The `save_session` method is responsible for writing the session data to a storage backend.'
+  fact: RequestContext.push calls session_interface.open_session, using a null session if it returns None.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: flask-008
+  fact_index: 2
+  question: What salt, key derivation and digest are used to sign session cookies?
+  answer: 'The salt is ''cookie-session'', the key derivation is ''hmac'', and the digest method is ''sha1''.
+
+    - The salt is used for signing session cookies.
+
+    - The key derivation is used for signing session cookies.
+
+    - The digest method is used for signing session cookies.'
+  fact: Signing uses itsdangerous URLSafeTimedSerializer.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: express-015
+  fact_index: 2
+  question: How does res.send choose the Content-Type for different kinds of body?
+  answer: 'res.send chooses the Content-Type based on the type of the body. If the body is a string, it
+    defaults to ''utf8'' and sets the Content-Type to ''html'' if the Content-Type header is set, otherwise
+    it sets the Content-Type to ''html''. If the body is a boolean, number, or object, it checks if the
+    body is null and sets it to an empty string. If the body is an ArrayBuffer, it checks if the Content-Type
+    header is set and sets it to ''bin'' if not. If the body is an object, it converts it to a Buffer
+    and sets the Content-Type to ''application/json''.
+
+    - res.send sets the Content-Type to ''utf8'' for string bodies.
+
+    - res.send sets the Content-Type to ''html'' if the Content-Type header is set for string bodies.
+
+    - res.send sets the Content-Type to ''html'' if the Content-Type header is not set for string bodies.
+
+    - res.send sets the Content-Type to ''bin'' if the body is an ArrayBuffer and the Content-Type header
+    is not set.
+
+    - res.send sets the Content-Type to ''application/json'' if the body is an object.'
+  fact: Objects, numbers and booleans are delegated to res.json.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: flask-013
+  fact_index: 3
+  question: How does Flask's default JSON provider serialize dates, UUIDs and dataclasses?
+  answer: 'Flask''s default JSON provider serializes dates to HTTP date strings, UUIDs to strings, and
+    dataclasses to dictionaries using `dataclasses.asdict()`.
+
+    - Flask''s default JSON provider serializes dates to HTTP date strings.
+
+    - Flask''s default JSON provider serializes UUIDs to strings.
+
+    - Flask''s default JSON provider serializes dataclasses to dictionaries using `dataclasses.asdict()`.'
+  fact: Anything else raises TypeError.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: flask-013
+  fact_index: 2
+  question: How does Flask's default JSON provider serialize dates, UUIDs and dataclasses?
+  answer: 'Flask''s default JSON provider serializes dates to HTTP date strings, UUIDs to strings, and
+    dataclasses to dictionaries using `dataclasses.asdict()`.
+
+    - Flask''s default JSON provider serializes dates to HTTP date strings.
+
+    - Flask''s default JSON provider serializes UUIDs to strings.
+
+    - Flask''s default JSON provider serializes dataclasses to dictionaries using `dataclasses.asdict()`.'
+  fact: Dataclasses are converted with dataclasses.asdict.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: express-015
+  fact_index: 3
+  question: How does res.send choose the Content-Type for different kinds of body?
+  answer: 'res.send chooses the Content-Type based on the type of the body. If the body is a string, it
+    defaults to ''utf8'' and sets the Content-Type to ''html'' if the Content-Type header is set, otherwise
+    it sets the Content-Type to ''html''. If the body is a boolean, number, or object, it checks if the
+    body is null and sets it to an empty string. If the body is an ArrayBuffer, it checks if the Content-Type
+    header is set and sets it to ''bin'' if not. If the body is an object, it converts it to a Buffer
+    and sets the Content-Type to ''application/json''.
+
+    - res.send sets the Content-Type to ''utf8'' for string bodies.
+
+    - res.send sets the Content-Type to ''html'' if the Content-Type header is set for string bodies.
+
+    - res.send sets the Content-Type to ''html'' if the Content-Type header is not set for string bodies.
+
+    - res.send sets the Content-Type to ''bin'' if the body is an ArrayBuffer and the Content-Type header
+    is not set.
+
+    - res.send sets the Content-Type to ''application/json'' if the body is an object.'
+  fact: null becomes an empty body.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: express-008
+  fact_index: 2
+  question: Where is the query string parsed into req.query?
+  answer: 'The query string is parsed into `req.query` in `lib/request.js` at lines 230-241.
+
+    - The query string is parsed into `req.query` in `lib/request.js` at lines 230-241.'
+  fact: When parsing is disabled, req.query is an empty object.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: express-016
+  fact_index: 2
+  question: When does Express respond with 304 Not Modified?
+  answer: 'Express responds with 304 Not Modified when the request is fresh, meaning the Last-Modified
+    or ETag headers still match.
+
+    - Express checks if the request is fresh using the `req.fresh` method.
+
+    - If the request is fresh, Express sends a 304 Not Modified response.'
+  fact: Freshness compares the request's conditional headers with the response's ETag and Last-Modified,
+    using the fresh package.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: express-022
+  fact_index: 2
+  question: How does Express load a template engine automatically from the view's file extension?
+  answer: 'Express automatically loads a template engine based on the file extension of the view by requiring
+    the engine module and using its `__express` method.
+
+    - Express uses the `extname` function from the `path` module to get the file extension of the view.
+
+    - If the view does not have an extension, Express uses the default engine name to determine the extension.
+
+    - Express then checks if the engine is already registered in the `engines` object.
+
+    - If the engine is not registered, Express requires the engine module and uses its `__express` method
+    to register it.
+
+    - The `__express` method is expected to have the same signature as Express''s view rendering function.'
+  fact: An error is thrown if the module has no __express function.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: httpx-023
+  fact_index: 0
+  question: How can I test code that uses httpx without making real network calls?
+  answer: 'You can test code that uses httpx without making real network calls by using a mock transport.
+
+    - Mock transports allow you to simulate network requests without actually sending them.'
+  fact: MockTransport takes a handler function that receives the request and returns a Response.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: flask-012
+  fact_index: 1
+  question: Where is the application logger created and what log format does its default handler use?
+  answer: 'The application logger is created in `flask/logging.py` at line 58. Its default handler uses
+    the format `[%(asctime)s] %(levelname)s in %(module)s: %(message)s`.
+
+    - The application logger is created in `flask/logging.py` at line 58.
+
+    - The default handler uses the format `[%(asctime)s] %(levelname)s in %(module)s: %(message)s`.'
+  fact: In debug mode the level is set to DEBUG if no level was set.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: flask-016
+  fact_index: 1
+  question: How are before_request functions executed, and what happens if one of them returns a value?
+  answer: 'Before_request functions are executed in the following order: 1. URL value preprocessor functions
+    are called for all view functions in the application. 2. Before_request functions are called for the
+    app and the current blueprint (if any). If any before_request handler returns a non-None value, the
+    value is handled as if it was the return value from the view, and further request handling is stopped.
+
+    - Before_request functions are executed in the following order: 1. URL value preprocessor functions
+    are called for all view functions in the application. 2. Before_request functions are called for the
+    app and the current blueprint (if any). If any before_request handler returns a non-None value, the
+    value is handled as if it was the return value from the view, and further request handling is stopped.'
+  fact: App-level functions run before blueprint functions.
+  label: null
+- run: eval/results/p4a-grounded__test.json
+  id: httpx-029
+  fact_index: 1
+  question: When a read timeout happens inside httpcore, how does it reach my code?
+  answer: 'When a read timeout happens inside httpcore, it is caught by the `map_httpcore_exceptions`
+    function in `httpx/_transports/default.py`. This function maps the `httpcore.ReadTimeout` exception
+    to `httpx.ReadTimeout` and re-raises it with a more specific error message.
+
+    - When a read timeout happens inside httpcore, it is caught by the `map_httpcore_exceptions` function
+    in `httpx/_transports/default.py`.
+
+    - The `map_httpcore_exceptions` function maps the `httpcore.ReadTimeout` exception to `httpx.ReadTimeout`.
+
+    - The `map_httpcore_exceptions` function re-raises the exception with a more specific error message.'
+  fact: httpcore.ReadTimeout is mapped to httpx.ReadTimeout, the most specific match.
+  label: null

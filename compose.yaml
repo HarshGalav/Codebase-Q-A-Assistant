@@ -1,0 +1,40 @@
+# `make up` is the one command: it checks Ollama and the models, then runs this.
+#
+# Ollama runs natively on the host by default: Docker on macOS cannot use the Apple GPU,
+# so a containerised Ollama would be 5-10x slower there. On Linux with a GPU (or to keep
+# everything in containers), start the bundled one instead:
+#   CODEQA_OLLAMA_URL=http://ollama:11434 docker compose --profile ollama up
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      CODEQA_OLLAMA_URL: ${CODEQA_OLLAMA_URL:-http://host.docker.internal:11434}
+      CODEQA_CONFIG: configs/default.yaml
+      CODEQA_PRELOAD: ${CODEQA_PRELOAD:-pallets/flask@3.1.3}
+    volumes:
+      - ./data:/app/data  # clones and indexes survive restarts
+    extra_hosts: ["host.docker.internal:host-gateway"]  # needed on Linux; harmless on Mac
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/repos')"]
+      interval: 5s
+      retries: 20
+
+  ui:
+    build: .
+    command: ["streamlit", "run", "ui/app.py", "--server.address=0.0.0.0", "--server.port=8501",
+              "--browser.gatherUsageStats=false"]
+    ports: ["8501:8501"]
+    environment:
+      CODEQA_API_URL: http://api:8000
+    depends_on:
+      api: {condition: service_healthy}
+
+  ollama:
+    profiles: [ollama]
+    image: ollama/ollama
+    ports: ["11434:11434"]
+    volumes: [ollama:/root/.ollama]
+
+volumes:
+  ollama:

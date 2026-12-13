@@ -4,27 +4,29 @@ from __future__ import annotations
 
 import json
 import logging
+import random
 from collections import Counter
-from functools import cache
+from collections.abc import Callable
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 import typer
+import yaml
 
+from codeqa import components
 from codeqa.config import get_settings
-from codeqa.eval import report, runner
+from codeqa.eval import chart, report, runner
 from codeqa.eval.dataset import Dataset, PinnedRepo
 from codeqa.eval.dataset import load_dataset as _load_dataset
 from codeqa.eval.gold import GoldError, resolve_question
-from codeqa.eval.metrics import paired_bootstrap
-from codeqa.index.embedder import Embedder, FastEmbedEmbedder, OllamaEmbedder
-from codeqa.index.repo_index import RepoIndex, load_or_build
+from codeqa.eval.judge import CachedJudge, JudgeInputs, answer_text, judge_record, summarize
+from codeqa.eval.metrics import cohen_kappa, paired_bootstrap
 from codeqa.ingest.fetch import Checkout, RepoRef, fetch_repo
-from codeqa.ingest.files import scan_repo
+from codeqa.ingest.files import read_text, scan_repo
 from codeqa.llm import OllamaLLM
 from codeqa.pipeline import Pipeline
-from codeqa.pipeline_config import EmbedderConfig, PipelineConfig
-from codeqa.rerank import FastEmbedReranker, Reranker
+from codeqa.pipeline_config import PipelineConfig
+from codeqa.spans import Span
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 eval_app = typer.Typer(no_args_is_help=True, help="Evaluation dataset tools.")
@@ -45,59 +47,13 @@ def _main(verbose: bool = typer.Option(False, "--verbose", "-v")) -> None:
     logging.getLogger("httpx").setLevel(logging.WARNING)  # one line per request is noise
 
 
-@cache
-def _embedder(cfg: EmbedderConfig) -> Embedder:
-    settings = get_settings()
-    if cfg.provider == "ollama":
-        return OllamaEmbedder(
-            cfg.model,
-            base_url=settings.ollama_url,
-            batch_size=cfg.batch_size,
-            document_prefix=cfg.document_prefix,
-            query_prefix=cfg.query_prefix,
-        )
-    return FastEmbedEmbedder(cfg.model, cache_dir=settings.models_dir, batch_size=cfg.batch_size)
-
-
-@cache
-def _reranker(model: str, batch_size: int) -> Reranker:
-    return FastEmbedReranker(model, cache_dir=get_settings().models_dir, batch_size=batch_size)
-
-
-def _pipeline(
-    config: PipelineConfig, index: RepoIndex, *, generate: bool, repo_name: str
-) -> Pipeline:
-    """Build a pipeline with exactly the components the config switches on."""
-    rr = config.retrieval.rerank
-    needs_llm = generate or config.retrieval.query_expansion is not None
-    return Pipeline(
-        config,
-        index,
-        _embedder(config.embedder),
-        OllamaLLM(get_settings().ollama_url) if needs_llm else None,
-        reranker=_reranker(rr.model, rr.batch_size) if rr else None,
-        repo_name=repo_name,
-    )
-
-
-def _index(checkout: Checkout, config: PipelineConfig) -> RepoIndex:
-    settings = get_settings()
-    cache_dir = settings.index_dir / checkout.repo.slug / checkout.sha
-    return load_or_build(
-        checkout.path,
-        cache_dir,
-        config,
-        lambda: _embedder(config.embedder),
-    )
-
-
 @app.command()
 def ask(repo: str, question: str, config_path: Path = CONFIG) -> None:
     """Index REPO (cached) and answer QUESTION with citations."""
     config = PipelineConfig.load(config_path)
     checkout = fetch_repo(RepoRef.parse(repo), get_settings().repos_dir)
-    index = _index(checkout, config)
-    pipeline = _pipeline(
+    index = components.open_index(checkout, config)
+    pipeline = components.pipeline(
         config, index, generate=True, repo_name=f"{checkout.repo.owner}/{checkout.repo.name}"
     )
     answer = pipeline.answer(question)
@@ -220,10 +176,12 @@ def eval_run(
     for key in sorted({q.repo for q in questions}):
         checkout = _checkout(dataset.repos[key])
         typer.echo(f"index {key} ...", nl=False)
-        index = _index(checkout, config)
+        index = components.open_index(checkout, config)
         typer.echo(f" {len(index.chunks)} chunks")
         pinned = dataset.repos[key]
-        pipeline = _pipeline(config, index, generate=not retrieval_only, repo_name=pinned.github)
+        pipeline = components.pipeline(
+            config, index, generate=not retrieval_only, repo_name=pinned.github
+        )
         pipelines[key] = (pipeline, checkout.path)
         file_lengths[key] = index.file_lengths
         sizes = [c.span.end - c.span.start + 1 for c in index.chunks]
@@ -279,6 +237,132 @@ def eval_compare(run_a: Path, run_b: Path) -> None:
         )
 
 
+@eval_app.command("tune-gate")
+def eval_tune_gate(
+    run_file: Path,
+    max_false_abstain: float = typer.Option(0.05, help="Budget of answerable questions refused."),
+    signal: str = typer.Option("dense_top", help="Retrieval signal the gate thresholds."),
+) -> None:
+    """Pick the abstain-gate threshold from a DEV run (never tune on test)."""
+    doc = json.loads(run_file.read_text(encoding="utf-8"))
+    if doc.get("split") == "test":
+        raise typer.BadParameter("tune on the dev split; test is for reporting")
+    choice = runner.tune_gate(doc["records"], signal, max_false_abstain)
+    typer.echo(
+        f"abstain_below: {choice.threshold:.4f}  ({signal}; on {choice.n_answerable} answerable / "
+        f"{choice.n_unanswerable} unanswerable dev questions: refuses "
+        f"{choice.false_abstain_rate:.1%} of answerable, catches "
+        f"{choice.unanswerable_caught:.1%} of unanswerable)"
+    )
+
+
+def _span_reader(root: Path) -> Callable[[str], str]:
+    lines_cache: dict[str, list[str]] = {}
+
+    def read(span_text: str) -> str:
+        span = Span.parse(span_text)
+        if span.path not in lines_cache:
+            lines_cache[span.path] = read_text(root, span.path).splitlines()
+        return "\n".join(lines_cache[span.path][span.start - 1 : span.end])
+
+    return read
+
+
+@eval_app.command("judge")
+def eval_judge(
+    run_files: list[Path],
+    model: str = typer.Option("phi3", help="Ollama model used as the judge."),
+    eval_dir: Path = EVAL_DIR,
+) -> None:
+    """Add LLM-judge verdicts (key facts, faithfulness) to saved runs, in place."""
+    dataset = load_dataset(eval_dir)
+    questions = {q.id: q for q in dataset.questions}
+    settings = get_settings()
+    judge = CachedJudge(
+        OllamaLLM(settings.ollama_url, num_thread=settings.ollama_num_thread),
+        model,
+        settings.data_dir / "judge_cache" / f"{model}.jsonl",
+    )
+    readers = {key: _span_reader(_checkout(pinned).path) for key, pinned in dataset.repos.items()}
+    for path in run_files:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        records = doc["records"]
+        for i, r in enumerate(records, start=1):
+            q = questions[r["id"]]
+            r["judge"] = judge_record(
+                r, JudgeInputs(q.question, q.key_facts), judge, readers[r["repo"]]
+            )
+            typer.echo(f"\r{path.stem}: {i}/{len(records)}", nl=False)
+        doc["metrics"]["judge"] = summarize(records, model)
+        path.write_text(json.dumps(doc, indent=1), encoding="utf-8")
+        typer.echo(f"\n{json.dumps(doc['metrics']['judge'])}")
+
+
+@eval_app.command("label-sheet")
+def eval_label_sheet(
+    run_files: list[Path],
+    n: int = typer.Option(30, help="How many (answer, fact) pairs to label."),
+    seed: int = 0,
+    out: Path = typer.Option(Path("eval/labels/key_facts.yaml"), help="Sheet to write."),
+    eval_dir: Path = EVAL_DIR,
+) -> None:
+    """Sample judged (answer, fact) pairs for a human to label, blind to the judge."""
+    items = []
+    for path in run_files:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        for r in doc["records"]:
+            facts = (r.get("judge") or {}).get("facts")
+            for idx, verdict in enumerate(facts or []):
+                if verdict is not None:
+                    items.append((str(path), r, idx))
+    if not items:
+        raise typer.BadParameter("no judged facts in these runs: run `codeqa eval judge` first")
+    random.Random(seed).shuffle(items)
+    questions = {q.id: q for q in load_dataset(eval_dir).questions}
+    sheet = [
+        {
+            "run": run,
+            "id": r["id"],
+            "fact_index": idx,
+            "question": questions[r["id"]].question,
+            "answer": answer_text(r),  # exactly what the judge saw
+            "fact": questions[r["id"]].key_facts[idx],
+            "label": None,  # fill in: true if the answer conveys the fact, else false
+        }
+        for run, r, idx in items[:n]
+    ]
+    out.parent.mkdir(parents=True, exist_ok=True)
+    header = (
+        "# For each item set `label: true` if the answer states or clearly implies the fact,\n"
+        "# otherwise `label: false`. Do not look up the judge's verdict. Then run:\n"
+        f"#   uv run codeqa eval kappa {out}\n"
+    )
+    out.write_text(header + yaml.safe_dump(sheet, sort_keys=False, width=100), encoding="utf-8")
+    typer.echo(f"wrote {len(sheet)} items to {out}")
+
+
+@eval_app.command("kappa")
+def eval_kappa(sheet: Path = typer.Argument(Path("eval/labels/key_facts.yaml"))) -> None:
+    """Agreement between your labels and the judge (Cohen's kappa)."""
+    items = yaml.safe_load(sheet.read_text(encoding="utf-8")) or []
+    runs: dict[str, dict[str, Any]] = {}
+    human, judge = [], []
+    for item in items:
+        if not isinstance(item.get("label"), bool):
+            continue
+        if item["run"] not in runs:
+            doc = json.loads(Path(item["run"]).read_text(encoding="utf-8"))
+            runs[item["run"]] = {r["id"]: r for r in doc["records"]}
+        verdict = runs[item["run"]][item["id"]]["judge"]["facts"][item["fact_index"]]
+        human.append(item["label"])
+        judge.append(verdict)
+    if len(human) < 2:
+        raise typer.BadParameter(f"only {len(human)} labelled items in {sheet}")
+    agree = sum(h == j for h, j in zip(human, judge, strict=True)) / len(human)
+    kappa = cohen_kappa(human, judge)
+    typer.echo(f"{len(human)} items: raw agreement {agree:.1%}, Cohen's kappa {kappa:.3f}")
+
+
 @eval_app.command("report")
 def eval_report(
     results_dir: Path = typer.Option(Path("eval/results")),
@@ -287,7 +371,8 @@ def eval_report(
     """Regenerate the ablation tables in RESULTS.md from saved runs (smoke runs excluded)."""
     runs = report.load_runs(results_dir)
     report.update_results_md(results_md, runs)
-    typer.echo(f"updated {results_md} from {len(runs)} runs")
+    charts = chart.write_charts(runs, results_md.parent)
+    typer.echo(f"updated {results_md} from {len(runs)} runs; charts: {[str(c) for c in charts]}")
 
 
 def _gold_errors(dataset: Dataset) -> list[str]:

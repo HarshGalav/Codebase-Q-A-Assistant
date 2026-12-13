@@ -75,7 +75,13 @@ class ContextConfig(_Cfg):
 
 
 class GenerationConfig(_Cfg):
+    # naive: free-text prompt, citations parsed by regex (Phase 1 baseline).
+    # grounded: JSON output citing numbered blocks, then the deterministic verifier.
+    mode: Literal["naive", "grounded"] = "naive"
     model: str = "qwen2.5-coder:3b"
+    # Abstain without calling the LLM when the top dense cosine is below this; tuned on dev
+    # (`codeqa eval tune-gate`). None disables the gate.
+    abstain_below: float | None = None
     temperature: float = 0.0
     num_ctx: int = 8192
     max_tokens: int = 512

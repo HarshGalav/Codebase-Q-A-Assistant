@@ -102,6 +102,14 @@
     }
    },
    "mean_lines": 30.2
+  },
+  "judge": {
+   "model": "phi3",
+   "key_fact_recall": 0.6442,
+   "key_fact_recall_answered": 0.7493,
+   "faithfulness": null,
+   "n_claims_judged": 0,
+   "missing_verdicts": 0
   }
  },
  "records": [
@@ -159,6 +167,14 @@
     "generate_s": 6.843,
     "total_s": 6.977,
     "prompt_tokens": 1100
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -212,6 +228,15 @@
     "generate_s": 10.98,
     "total_s": 11.028,
     "prompt_tokens": 1357
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "claims": null
    }
   },
   {
@@ -265,6 +290,15 @@
     "generate_s": 10.57,
     "total_s": 10.618,
     "prompt_tokens": 1708
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -318,6 +352,16 @@
     "generate_s": 7.312,
     "total_s": 7.371,
     "prompt_tokens": 806
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     false,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -371,6 +415,13 @@
     "generate_s": 7.686,
     "total_s": 7.747,
     "prompt_tokens": 657
+   },
+   "judge": {
+    "facts": [
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -425,6 +476,10 @@
     "generate_s": 3.221,
     "total_s": 3.272,
     "prompt_tokens": 684
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -481,6 +536,14 @@
     "generate_s": 5.368,
     "total_s": 5.416,
     "prompt_tokens": 915
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -534,6 +597,14 @@
     "generate_s": 5.144,
     "total_s": 5.192,
     "prompt_tokens": 886
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     false
+    ],
+    "claims": null
    }
   },
   {
@@ -587,6 +658,15 @@
     "generate_s": 19.605,
     "total_s": 19.656,
     "prompt_tokens": 1174
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -641,6 +721,10 @@
     "generate_s": 5.34,
     "total_s": 5.395,
     "prompt_tokens": 1075
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -695,6 +779,14 @@
     "generate_s": 6.563,
     "total_s": 6.626,
     "prompt_tokens": 663
+   },
+   "judge": {
+    "facts": [
+     false,
+     false,
+     false
+    ],
+    "claims": null
    }
   },
   {
@@ -748,6 +840,15 @@
     "generate_s": 12.123,
     "total_s": 12.199,
     "prompt_tokens": 1676
+   },
+   "judge": {
+    "facts": [
+     false,
+     true,
+     false,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -801,6 +902,10 @@
     "generate_s": 11.405,
     "total_s": 11.455,
     "prompt_tokens": 1566
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -854,6 +959,15 @@
     "generate_s": 8.557,
     "total_s": 8.607,
     "prompt_tokens": 1350
+   },
+   "judge": {
+    "facts": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -909,6 +1023,10 @@
     "generate_s": 3.938,
     "total_s": 3.988,
     "prompt_tokens": 847
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -964,6 +1082,14 @@
     "generate_s": 22.314,
     "total_s": 22.36,
     "prompt_tokens": 1545
+   },
+   "judge": {
+    "facts": [
+     false,
+     true,
+     false
+    ],
+    "claims": null
    }
   },
   {
@@ -1020,6 +1146,15 @@
     "generate_s": 8.452,
     "total_s": 8.515,
     "prompt_tokens": 889
+   },
+   "judge": {
+    "facts": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "claims": null
    }
   },
   {
@@ -1077,6 +1212,15 @@
     "generate_s": 10.365,
     "total_s": 10.41,
     "prompt_tokens": 1430
+   },
+   "judge": {
+    "facts": [
+     false,
+     true,
+     false,
+     false
+    ],
+    "claims": null
    }
   },
   {
@@ -1131,6 +1275,14 @@
     "generate_s": 9.585,
     "total_s": 9.632,
     "prompt_tokens": 914
+   },
+   "judge": {
+    "facts": [
+     true,
+     false,
+     false
+    ],
+    "claims": null
    }
   },
   {
@@ -1182,6 +1334,10 @@
     "generate_s": 3.165,
     "total_s": 3.212,
     "prompt_tokens": 670
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -1233,6 +1389,10 @@
     "generate_s": 4.514,
     "total_s": 4.564,
     "prompt_tokens": 954
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -1284,6 +1444,10 @@
     "generate_s": 5.154,
     "total_s": 5.218,
     "prompt_tokens": 1105
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -1335,6 +1499,10 @@
     "generate_s": 12.095,
     "total_s": 12.142,
     "prompt_tokens": 2361
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -1386,6 +1554,10 @@
     "generate_s": 2.561,
     "total_s": 2.629,
     "prompt_tokens": 577
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -1441,6 +1613,14 @@
     "generate_s": 8.648,
     "total_s": 8.878,
     "prompt_tokens": 1705
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -1496,6 +1676,13 @@
     "generate_s": 11.821,
     "total_s": 11.871,
     "prompt_tokens": 1834
+   },
+   "judge": {
+    "facts": [
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -1551,6 +1738,14 @@
     "generate_s": 7.19,
     "total_s": 7.256,
     "prompt_tokens": 1230
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     false
+    ],
+    "claims": null
    }
   },
   {
@@ -1605,6 +1800,14 @@
     "generate_s": 10.931,
     "total_s": 10.976,
     "prompt_tokens": 1763
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -1658,6 +1861,10 @@
     "generate_s": 13.522,
     "total_s": 13.59,
     "prompt_tokens": 2132
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -1714,6 +1921,14 @@
     "generate_s": 7.156,
     "total_s": 7.206,
     "prompt_tokens": 1047
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -1767,6 +1982,15 @@
     "generate_s": 8.603,
     "total_s": 8.68,
     "prompt_tokens": 1370
+   },
+   "judge": {
+    "facts": [
+     true,
+     false,
+     false,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -1821,6 +2045,10 @@
     "generate_s": 6.627,
     "total_s": 6.695,
     "prompt_tokens": 1336
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -1875,6 +2103,14 @@
     "generate_s": 12.297,
     "total_s": 12.348,
     "prompt_tokens": 1808
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -1928,6 +2164,14 @@
     "generate_s": 9.698,
     "total_s": 9.746,
     "prompt_tokens": 1217
+   },
+   "judge": {
+    "facts": [
+     true,
+     false,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -1982,6 +2226,14 @@
     "generate_s": 10.51,
     "total_s": 10.555,
     "prompt_tokens": 1506
+   },
+   "judge": {
+    "facts": [
+     false,
+     true,
+     false
+    ],
+    "claims": null
    }
   },
   {
@@ -2035,6 +2287,14 @@
     "generate_s": 25.748,
     "total_s": 25.795,
     "prompt_tokens": 1434
+   },
+   "judge": {
+    "facts": [
+     true,
+     false,
+     false
+    ],
+    "claims": null
    }
   },
   {
@@ -2088,6 +2348,14 @@
     "generate_s": 21.616,
     "total_s": 21.687,
     "prompt_tokens": 1771
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -2142,6 +2410,15 @@
     "generate_s": 14.169,
     "total_s": 14.235,
     "prompt_tokens": 1862
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -2200,6 +2477,14 @@
     "generate_s": 10.428,
     "total_s": 10.472,
     "prompt_tokens": 1083
+   },
+   "judge": {
+    "facts": [
+     true,
+     false,
+     false
+    ],
+    "claims": null
    }
   },
   {
@@ -2256,6 +2541,14 @@
     "generate_s": 11.44,
     "total_s": 11.509,
     "prompt_tokens": 1370
+   },
+   "judge": {
+    "facts": [
+     false,
+     false,
+     false
+    ],
+    "claims": null
    }
   },
   {
@@ -2311,6 +2604,14 @@
     "generate_s": 16.558,
     "total_s": 16.637,
     "prompt_tokens": 2205
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -2365,6 +2666,15 @@
     "generate_s": 14.145,
     "total_s": 14.197,
     "prompt_tokens": 1255
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -2419,6 +2729,14 @@
     "generate_s": 6.22,
     "total_s": 6.266,
     "prompt_tokens": 1716
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     false
+    ],
+    "claims": null
    }
   },
   {
@@ -2470,6 +2788,10 @@
     "generate_s": 7.34,
     "total_s": 7.387,
     "prompt_tokens": 1485
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -2521,6 +2843,10 @@
     "generate_s": 7.21,
     "total_s": 7.272,
     "prompt_tokens": 1489
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -2572,6 +2898,10 @@
     "generate_s": 11.379,
     "total_s": 11.429,
     "prompt_tokens": 2234
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -2623,6 +2953,10 @@
     "generate_s": 8.606,
     "total_s": 8.66,
     "prompt_tokens": 1070
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -2674,6 +3008,10 @@
     "generate_s": 10.788,
     "total_s": 10.838,
     "prompt_tokens": 1462
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -2727,6 +3065,14 @@
     "generate_s": 8.728,
     "total_s": 8.929,
     "prompt_tokens": 1023
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -2784,6 +3130,14 @@
     "generate_s": 5.558,
     "total_s": 5.62,
     "prompt_tokens": 1273
+   },
+   "judge": {
+    "facts": [
+     true,
+     false,
+     false
+    ],
+    "claims": null
    }
   },
   {
@@ -2839,6 +3193,14 @@
     "generate_s": 10.734,
     "total_s": 10.779,
     "prompt_tokens": 1789
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -2893,6 +3255,14 @@
     "generate_s": 10.051,
     "total_s": 10.115,
     "prompt_tokens": 1118
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -2946,6 +3316,14 @@
     "generate_s": 6.471,
     "total_s": 6.523,
     "prompt_tokens": 1169
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     false
+    ],
+    "claims": null
    }
   },
   {
@@ -2999,6 +3377,14 @@
     "generate_s": 10.347,
     "total_s": 10.398,
     "prompt_tokens": 1167
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -3053,6 +3439,13 @@
     "generate_s": 8.765,
     "total_s": 8.827,
     "prompt_tokens": 1256
+   },
+   "judge": {
+    "facts": [
+     true,
+     false
+    ],
+    "claims": null
    }
   },
   {
@@ -3108,6 +3501,14 @@
     "generate_s": 11.3,
     "total_s": 11.345,
     "prompt_tokens": 1985
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -3163,6 +3564,14 @@
     "generate_s": 7.473,
     "total_s": 7.517,
     "prompt_tokens": 1069
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -3216,6 +3625,13 @@
     "generate_s": 9.701,
     "total_s": 9.75,
     "prompt_tokens": 1714
+   },
+   "judge": {
+    "facts": [
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -3270,6 +3686,14 @@
     "generate_s": 7.58,
     "total_s": 7.625,
     "prompt_tokens": 1130
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -3323,6 +3747,10 @@
     "generate_s": 6.339,
     "total_s": 6.384,
     "prompt_tokens": 1296
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -3376,6 +3804,13 @@
     "generate_s": 20.332,
     "total_s": 20.384,
     "prompt_tokens": 1289
+   },
+   "judge": {
+    "facts": [
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -3431,6 +3866,13 @@
     "generate_s": 8.257,
     "total_s": 8.32,
     "prompt_tokens": 1050
+   },
+   "judge": {
+    "facts": [
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -3487,6 +3929,10 @@
     "generate_s": 8.065,
     "total_s": 8.114,
     "prompt_tokens": 1593
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -3542,6 +3988,14 @@
     "generate_s": 10.175,
     "total_s": 10.247,
     "prompt_tokens": 1431
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -3596,6 +4050,14 @@
     "generate_s": 7.023,
     "total_s": 7.07,
     "prompt_tokens": 1061
+   },
+   "judge": {
+    "facts": [
+     true,
+     false,
+     false
+    ],
+    "claims": null
    }
   },
   {
@@ -3651,6 +4113,14 @@
     "generate_s": 7.558,
     "total_s": 7.603,
     "prompt_tokens": 1201
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -3706,6 +4176,14 @@
     "generate_s": 10.079,
     "total_s": 10.135,
     "prompt_tokens": 1819
+   },
+   "judge": {
+    "facts": [
+     true,
+     true,
+     true
+    ],
+    "claims": null
    }
   },
   {
@@ -3757,6 +4235,10 @@
     "generate_s": 4.88,
     "total_s": 4.941,
     "prompt_tokens": 1418
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -3808,6 +4290,10 @@
     "generate_s": 5.51,
     "total_s": 5.558,
     "prompt_tokens": 1137
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -3859,6 +4345,10 @@
     "generate_s": 6.689,
     "total_s": 6.759,
     "prompt_tokens": 1298
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -3910,6 +4400,10 @@
     "generate_s": 4.938,
     "total_s": 4.991,
     "prompt_tokens": 1034
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   },
   {
@@ -3961,6 +4455,10 @@
     "generate_s": 6.855,
     "total_s": 6.907,
     "prompt_tokens": 1322
+   },
+   "judge": {
+    "facts": null,
+    "claims": null
    }
   }
  ]

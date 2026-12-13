@@ -139,21 +139,37 @@ def embedding_text(chunk: Chunk, config: PipelineConfig) -> str:
     return document_text(chunk, config)[: config.embedder.max_chars]
 
 
-def build_index(root: Path, config: PipelineConfig, embedder: Embedder) -> RepoIndex:
+Progress = Callable[[int, int], None]  # (chunks embedded so far, total)
+EMBED_STEP = 64  # chunks per progress update
+
+
+def build_index(
+    root: Path, config: PipelineConfig, embedder: Embedder, progress: Progress | None = None
+) -> RepoIndex:
     started = time.perf_counter()
     chunks, file_lengths = chunk_repo(root, config)
     log.info("embedding %d chunks from %s", len(chunks), root)
-    vectors = embedder.embed_documents([embedding_text(c, config) for c in chunks])
+    texts = [embedding_text(c, config) for c in chunks]
+    parts = []
+    for i in range(0, len(texts), EMBED_STEP):
+        parts.append(embedder.embed_documents(texts[i : i + EMBED_STEP]))
+        if progress:
+            progress(min(i + EMBED_STEP, len(texts)), len(texts))
+    vectors = np.concatenate(parts) if parts else embedder.embed_documents([])
     return RepoIndex(chunks, vectors, file_lengths, time.perf_counter() - started)
 
 
 def load_or_build(
-    root: Path, cache_dir: Path, config: PipelineConfig, embedder_factory: Callable[[], Embedder]
+    root: Path,
+    cache_dir: Path,
+    config: PipelineConfig,
+    embedder_factory: Callable[[], Embedder],
+    progress: Progress | None = None,
 ) -> RepoIndex:
     """Return the cached index for (checkout, config fingerprint), building it if needed."""
     directory = cache_dir / config.index_fingerprint()
     if (directory / "vectors.npy").is_file():
         return RepoIndex.load(directory)
-    index = build_index(root, config, embedder_factory())
+    index = build_index(root, config, embedder_factory(), progress)
     index.save(directory)
     return index
