@@ -63,6 +63,12 @@ class TestFetch:
         again = fetch_repo(RepoRef("o", "r", co.sha), cache, url="/nonexistent")
         assert again.path == co.path
 
+    def test_annotated_tag_resolves_to_its_commit(self, upstream: Path, tmp_path: Path) -> None:
+        _git(upstream, "-c", "user.name=t", "-c", "user.email=t@t", "tag", "-a", "v1", "-m", "v1")
+        assert _git(upstream, "rev-parse", "v1") != _git(upstream, "rev-parse", "HEAD")
+        co = fetch_repo(RepoRef("o", "r", "v1"), tmp_path / "cache", url=str(upstream))
+        assert co.sha == _git(upstream, "rev-parse", "HEAD")  # the commit, not the tag object
+
     def test_bad_ref_raises_and_cleans_up(self, upstream: Path, tmp_path: Path) -> None:
         cache = tmp_path / "cache"
         with pytest.raises(FetchError):

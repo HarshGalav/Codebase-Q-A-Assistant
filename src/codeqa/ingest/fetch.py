@@ -74,7 +74,8 @@ def fetch_repo(repo: RepoRef, repos_dir: Path, *, url: str | None = None) -> Che
         _git(["init", "-q", str(tmp)])
         source = url or repo.clone_url
         _git(["fetch", "-q", "--depth", "1", "--no-tags", source, repo.ref or "HEAD"], cwd=tmp)
-        sha = _git(["rev-parse", "FETCH_HEAD"], cwd=tmp)
+        # ^{commit} peels annotated tags: their own SHA is not the commit's
+        sha = _git(["rev-parse", "FETCH_HEAD^{commit}"], cwd=tmp)
         target = repo_dir / sha
         if not target.is_dir():
             _git(["-c", "advice.detachedHead=false", "checkout", "-q", "FETCH_HEAD"], cwd=tmp)
